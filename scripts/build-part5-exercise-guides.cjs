@@ -8,12 +8,12 @@ if (!sourcePath) {
 
 const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
 const output = {
-  title: "TOEIC Part 5 Exercise 1-10 全題詳解",
+  title: "TOEIC Part 5 Exercise 1-10 全题详解",
   totalExercises: source.metadata.total_exercises,
   totalQuestions: source.metadata.total_questions,
   sourceName: "ESL Lounge Student",
   sourceIndex: "https://www.esl-lounge.com/student/toeic-reading-part-five.php",
-  notice: "題目與詳解由使用者提供的整理檔匯入；本站保留來源標示與原始練習連結。",
+  notice: "题目与详解由用户提供的整理档导入；本站保留来源标示与原始练习链接。",
   exercises: source.exercises.map((exercise, index) => ({
     exercise: exercise.exercise,
     code: `TOEIC${String(45 + index).padStart(3, "0")}`,

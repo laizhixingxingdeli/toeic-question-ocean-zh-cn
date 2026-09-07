@@ -15,8 +15,8 @@
         "A man is repairing a computer."
       ],
       answer: 1,
-      explanation: "照片中有數人坐在會議桌旁，桌上放著筆電、文件與平板，因此 gathered around a conference table 最符合畫面。",
-      answerTranslation: "幾個人正聚在會議桌旁。",
+      explanation: "照片中有数人坐在会议桌旁，桌上放着笔电、文件与平板，因此 gathered around a conference table 最符合画面。",
+      answerTranslation: "几个人正聚在会议桌旁。",
       difficulty: "400"
     },
     {
@@ -32,8 +32,8 @@
         "A worker is climbing a ladder."
       ],
       answer: 0,
-      explanation: "照片從上方拍攝，數名工作人員站在堆放箱子的倉庫貨架之間；沒有卡車、空貨架或梯子。",
-      answerTranslation: "工作人員正站在堆放箱子的貨架之間。",
+      explanation: "照片从上方拍摄，数名工作人员站在堆放箱子的仓库货架之间；没有卡车、空货架或梯子。",
+      answerTranslation: "工作人员正站在堆放箱子的货架之间。",
       difficulty: "400"
     },
     {
@@ -49,8 +49,8 @@
         "A pilot is checking an aircraft engine."
       ],
       answer: 2,
-      explanation: "畫面是機場候機區，多位旅客在座位與大型窗戶附近等候，並帶著行李。",
-      answerTranslation: "旅客帶著行李在機場航廈內等候。",
+      explanation: "画面是机场候机区，多位旅客在座位与大型窗户附近等候，并带着行李。",
+      answerTranslation: "旅客带着行李在机场航厦内等候。",
       difficulty: "400"
     },
     {
@@ -66,8 +66,8 @@
         "Construction workers are standing behind a roadside barrier."
       ],
       answer: 3,
-      explanation: "照片中的工人穿著安全背心與安全帽，站在道路施工圍欄後方。",
-      answerTranslation: "施工人員正站在路邊的施工圍欄後方。",
+      explanation: "照片中的工人穿着安全背心与安全帽，站在道路施工围栏后方。",
+      answerTranslation: "施工人员正站在路边的施工围栏后方。",
       difficulty: "600"
     },
     {
@@ -83,8 +83,8 @@
         "A chef is washing dishes in a kitchen."
       ],
       answer: 1,
-      explanation: "畫面中央的餐廳服務人員正端著放有多份餐點的托盤。",
-      answerTranslation: "一名服務人員正端著一盤食物。",
+      explanation: "画面中央的餐厅服务人员正端着放有多份餐点的托盘。",
+      answerTranslation: "一名服务人员正端着一盘食物。",
       difficulty: "400"
     },
     {
@@ -100,8 +100,8 @@
         "Some documents are being posted on a wall."
       ],
       answer: 0,
-      explanation: "男子站在完整入鏡的辦公室影印機旁，手指正操作控制面板；他沒有搬文件或移動機器。",
-      answerTranslation: "一名男子正在操作辦公室印表機。",
+      explanation: "男子站在完整入镜的办公室影印机旁，手指正操作控制面板；他没有搬文件或移动机器。",
+      answerTranslation: "一名男子正在操作办公室打印机。",
       difficulty: "400"
     },
     {
@@ -117,8 +117,8 @@
         "A customer is signing for a package."
       ],
       answer: 2,
-      explanation: "工作人員手上拿著紙箱，正面向已堆放許多箱子的廂型車內部。",
-      answerTranslation: "一名工作人員正把箱子放進廂型車裡。",
+      explanation: "工作人员手上拿着纸箱，正面向已堆放许多箱子的厢型车内部。",
+      answerTranslation: "一名工作人员正把箱子放进厢型车里。",
       difficulty: "400"
     },
     {
@@ -134,8 +134,8 @@
         "Passengers are waiting on a train platform."
       ],
       answer: 3,
-      explanation: "照片中可見多名乘客分散在車站月台上等候；鐵軌沒有施工，也沒有列車過橋。",
-      answerTranslation: "乘客們正在火車月台上等候。",
+      explanation: "照片中可见多名乘客分散在车站月台上等候；铁轨没有施工，也没有列车过桥。",
+      answerTranslation: "乘客们正在火车月台上等候。",
       difficulty: "400"
     }
   ];
@@ -145,13 +145,13 @@
     return {
       ...item,
       part: "1",
-      category: "圖片描述",
+      category: "图片描述",
       prompt: "Look at the picture and select the sentence that best describes it.",
-      translation: "請看圖片，選出最符合畫面的敘述。",
+      translation: "请看图片，选出最符合画面的叙述。",
       passage: "",
       audioText: item.choices.map((choice, index) => `${String.fromCharCode(65 + index)}. ${choice}`).join(" "),
       audioTranslation: item.answerTranslation,
-      imageLicense: isGenerated ? "本專案原創模擬素材" : "Pexels License",
+      imageLicense: isGenerated ? "本专案原创模拟素材" : "Pexels License",
       imageLicenseUrl: isGenerated ? "" : "https://www.pexels.com/legal-pages/license/",
       tags: ["part1", "photo-description", "listening", isGenerated ? "ai-generated" : "pexels-license"],
       sourceNote: isGenerated ? generatedSourceNote : pexelsSourceNote

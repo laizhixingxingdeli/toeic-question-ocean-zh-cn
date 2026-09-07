@@ -1,73 +1,73 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="免 API 的 TOEIC 多益題海學習網站，內建 1,443 題、Part 1–7、兩段式模考，以及 Part 5–7 共 28 回全題詳解。" />
+  <meta name="description" content="免 API 的 TOEIC 托业题海学习网站，内建 1,443 题、Part 1–7、两段式模考，以及 Part 5–7 共 28 回全题详解。" />
   <link rel="icon" href="data:," />
-  <title>TOEIC Question Ocean｜多益題海練習</title>
+  <title>TOEIC Question Ocean｜托业题海练习</title>
   <link rel="stylesheet" href="./styles.css?v=5.2.0" />
 </head>
 <body>
-<a class="skip-link" href="#mainContent">跳到主要內容</a>
+<a class="skip-link" href="#mainContent">跳到主要内容</a>
 <div class="app">
-  <aside class="sidebar" aria-label="主要功能選單">
+  <aside class="sidebar" aria-label="主要功能菜单">
     <div class="brand">
       <div class="brand-mark">TQ</div>
-      <div><small>TOEIC QUESTION OCEAN</small><strong>多益題海 <span id="brandVersion" style="font-size:11px;color:var(--primary)">v5.2.0</span></strong></div>
+      <div><small>TOEIC QUESTION OCEAN</small><strong>托业题海 <span id="brandVersion" style="font-size:11px;color:var(--primary)">v5.2.0</span></strong></div>
     </div>
-    <nav class="nav" aria-label="主要導覽">
-      <button class="active nav-home" data-nav="homeView"><span>⌂</span><span>學習總覽</span></button>
+    <nav class="nav" aria-label="主要导航">
+      <button class="active nav-home" data-nav="homeView"><span>⌂</span><span>学习总览</span></button>
       <div class="nav-group" data-nav-group>
-        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navPractice"><span>▶</span><span>練習與衝刺</span><span class="nav-chevron">⌄</span></button>
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navPractice"><span>▶</span><span>练习与冲刺</span><span class="nav-chevron">⌄</span></button>
         <div class="nav-submenu" id="navPractice" hidden>
-          <button data-nav="setupView">開始練習</button>
-          <button data-nav="sprintView">五天衝刺</button>
-          <button data-nav="strategyView">答題技巧</button>
-          <button data-nav="readingView">閱讀素養</button>
+          <button data-nav="setupView">开始练习</button>
+          <button data-nav="sprintView">五天冲刺</button>
+          <button data-nav="strategyView">答题技巧</button>
+          <button data-nav="readingView">阅读素养</button>
         </div>
       </div>
       <div class="nav-group" data-nav-group>
-        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navReview"><span>◇</span><span>複習與字彙</span><span class="nav-chevron">⌄</span></button>
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navReview"><span>◇</span><span>复习与词汇</span><span class="nav-chevron">⌄</span></button>
         <div class="nav-submenu" id="navReview" hidden>
-          <button data-nav="wrongView">錯題本</button>
-          <button data-nav="vocabView">個人單字本</button>
-          <button data-nav="autoVocabView">多益學習區</button>
-          <button data-nav="vocabReviewView">單字複習</button>
+          <button data-nav="wrongView">错题本</button>
+          <button data-nav="vocabView">个人单词本</button>
+          <button data-nav="autoVocabView">托业学习区</button>
+          <button data-nav="vocabReviewView">单词复习</button>
         </div>
       </div>
       <div class="nav-group" data-nav-group>
-        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navProgress"><span>▥</span><span>成績與分析</span><span class="nav-chevron">⌄</span></button>
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navProgress"><span>▥</span><span>成绩与分析</span><span class="nav-chevron">⌄</span></button>
         <div class="nav-submenu" id="navProgress" hidden>
-          <button data-nav="historyView">歷史成績</button>
-          <button data-nav="analyticsView">弱點分析</button>
+          <button data-nav="historyView">历史成绩</button>
+          <button data-nav="analyticsView">弱点分析</button>
         </div>
       </div>
       <div class="nav-group" data-nav-group>
-        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navData"><span>▣</span><span>資料與題庫</span><span class="nav-chevron">⌄</span></button>
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="navData"><span>▣</span><span>资料与题库</span><span class="nav-chevron">⌄</span></button>
         <div class="nav-submenu" id="navData" hidden>
-          <button data-nav="storageView">儲存中心</button>
-          <button data-nav="bankView">題庫管理</button>
+          <button data-nav="storageView">存储中心</button>
+          <button data-nav="bankView">题库管理</button>
         </div>
       </div>
     </nav>
     <div class="side-note">
-      <strong>靜態前端・雲端同步可選</strong><br>
-      題庫、錯題與成績預設保存在本機；選用雲端同步時，只會上傳裝置端加密後的密文。<br><br>本題庫為自製練習內容，非 ETS 官方試題。
+      <strong>静态前端・云端同步可选</strong><br>
+      题库、错题与成绩默认保存在本机；选用云端同步时，只会上传装置端加密后的密文。<br><br>本题库为自制练习内容，非 ETS 官方试题。
     </div>
   </aside>
-  <button class="mobile-scrim" id="mobileScrim" aria-label="關閉選單"></button>
+  <button class="mobile-scrim" id="mobileScrim" aria-label="关闭菜单"></button>
 
   <main class="main" id="mainContent" tabindex="-1">
     <header class="topbar">
       <div class="topbar-inner">
         <div style="display:flex;gap:11px;align-items:center">
-          <button class="icon-btn mobile-menu" id="mobileHome" aria-label="開啟選單" aria-expanded="false">☰</button>
-          <div class="page-title"><small id="todayLabel"></small><h1 id="viewTitle" tabindex="-1">多益題海學習儀表板</h1></div>
+          <button class="icon-btn mobile-menu" id="mobileHome" aria-label="开启菜单" aria-expanded="false">☰</button>
+          <div class="page-title"><small id="todayLabel"></small><h1 id="viewTitle" tabindex="-1">托业题海学习仪表板</h1></div>
         </div>
         <div class="top-actions">
-          <button class="btn" id="quick10">隨機 10 題</button>
-          <button class="icon-btn" id="themeToggle" aria-label="切換深色模式">◐</button>
+          <button class="btn" id="quick10">随机 10 题</button>
+          <button class="icon-btn" id="themeToggle" aria-label="切换深色模式">◐</button>
         </div>
       </div>
     </header>
@@ -75,111 +75,111 @@
     <div class="content">
       <section id="homeView" class="view active">
         <div class="hero workspace-banner">
-          <small>今日學習工作台</small>
-          <h2>選一個明確任務，開始今天的練習。</h2>
-          <p><strong id="heroCount"></strong> 題已就緒。優先處理到期複習、閱讀素養或弱點題型。</p>
+          <small>今日学习工作台</small>
+          <h2>选一个明确任务，开始今天的练习。</h2>
+          <p><strong id="heroCount"></strong> 题已就绪。优先处理到期复习、阅读素养或弱点题型。</p>
           <div class="hero-actions">
-            <button class="btn primary" data-go-setup>建立練習</button>
-            <button class="btn" id="heroLiteracy">閱讀素養</button>
-            <button class="btn" id="heroQuick">隨機 20 題</button>
+            <button class="btn primary" data-go-setup>建立练习</button>
+            <button class="btn" id="heroLiteracy">阅读素养</button>
+            <button class="btn" id="heroQuick">随机 20 题</button>
           </div>
         </div>
 
         <section id="resumeBanner" class="resume-banner">
-          <h3>偵測到尚未完成的練習</h3>
+          <h3>侦测到尚未完成的练习</h3>
           <div id="resumeDescription" style="color:var(--muted);line-height:1.65"></div>
           <div class="resume-actions">
-            <button class="btn primary" id="resumeSession">繼續作答</button>
-            <button class="btn danger" id="discardSession">放棄進度</button>
+            <button class="btn primary" id="resumeSession">继续作答</button>
+            <button class="btn danger" id="discardSession">放弃进度</button>
           </div>
         </section>
 
         <article class="card" style="margin-top:18px;border-color:color-mix(in srgb,var(--primary) 35%,var(--line));">
-          <div class="badges" id="releaseBadges"><span class="badge">v5.2.0</span><span class="badge gray">1,443 題</span><span class="badge gray">跨裝置同步</span><span class="badge gray">裝置端加密</span></div>
-          <h3 id="releaseTitle" style="margin:13px 0 7px">加密跨裝置同步</h3>
-          <p id="releaseSummary" style="margin:0;color:var(--muted);line-height:1.75">收藏、錯題、單字、複習排程、歷史成績與逐題詳解可加密上雲，透過同步代碼在手機、平板與電腦預覽後合併或覆蓋。</p>
+          <div class="badges" id="releaseBadges"><span class="badge">v5.2.0</span><span class="badge gray">1,443 题</span><span class="badge gray">跨装置同步</span><span class="badge gray">装置端加密</span></div>
+          <h3 id="releaseTitle" style="margin:13px 0 7px">加密跨装置同步</h3>
+          <p id="releaseSummary" style="margin:0;color:var(--muted);line-height:1.75">收藏、错题、单词、复习排程、历史成绩与逐题详解可加密上云，通过同步代码在手机、平板与电脑预览后合并或覆盖。</p>
         </article>
 
         <div class="stats-grid">
-          <article class="card"><div class="stat-label">題庫總量</div><div class="stat-value" id="totalBank">0</div><div class="stat-foot">Part 1–7</div></article>
-          <article class="card"><div class="stat-label">累積作答</div><div class="stat-value" id="totalAnswered">0</div><div class="stat-foot">儲存在本機</div></article>
-          <article class="card"><div class="stat-label">歷史正確率</div><div class="stat-value" id="overallAccuracy">0%</div><div class="stat-foot">所有練習紀錄</div></article>
-          <article class="card"><div class="stat-label">錯題本</div><div class="stat-value" id="wrongCount">0</div><div class="stat-foot">間隔複習來源</div></article>
-          <article class="card"><div class="stat-label">題目收藏</div><div class="stat-value" id="favoriteCount">0</div><div class="stat-foot">長期保存</div></article>
-          <article class="card"><div class="stat-label">今日複習</div><div class="stat-value" id="dueReviewCount">0</div><div class="stat-foot">依間隔排程</div></article>
+          <article class="card"><div class="stat-label">题库总量</div><div class="stat-value" id="totalBank">0</div><div class="stat-foot">Part 1–7</div></article>
+          <article class="card"><div class="stat-label">累积作答</div><div class="stat-value" id="totalAnswered">0</div><div class="stat-foot">存储在本机</div></article>
+          <article class="card"><div class="stat-label">历史正确率</div><div class="stat-value" id="overallAccuracy">0%</div><div class="stat-foot">所有练习记录</div></article>
+          <article class="card"><div class="stat-label">错题本</div><div class="stat-value" id="wrongCount">0</div><div class="stat-foot">间隔复习来源</div></article>
+          <article class="card"><div class="stat-label">题目收藏</div><div class="stat-value" id="favoriteCount">0</div><div class="stat-foot">长期保存</div></article>
+          <article class="card"><div class="stat-label">今日复习</div><div class="stat-value" id="dueReviewCount">0</div><div class="stat-foot">依间隔排程</div></article>
         </div>
 
-        <div class="section-head"><div><h2>學習任務中心</h2><p>依錯題、到期複習、技巧弱點與題目品質，自動排今天的優先順序。</p></div></div>
+        <div class="section-head"><div><h2>学习任务中心</h2><p>依错题、到期复习、技巧弱点与题目质量，自动排今天的优先顺序。</p></div></div>
         <div class="mission-grid" id="studyMissionList"></div>
 
-        <div class="section-head"><div><h2>依題型進入</h2><p>先選題型，再由系統隨機抽題。</p></div></div>
+        <div class="section-head"><div><h2>依题型进入</h2><p>先选题型，再由系统随机抽题。</p></div></div>
         <div class="module-grid" id="moduleGrid"></div>
 
-        <div class="section-head"><div><h2>最近紀錄</h2><p>快速掌握最近三次練習。</p></div></div>
+        <div class="section-head"><div><h2>最近记录</h2><p>快速掌握最近三次练习。</p></div></div>
         <div class="card" id="recentHistory"></div>
       </section>
 
       <section id="setupView" class="view">
-        <div class="section-head"><div><h2>建立練習</h2><p>從內建題庫或你匯入的題庫中隨機抽題。</p></div></div>
+        <div class="section-head"><div><h2>建立练习</h2><p>从内建题库或你导入的题库中随机抽题。</p></div></div>
         <div class="setup-grid">
           <article class="card">
             <div class="form-grid">
-              <label><span>題型</span><select id="partSelect">
+              <label><span>题型</span><select id="partSelect">
                 <option value="all">全部 Part 1–7</option>
-                <option value="1">Part 1 圖片描述</option>
-                <option value="2">Part 2 應答</option><option value="3">Part 3 對話</option>
-                <option value="4">Part 4 獨白</option><option value="5">Part 5 單句填空</option>
-                <option value="6">Part 6 短文填空</option><option value="7">Part 7 閱讀</option>
+                <option value="1">Part 1 图片描述</option>
+                <option value="2">Part 2 应答</option><option value="3">Part 3 对话</option>
+                <option value="4">Part 4 独白</option><option value="5">Part 5 单句填空</option>
+                <option value="6">Part 6 短文填空</option><option value="7">Part 7 阅读</option>
               </select></label>
-              <label><span>難度</span><select id="difficultySelect">
-                <option value="all">全部難度</option><option value="400">基礎 400+</option>
-                <option value="600">中階 600+</option><option value="800">進階 800+</option>
+              <label><span>难度</span><select id="difficultySelect">
+                <option value="all">全部难度</option><option value="400">基础 400+</option>
+                <option value="600">中阶 600+</option><option value="800">进阶 800+</option>
               </select></label>
-              <label><span>題目數量</span><select id="countSelect">
+              <label><span>题目数量</span><select id="countSelect">
                 <option>5</option><option selected>10</option><option>20</option><option>30</option><option>50</option><option>100</option>
               </select></label>
-              <label><span>每題時間</span><select id="timeSelect">
-                <option value="0">不限時</option><option value="30">30 秒</option><option value="45">45 秒</option>
+              <label><span>每题时间</span><select id="timeSelect">
+                <option value="0">不限时</option><option value="30">30 秒</option><option value="45">45 秒</option>
                 <option value="60">60 秒</option><option value="90">90 秒</option>
               </select></label>
-              <label><span>聽力播放上限</span><select id="playLimitSelect">
-                <option value="0">不限次數</option><option value="2" selected>最多 2 次</option><option value="1">最多 1 次</option>
+              <label><span>听力播放上限</span><select id="playLimitSelect">
+                <option value="0">不限次数</option><option value="2" selected>最多 2 次</option><option value="1">最多 1 次</option>
               </select></label>
             </div>
-            <label class="check-row"><input id="instantFeedback" type="checkbox" checked> 作答後立即顯示答案與解析</label>
-            <label class="check-row"><input id="shuffleChoices" type="checkbox" checked> 隨機排列選項</label>
-            <label class="check-row"><input type="checkbox" checked disabled> Part 3、4、6、7 固定以完整題組抽取，整組完成後才揭曉解析</label>
-            <button class="btn primary" id="startPractice" style="width:100%;margin-top:18px;padding:14px">開始練習</button>
+            <label class="check-row"><input id="instantFeedback" type="checkbox" checked> 作答后立即显示答案与解析</label>
+            <label class="check-row"><input id="shuffleChoices" type="checkbox" checked> 随机排列选项</label>
+            <label class="check-row"><input type="checkbox" checked disabled> Part 3、4、6、7 固定以完整题组抽取，整组完成后才揭晓解析</label>
+            <button class="btn primary" id="startPractice" style="width:100%;margin-top:18px;padding:14px">开始练习</button>
           </article>
           <article class="card">
-            <h3 style="margin-top:0">目前可抽題數</h3>
+            <h3 style="margin-top:0">目前可抽题数</h3>
             <div class="stat-value" id="availableCount">0</div>
-            <p style="color:var(--muted);line-height:1.7">若設定數量超過符合條件的題目，系統會自動改用全部可用題目。題目抽取會避免同一次練習中重複。</p>
+            <p style="color:var(--muted);line-height:1.7">若设置数量超过符合条件的题目，系统会自动改用全部可用题目。题目抽取会避免同一次练习中重复。</p>
             <div class="mini-list" id="filterBreakdown"></div>
           </article>
         </div>
 
         <article class="card directions-reference" aria-labelledby="directionsReferenceTitle">
           <div class="directions-reference-head">
-            <div><span class="eyebrow">TEST DIRECTIONS</span><h3 id="directionsReferenceTitle">先熟悉正式作答指示</h3><p>專項練習前可切換 Listening、Part 1–7 與 Reading；進入題型第一題時也會再次顯示重點。</p></div>
+            <div><span class="eyebrow">TEST DIRECTIONS</span><h3 id="directionsReferenceTitle">先熟悉正式作答指示</h3><p>专项练习前可切换 Listening、Part 1–7 与 Reading；进入题型第一题时也会再次显示重点。</p></div>
             <button class="btn" id="speakDirection">▶ 播放英文指示</button>
           </div>
-          <div class="direction-tabs" id="directionTabs" role="tablist" aria-label="選擇作答指示"></div>
+          <div class="direction-tabs" id="directionTabs" role="tablist" aria-label="选择作答指示"></div>
           <div id="directionReferenceContent" class="direction-reference-content" aria-live="polite"></div>
         </article>
 
         <article class="card mock-card">
-          <div class="badges"><span class="badge">Mock Exam</span><span class="badge gray">Part 1–7</span><span class="badge gray">兩段式出分</span><span class="badge gray">分層隨機</span></div>
-          <h2 style="margin:13px 0 6px">Part 1–7 完整 200 題模考</h2>
-          <p style="color:var(--muted);line-height:1.75;margin:0">依正式題數配置 Part 1–7，共 200 題。Listening 完成後立即出分並暫停，準備好再啟動 75 分鐘 Reading；題目依 Part、難度、題組與考點分層抽取。</p>
+          <div class="badges"><span class="badge">Mock Exam</span><span class="badge gray">Part 1–7</span><span class="badge gray">两段式出分</span><span class="badge gray">分层随机</span></div>
+          <h2 style="margin:13px 0 6px">Part 1–7 完整 200 题模考</h2>
+          <p style="color:var(--muted);line-height:1.75;margin:0">依正式题数配置 Part 1–7，共 200 题。Listening 完成后立即出分并暂停，准备好再启动 75 分钟 Reading；题目依 Part、难度、题组与考点分层抽取。</p>
           <div class="mock-grid">
-            <div class="mock-metric"><strong>100 題</strong><span>Listening・45 分鐘</span></div>
-            <div class="mock-metric"><strong>100 題</strong><span>Reading・75 分鐘</span></div>
-            <div class="mock-metric"><strong>1 次</strong><span>聽力播放上限</span></div>
+            <div class="mock-metric"><strong>100 题</strong><span>Listening・45 分钟</span></div>
+            <div class="mock-metric"><strong>100 题</strong><span>Reading・75 分钟</span></div>
+            <div class="mock-metric"><strong>1 次</strong><span>听力播放上限</span></div>
           </div>
-          <button class="btn primary" id="startMockExam" style="width:100%;padding:14px">開始 200 題模考</button>
-          <div class="mock-blueprint-note"><strong>本次組卷規則</strong><span>固定 Part 配額 · 難度分層 · 題組不拆散 · 同類考點分散 · 近期題目降權</span></div>
-          <div class="mock-warning">本網站為自製題庫，並非 ETS 官方試題。Part 1 使用本地化的 Pexels 授權照片或本專案 AI 生成情境圖與原創敘述；模考時選項文字不顯示，請依音訊選擇 A–D。</div>
+          <button class="btn primary" id="startMockExam" style="width:100%;padding:14px">开始 200 题模考</button>
+          <div class="mock-blueprint-note"><strong>本次组卷规则</strong><span>固定 Part 配额 · 难度分层 · 题组不拆散 · 同类考点分散 · 近期题目降权</span></div>
+          <div class="mock-warning">本网站为自制题库，并非 ETS 官方试题。Part 1 使用本地化的 Pexels 授权照片或本专案 AI 生成情境图与原创叙述；模考时选项文字不显示，请依音讯选择 A–D。</div>
         </article>
       </section>
 
@@ -187,43 +187,43 @@
         <div class="part5-guide-heading">
           <div>
             <span class="eyebrow">PART 5 STUDY GUIDE</span>
-            <h2>Exercise 1–10 範本詳解</h2>
-            <p>可直接查看題幹與選項，或啟動本回 12 題練習後再逐題核對詳解。</p>
+            <h2>Exercise 1–10 范本详解</h2>
+            <p>可直接查看题干与选项，或启动本回 12 题练习后再逐题核对详解。</p>
           </div>
           <button class="btn" id="backToPart5Directions" type="button">← 返回 Part 5 指示</button>
         </div>
 
-        <div class="part5-guide-metrics" aria-label="詳解資料摘要">
+        <div class="part5-guide-metrics" aria-label="详解资料摘要">
           <div><strong>10</strong><span>Exercise</span></div>
-          <div><strong>120</strong><span>題中文解析</span></div>
-          <div><strong>5</strong><span>核心解析欄位</span></div>
+          <div><strong>120</strong><span>题中文解析</span></div>
+          <div><strong>5</strong><span>核心解析栏位</span></div>
         </div>
 
         <article class="part5-guide-source">
           <div>
-            <span class="source-badge source-external">外部練習搭配</span>
-            <strong>題目來源：ESL Lounge Student</strong>
-            <p id="part5GuideNotice">題目與詳解由使用者提供的整理檔匯入；本站保留來源標示與原始練習連結。</p>
+            <span class="source-badge source-external">外部练习搭配</span>
+            <strong>题目来源：ESL Lounge Student</strong>
+            <p id="part5GuideNotice">题目与详解由用户提供的整理档导入；本站保留来源标示与原始练习链接。</p>
           </div>
-          <a class="btn primary" id="part5GuideSourceLink" href="https://www.esl-lounge.com/student/toeic-reading-part-five.php" target="_blank" rel="noopener noreferrer">開啟 Exercise 1 原題 ↗</a>
+          <a class="btn primary" id="part5GuideSourceLink" href="https://www.esl-lounge.com/student/toeic-reading-part-five.php" target="_blank" rel="noopener noreferrer">开启 Exercise 1 原题 ↗</a>
         </article>
 
-        <div class="part5-guide-tabs" id="part5GuideTabs" role="tablist" aria-label="選擇 Exercise"></div>
+        <div class="part5-guide-tabs" id="part5GuideTabs" role="tablist" aria-label="选择 Exercise"></div>
 
         <div class="part5-guide-toolbar">
           <div>
             <span class="eyebrow" id="part5GuideCode">TOEIC045</span>
             <h3 id="part5GuideTitle">Exercise 1</h3>
             <p id="part5GuideFocus"></p>
-            <button class="btn primary part5-guide-practice" id="practicePart5GuideExercise" type="button">▶ 練習本回 12 題</button>
+            <button class="btn primary part5-guide-practice" id="practicePart5GuideExercise" type="button">▶ 练习本回 12 题</button>
           </div>
           <label>
-            <span>搜尋本回詳解</span>
-            <input id="part5GuideSearch" type="search" placeholder="例如：副詞、被動、搭配" autocomplete="off">
+            <span>搜索本回详解</span>
+            <input id="part5GuideSearch" type="search" placeholder="例如：副词、被动、搭配" autocomplete="off">
           </label>
         </div>
 
-        <div class="part5-guide-answer-key" id="part5GuideAnswerKey" aria-label="本回答案總表"></div>
+        <div class="part5-guide-answer-key" id="part5GuideAnswerKey" aria-label="本回答案总表"></div>
         <div class="part5-guide-list" id="part5GuideList" role="tabpanel"></div>
       </section>
 
@@ -231,43 +231,43 @@
         <div class="reading-guide-heading">
           <div>
             <span class="eyebrow" id="readingGuideEyebrow">PART 6 STUDY GUIDE</span>
-            <h2 id="readingGuideHeading">Part 6 Exercise 1–10 全題詳解</h2>
-            <p id="readingGuideDescription">依文件閱讀完整題組，再核對選項、中文解析與篇章考點。</p>
+            <h2 id="readingGuideHeading">Part 6 Exercise 1–10 全题详解</h2>
+            <p id="readingGuideDescription">依文件阅读完整题组，再核对选项、中文解析与篇章考点。</p>
           </div>
           <button class="btn" id="backToReadingDirections" type="button">← 返回 Part 6 指示</button>
         </div>
 
-        <div class="reading-guide-metrics" aria-label="詳解資料摘要">
+        <div class="reading-guide-metrics" aria-label="详解资料摘要">
           <div><strong id="readingGuideExerciseCount">10</strong><span>Exercise</span></div>
-          <div><strong id="readingGuideDocumentCount">30</strong><span>文件題組</span></div>
-          <div><strong id="readingGuideQuestionCount">120</strong><span>題完整解析</span></div>
+          <div><strong id="readingGuideDocumentCount">30</strong><span>文件题组</span></div>
+          <div><strong id="readingGuideQuestionCount">120</strong><span>题完整解析</span></div>
         </div>
 
         <article class="reading-guide-source">
           <div>
-            <span class="source-badge source-external">使用者整理題組</span>
-            <strong id="readingGuideSourceName">題目來源：ESL Lounge Student</strong>
+            <span class="source-badge source-external">用户整理题组</span>
+            <strong id="readingGuideSourceName">题目来源：ESL Lounge Student</strong>
             <p id="readingGuideNotice"></p>
           </div>
-          <a class="btn primary" id="readingGuideSourceLink" href="https://www.esl-lounge.com/student/toeic-reading-part-six.php" target="_blank" rel="noopener noreferrer">開啟 Exercise 1 原題 ↗</a>
+          <a class="btn primary" id="readingGuideSourceLink" href="https://www.esl-lounge.com/student/toeic-reading-part-six.php" target="_blank" rel="noopener noreferrer">开启 Exercise 1 原题 ↗</a>
         </article>
 
-        <div class="reading-guide-tabs" id="readingGuideTabs" role="tablist" aria-label="選擇 Exercise"></div>
+        <div class="reading-guide-tabs" id="readingGuideTabs" role="tablist" aria-label="选择 Exercise"></div>
 
         <div class="reading-guide-toolbar">
           <div>
             <span class="eyebrow" id="readingGuideCode">TOEIC055</span>
             <h3 id="readingGuideTitle">Exercise 1</h3>
-            <p id="readingGuideFocus">3 篇文件 · 12 題</p>
-            <button class="btn primary reading-guide-practice" id="practiceReadingGuideExercise" type="button">▶ 練習本回 12 題</button>
+            <p id="readingGuideFocus">3 篇文件 · 12 题</p>
+            <button class="btn primary reading-guide-practice" id="practiceReadingGuideExercise" type="button">▶ 练习本回 12 题</button>
           </div>
           <label>
-            <span>搜尋本回內容</span>
-            <input id="readingGuideSearch" type="search" placeholder="例如：invoice、推論、固定搭配" autocomplete="off">
+            <span>搜索本回内容</span>
+            <input id="readingGuideSearch" type="search" placeholder="例如：invoice、推论、固定搭配" autocomplete="off">
           </label>
         </div>
 
-        <div class="reading-guide-answer-key" id="readingGuideAnswerKey" aria-label="本回答案總表"></div>
+        <div class="reading-guide-answer-key" id="readingGuideAnswerKey" aria-label="本回答案总表"></div>
         <div class="reading-guide-documents" id="readingGuideDocuments" role="tabpanel"></div>
       </section>
 
@@ -276,41 +276,41 @@
           <article class="card quiz-card">
             <div class="quiz-meta">
               <div class="badges" id="quizBadges"></div>
-              <div class="timer" id="timerText">不限時</div>
+              <div class="timer" id="timerText">不限时</div>
             </div>
-            <div class="progress" id="quizProgressTrack" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="quizProgress"></div></div>
-            <div id="questionArea" role="region" aria-label="目前題目"></div>
+            <div class="progress" id="quizProgressTrack" role="progressbar" aria-label="作答进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="quizProgress"></div></div>
+            <div id="questionArea" role="region" aria-label="目前题目"></div>
             <div class="quiz-actions">
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn danger" id="quitPractice">結束練習</button>
-                <button class="btn" id="prevQuestion">← 返回上一題</button>
-                <button class="btn" id="addSelectedVocab">＋選字翻譯</button>
-                <button class="btn" id="markReview">☆ 標記待檢查</button>
-                <button class="btn" id="favoriteQuestion">☆ 收藏題目</button>
+                <button class="btn danger" id="quitPractice">结束练习</button>
+                <button class="btn" id="prevQuestion">← 返回上一题</button>
+                <button class="btn" id="addSelectedVocab">＋选字翻译</button>
+                <button class="btn" id="markReview">☆ 标记待检查</button>
+                <button class="btn" id="favoriteQuestion">☆ 收藏题目</button>
               </div>
-              <button class="btn primary" id="nextQuestion" disabled>下一題</button>
+              <button class="btn primary" id="nextQuestion" disabled>下一题</button>
             </div>
           </article>
           <aside class="side-stack">
             <article class="card section-clock" id="mockSectionCard" hidden>
               <span id="mockSectionLabel">Listening Section</span>
               <strong id="mockSectionTime">45:00</strong>
-              <small id="mockSectionHint">時間到將鎖定 Listening 並立即出分。</small>
+              <small id="mockSectionHint">时间到将锁定 Listening 并立即出分。</small>
               <small id="mockBlueprintStatus"></small>
             </article>
             <article class="card"><h3>本回合</h3><div class="mini-list" id="sessionStats"></div></article>
             <article class="card">
-              <h3>題號導覽</h3>
+              <h3>题号导航</h3>
               <div class="nav-legend">
                 <span class="legend-dot"><i></i>未答</span>
                 <span class="legend-dot"><i style="background:var(--primary)"></i>已答</span>
-                <span class="legend-dot"><i style="background:var(--amber)"></i>待檢查</span>
+                <span class="legend-dot"><i style="background:var(--amber)"></i>待检查</span>
               </div>
               <div id="questionNavigator" class="question-nav"></div>
             </article>
-            <article class="card"><h3>快捷鍵</h3><div class="mini-list">
-              <div class="mini-item">1–4：選擇答案</div><div class="mini-item">Enter：下一題</div>
-              <div class="mini-item">L：播放聽力</div><div class="mini-item">R：標記待檢查</div><div class="mini-item">F：收藏／取消收藏</div>
+            <article class="card"><h3>快捷键</h3><div class="mini-list">
+              <div class="mini-item">1–4：选择答案</div><div class="mini-item">Enter：下一题</div>
+              <div class="mini-item">L：播放听力</div><div class="mini-item">R：标记待检查</div><div class="mini-item">F：收藏／取消收藏</div>
             </div></article>
           </aside>
         </div>
@@ -319,135 +319,135 @@
       <section id="resultView" class="view">
         <article class="card result-banner">
           <div class="score-ring" id="scoreRing"><strong id="resultScore">0%</strong></div>
-          <h2 id="resultTitle">練習完成</h2>
+          <h2 id="resultTitle">练习完成</h2>
           <p id="resultSummary" style="color:var(--muted)"></p>
           <div class="estimate-grid" id="estimateGrid"></div>
-          <div class="estimate-note">估分僅依本題庫作答比例做線性換算，並非 ETS 官方換算表或正式成績。</div>
+          <div class="estimate-note">估分仅依本题库作答比例做线性换算，并非 ETS 官方换算表或正式成绩。</div>
           <div class="hero-actions no-print" style="justify-content:center">
-            <button class="btn primary" id="retryWrong">重練本回錯題</button>
-            <button class="btn" data-go-setup>建立新練習</button>
+            <button class="btn primary" id="retryWrong">重练本回错题</button>
+            <button class="btn" data-go-setup>建立新练习</button>
           </div>
         </article>
-        <div class="section-head"><div><h2>分類成績</h2></div></div>
+        <div class="section-head"><div><h2>分类成绩</h2></div></div>
         <div class="report-grid" id="categoryReport"></div>
-        <div class="section-head"><div><h2>作答明細</h2></div>
+        <div class="section-head"><div><h2>作答明细</h2></div>
           <div class="group no-print"><button class="btn" id="exportCsv">CSV</button><button class="btn" id="exportJson">JSON</button><button class="btn" id="printReport">列印 / PDF</button></div>
         </div>
         <article class="card strategy-result-card no-print" id="strategyResultCard" hidden></article>
-        <div class="card" style="overflow:auto"><table><thead><tr><th>#</th><th>題型</th><th>題目</th><th>你的答案</th><th>正解</th><th>結果</th></tr></thead><tbody id="resultRows"></tbody></table></div>
-        <div class="section-head"><div><h2>逐題答案與詳解</h2><p>答題後可回看選項、正解、中文解析與原文線索。</p></div></div>
+        <div class="card" style="overflow:auto"><table><thead><tr><th>#</th><th>题型</th><th>题目</th><th>你的答案</th><th>正解</th><th>结果</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+        <div class="section-head"><div><h2>逐题答案与详解</h2><p>答题后可回看选项、正解、中文解析与原文线索。</p></div></div>
         <div id="answerReviewList" class="answer-review-list"></div>
       </section>
 
       <section id="wrongView" class="view">
         <div class="toolbar">
-          <div><h2 style="margin:0">錯題與收藏</h2><p style="color:var(--muted);margin:5px 0 0">答錯題目進入間隔複習；星星收藏則長期保存想重看的題目。</p></div>
-          <div class="group"><button class="btn primary" id="practiceDue">今日複習</button><button class="btn" id="practiceWrong">練習錯題</button><button class="btn danger" id="clearWrong">清空錯題本</button></div>
+          <div><h2 style="margin:0">错题与收藏</h2><p style="color:var(--muted);margin:5px 0 0">答错题目进入间隔复习；星星收藏则长期保存想重看的题目。</p></div>
+          <div class="group"><button class="btn primary" id="practiceDue">今日复习</button><button class="btn" id="practiceWrong">练习错题</button><button class="btn danger" id="clearWrong">清空错题本</button></div>
         </div>
-        <div class="section-head"><div><h2>題目收藏</h2><p>用「☆ 收藏題目」保存的題目，可獨立重練。</p></div><div class="group"><button class="btn" id="practiceFavorites">練習收藏</button><button class="btn danger" id="clearFavorites">清空收藏</button></div></div>
+        <div class="section-head"><div><h2>题目收藏</h2><p>用「☆ 收藏题目」保存的题目，可独立重练。</p></div><div class="group"><button class="btn" id="practiceFavorites">练习收藏</button><button class="btn danger" id="clearFavorites">清空收藏</button></div></div>
         <div id="favoriteList"></div>
-        <div class="section-head"><div><h2>錯題本</h2><p>作答錯誤的題目會排入間隔複習。</p></div></div>
+        <div class="section-head"><div><h2>错题本</h2><p>作答错误的题目会排入间隔复习。</p></div></div>
         <div id="wrongList"></div>
       </section>
 
       <section id="vocabView" class="view">
         <div class="toolbar">
-          <div><h2 style="margin:0">個人單字本</h2><p style="color:var(--muted);margin:5px 0 0">從 Part 5／7 題目選字加入，或手動記錄中文、例句、熟悉度與下次複習日。</p></div>
-          <div class="group"><button class="btn" id="exportVocab">匯出單字本</button><button class="btn danger" id="clearVocab">清空單字本</button></div>
+          <div><h2 style="margin:0">个人单词本</h2><p style="color:var(--muted);margin:5px 0 0">从 Part 5／7 题目选字加入，或手动记录中文、例句、熟悉度与下次复习日。</p></div>
+          <div class="group"><button class="btn" id="exportVocab">导出单词本</button><button class="btn danger" id="clearVocab">清空单词本</button></div>
         </div>
         <div class="setup-grid">
           <article class="card">
-            <h3 style="margin-top:0">新增單字</h3>
+            <h3 style="margin-top:0">新增单词</h3>
             <div class="form-grid">
-              <label><span>單字 / 片語</span><input id="vocabWord" type="text" placeholder="procurement"></label>
-              <label><span>來源 Part</span><select id="vocabPart"><option value="5">Part 5</option><option value="7">Part 7</option><option value="6">Part 6</option><option value="other">其他</option></select></label>
-              <label><span>中文 / 筆記</span><input id="vocabMeaning" type="text" placeholder="採購；取得"></label>
+              <label><span>单词 / 片语</span><input id="vocabWord" type="text" placeholder="procurement"></label>
+              <label><span>来源 Part</span><select id="vocabPart"><option value="5">Part 5</option><option value="7">Part 7</option><option value="6">Part 6</option><option value="other">其他</option></select></label>
+              <label><span>中文 / 笔记</span><input id="vocabMeaning" type="text" placeholder="采购；取得"></label>
               <label><span>熟悉度</span><select id="vocabFamiliarity"><option value="1">1 陌生</option><option value="2" selected>2 模糊</option><option value="3">3 普通</option><option value="4">4 熟悉</option><option value="5">5 已掌握</option></select></label>
             </div>
             <label style="margin-top:12px;display:block"><span>例句</span><textarea id="vocabExample" rows="4" placeholder="The revised delivery note was sent to procurement."></textarea></label>
-            <div class="storage-actions"><button class="btn primary" id="saveVocab">儲存單字</button><button class="btn" id="resetVocabForm">清空表單</button></div>
+            <div class="storage-actions"><button class="btn primary" id="saveVocab">存储单词</button><button class="btn" id="resetVocabForm">清空表单</button></div>
           </article>
           <article class="card">
-            <h3 style="margin-top:0">單字概況</h3>
+            <h3 style="margin-top:0">单词概况</h3>
             <div class="mini-list" id="vocabSummary"></div>
           </article>
         </div>
-        <div class="section-head"><div><h2>單字清單</h2><p>熟悉度越低、到期日越早，越會排在前面。</p></div></div>
+        <div class="section-head"><div><h2>单词清单</h2><p>熟悉度越低、到期日越早，越会排在前面。</p></div></div>
         <div id="vocabList"></div>
       </section>
 
       <section id="autoVocabView" class="view">
         <div class="toolbar">
           <div>
-            <h2 style="margin:0">多益學習區</h2>
-            <p style="color:var(--muted);margin:5px 0 0">把題庫單字、核心文法、商務搭配與合法外部資源整理在同一個學習工作台。</p>
+            <h2 style="margin:0">托业学习区</h2>
+            <p style="color:var(--muted);margin:5px 0 0">把题库单词、核心语法、商务搭配与合法外部资源整理在同一个学习工作台。</p>
           </div>
-          <div class="badges learning-hub-badges"><span class="badge">18 個文法主題</span><span class="badge gray">79 組搭配</span><span class="badge gray">170 詞廣域補庫</span></div>
+          <div class="badges learning-hub-badges"><span class="badge">18 个语法主题</span><span class="badge gray">79 组搭配</span><span class="badge gray">170 词广域补库</span></div>
         </div>
 
-        <div class="learning-tabs" role="tablist" aria-label="多益學習內容">
-          <button class="learning-tab active" id="learningTabVocabulary" role="tab" aria-selected="true" aria-controls="learningVocabularyPanel" data-learning-tab="vocabulary">A-Z 單字詞庫</button>
-          <button class="learning-tab" id="learningTabGrammar" role="tab" aria-selected="false" aria-controls="learningGrammarPanel" tabindex="-1" data-learning-tab="grammar">文法教材</button>
+        <div class="learning-tabs" role="tablist" aria-label="托业学习内容">
+          <button class="learning-tab active" id="learningTabVocabulary" role="tab" aria-selected="true" aria-controls="learningVocabularyPanel" data-learning-tab="vocabulary">A-Z 单词词库</button>
+          <button class="learning-tab" id="learningTabGrammar" role="tab" aria-selected="false" aria-controls="learningGrammarPanel" tabindex="-1" data-learning-tab="grammar">语法教材</button>
           <button class="learning-tab" id="learningTabCollocations" role="tab" aria-selected="false" aria-controls="learningCollocationsPanel" tabindex="-1" data-learning-tab="collocations">常用搭配</button>
-          <button class="learning-tab" id="learningTabResources" role="tab" aria-selected="false" aria-controls="learningResourcesPanel" tabindex="-1" data-learning-tab="resources">開放資源</button>
+          <button class="learning-tab" id="learningTabResources" role="tab" aria-selected="false" aria-controls="learningResourcesPanel" tabindex="-1" data-learning-tab="resources">开放资源</button>
         </div>
 
         <section class="learning-panel active" id="learningVocabularyPanel" role="tabpanel" aria-labelledby="learningTabVocabulary" data-learning-panel="vocabulary">
           <div class="learning-panel-head">
-            <div><h3>A-Z 分級單字詞庫</h3><p>整合題庫即時抽字與廣域教材補庫；依考試適配度分層，不把進階一般詞誤標成多益必背。</p></div>
-            <div class="group"><button class="btn primary" id="practiceCoreVocab">只練多益核心</button><button class="btn" id="refreshAutoVocab">重新整理詞庫</button></div>
+            <div><h3>A-Z 分级单词词库</h3><p>整合题库即时抽字与广域教材补库；依考试适配度分层，不把进阶一般词误标成托业必背。</p></div>
+            <div class="group"><button class="btn primary" id="practiceCoreVocab">只练托业核心</button><button class="btn" id="refreshAutoVocab">重新整理词库</button></div>
           </div>
 
           <div class="stats-grid auto-vocab-stats">
-            <article class="card"><div class="stat-label">學習詞條總數</div><div class="stat-value" id="autoVocabTotal">0</div><div class="stat-foot">題庫抽字＋廣域補充</div></article>
-            <article class="card"><div class="stat-label">已完成詞條</div><div class="stat-value" id="autoVocabKnown">0</div><div class="stat-foot">含中文、KK、詞性</div></article>
-            <article class="card"><div class="stat-label">待補詞庫</div><div class="stat-value" id="autoVocabPending">0</div><div class="stat-foot">新題目會先進入這裡</div></article>
-            <article class="card"><div class="stat-label">目前篩選</div><div class="stat-value" id="autoVocabShown">0</div><div class="stat-foot">顯示於下方卡片</div></article>
+            <article class="card"><div class="stat-label">学习词条总数</div><div class="stat-value" id="autoVocabTotal">0</div><div class="stat-foot">题库抽字＋广域补充</div></article>
+            <article class="card"><div class="stat-label">已完成词条</div><div class="stat-value" id="autoVocabKnown">0</div><div class="stat-foot">含中文、KK、词性</div></article>
+            <article class="card"><div class="stat-label">待补词库</div><div class="stat-value" id="autoVocabPending">0</div><div class="stat-foot">新题目会先进入这里</div></article>
+            <article class="card"><div class="stat-label">目前筛选</div><div class="stat-value" id="autoVocabShown">0</div><div class="stat-foot">显示于下方卡片</div></article>
           </div>
-          <div class="fit-progress-grid" id="vocabFitProgress" aria-label="分級詞彙學習進度"></div>
+          <div class="fit-progress-grid" id="vocabFitProgress" aria-label="分级词汇学习进度"></div>
 
           <article class="card auto-vocab-panel">
             <div class="form-grid">
-              <label><span>搜尋單字</span><input id="autoVocabSearch" type="text" placeholder="warranty / 採購 / /ˈvɛndɚ/"></label>
-              <label><span>顯示模式</span><select id="autoVocabStatus"><option value="all" selected>全部詞條</option><option value="known">完整詞條</option><option value="pending">待補資料</option></select></label>
-              <label><span>排序</span><select id="autoVocabSort"><option value="alpha" selected>A-Z</option><option value="frequency">題庫出現次數</option></select></label>
-              <label><span>來源 Part</span><select id="autoVocabPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
-              <label><span>詞庫來源</span><select id="autoVocabSource"><option value="all" selected>全部來源</option><option value="questions">現有題庫</option><option value="davinci">達文西廣域詞庫</option></select></label>
-              <label><span>考試適配</span><select id="autoVocabFit"><option value="all" selected>全部層級</option><option value="toeic-core">多益核心</option><option value="toeic-extended">多益延伸</option><option value="broad">雅思／托福廣域</option></select></label>
+              <label><span>搜索单词</span><input id="autoVocabSearch" type="text" placeholder="warranty / 采购 / /ˈvɛndɚ/"></label>
+              <label><span>显示模式</span><select id="autoVocabStatus"><option value="all" selected>全部词条</option><option value="known">完整词条</option><option value="pending">待补资料</option></select></label>
+              <label><span>排序</span><select id="autoVocabSort"><option value="alpha" selected>A-Z</option><option value="frequency">题库出现次数</option></select></label>
+              <label><span>来源 Part</span><select id="autoVocabPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
+              <label><span>词库来源</span><select id="autoVocabSource"><option value="all" selected>全部来源</option><option value="questions">现有题库</option><option value="davinci">达文西广域词库</option></select></label>
+              <label><span>考试适配</span><select id="autoVocabFit"><option value="all" selected>全部层级</option><option value="toeic-core">托业核心</option><option value="toeic-extended">托业延伸</option><option value="broad">雅思／托福广域</option></select></label>
             </div>
-            <div class="vocab-fit-legend" aria-label="單字適配度圖例">
-              <span class="fit-chip toeic-core">多益核心：商務與題庫高頻</span>
-              <span class="fit-chip toeic-extended">多益延伸：情境閱讀可見</span>
-              <span class="fit-chip broad">雅思／托福廣域：一般進階</span>
+            <div class="vocab-fit-legend" aria-label="单词适配度图例">
+              <span class="fit-chip toeic-core">托业核心：商务与题库高频</span>
+              <span class="fit-chip toeic-extended">托业延伸：情境阅读可见</span>
+              <span class="fit-chip broad">雅思／托福广域：一般进阶</span>
             </div>
-            <p class="vocab-fit-note">適配度依本站題庫交集與常見商務情境人工判斷，並非 ETS、IELTS 或 TOEFL 官方字表。</p>
+            <p class="vocab-fit-note">适配度依本站题库交集与常见商务情境人工判断，并非 ETS、IELTS 或 TOEFL 官方字表。</p>
             <div class="az-strip" id="autoVocabLetters"></div>
           </article>
 
           <div class="section-head">
-            <div><h2>單字卡</h2><p>題庫詞優先採用題目原句；廣域補充使用重新編寫的例句並標示教材來源頁。</p></div>
+            <div><h2>单词卡</h2><p>题库词优先采用题目原句；广域补充使用重新编写的例句并标示教材来源页。</p></div>
           </div>
           <div id="autoVocabList" class="auto-vocab-grid"></div>
           <div class="learning-load-more" id="autoVocabLoadMoreWrap" hidden>
-            <span id="autoVocabDisplayCount">目前顯示 0 / 0 個</span>
-            <button class="btn" id="autoVocabLoadMore">再載入 100 個</button>
+            <span id="autoVocabDisplayCount">目前显示 0 / 0 个</span>
+            <button class="btn" id="autoVocabLoadMore">再载入 100 个</button>
           </div>
         </section>
 
         <section class="learning-panel" id="learningGrammarPanel" role="tabpanel" aria-labelledby="learningTabGrammar" data-learning-panel="grammar" hidden>
           <div class="learning-panel-head">
-            <div><h3>多益文法路線</h3><p>從句子骨架到倒裝與省略；每個主題都會列出規則、雙語例句、常見陷阱與現有可練題數。</p></div>
+            <div><h3>托业语法路线</h3><p>从句子骨架到倒装与省略；每个主题都会列出规则、双语例句、常见陷阱与现有可练题数。</p></div>
             <div class="learning-metrics" aria-live="polite">
-              <span><strong id="learningGrammarShown">0</strong> 個主題</span>
-              <span><strong id="learningGrammarQuestions">0</strong> 題可練</span>
+              <span><strong id="learningGrammarShown">0</strong> 个主题</span>
+              <span><strong id="learningGrammarQuestions">0</strong> 题可练</span>
             </div>
           </div>
           <article class="card learning-filter-panel">
             <div class="form-grid">
-              <label><span>搜尋文法</span><input id="learningGrammarSearch" type="search" placeholder="時態 / 倒裝 / 關係子句"></label>
-              <label><span>程度</span><select id="learningGrammarLevel"><option value="all" selected>全部程度</option><option value="basic">基礎 400–700</option><option value="advanced">進階 700–950</option></select></label>
-              <label><span>對應題型</span><select id="learningGrammarPart"><option value="all" selected>Part 5＋6</option><option value="5">Part 5</option><option value="6">Part 6</option></select></label>
-              <label><span>排序</span><select id="learningGrammarSort"><option value="path" selected>學習順序</option><option value="questions">可練題數</option><option value="title">主題名稱</option></select></label>
+              <label><span>搜索语法</span><input id="learningGrammarSearch" type="search" placeholder="时态 / 倒装 / 关系子句"></label>
+              <label><span>程度</span><select id="learningGrammarLevel"><option value="all" selected>全部程度</option><option value="basic">基础 400–700</option><option value="advanced">进阶 700–950</option></select></label>
+              <label><span>对应题型</span><select id="learningGrammarPart"><option value="all" selected>Part 5＋6</option><option value="5">Part 5</option><option value="6">Part 6</option></select></label>
+              <label><span>排序</span><select id="learningGrammarSort"><option value="path" selected>学习顺序</option><option value="questions">可练题数</option><option value="title">主题名称</option></select></label>
             </div>
           </article>
           <div id="learningGrammarList" class="learning-topic-grid"></div>
@@ -455,14 +455,14 @@
 
         <section class="learning-panel" id="learningCollocationsPanel" role="tabpanel" aria-labelledby="learningTabCollocations" data-learning-panel="collocations" hidden>
           <div class="learning-panel-head">
-            <div><h3>高頻商務搭配</h3><p>以完整片語記憶動詞與名詞的自然組合，避免只靠單字中文硬湊答案。</p></div>
-            <div class="group"><span class="learning-result-count"><strong id="learningCollocationShown">0</strong> 組</span><button class="btn primary" id="practiceCollocations">練搭配題</button></div>
+            <div><h3>高频商务搭配</h3><p>以完整片语记忆动词与名词的自然组合，避免只靠单词中文硬凑答案。</p></div>
+            <div class="group"><span class="learning-result-count"><strong id="learningCollocationShown">0</strong> 组</span><button class="btn primary" id="practiceCollocations">练搭配题</button></div>
           </div>
           <article class="card learning-filter-panel">
             <div class="form-grid">
-              <label><span>搜尋搭配</span><input id="learningCollocationSearch" type="search" placeholder="meeting / 付款 / verb + noun"></label>
-              <label><span>情境</span><select id="learningCollocationCategory"><option value="all" selected>全部情境</option><option value="meetings">會議與專案</option><option value="operations">營運與行政</option><option value="hr">人資與職涯</option><option value="finance">財務與採購</option><option value="customer">顧客服務</option><option value="travel">差旅與交通</option></select></label>
-              <label><span>來源 Part</span><select id="learningCollocationPart"><option value="all" selected>全部 Part</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="7">Part 7</option></select></label>
+              <label><span>搜索搭配</span><input id="learningCollocationSearch" type="search" placeholder="meeting / 付款 / verb + noun"></label>
+              <label><span>情境</span><select id="learningCollocationCategory"><option value="all" selected>全部情境</option><option value="meetings">会议与专案</option><option value="operations">营运与行政</option><option value="hr">人资与职涯</option><option value="finance">财务与采购</option><option value="customer">顾客服务</option><option value="travel">差旅与交通</option></select></label>
+              <label><span>来源 Part</span><select id="learningCollocationPart"><option value="all" selected>全部 Part</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="7">Part 7</option></select></label>
             </div>
           </article>
           <div id="learningCollocationList" class="collocation-grid"></div>
@@ -470,10 +470,10 @@
 
         <section class="learning-panel" id="learningResourcesPanel" role="tabpanel" aria-labelledby="learningTabResources" data-learning-panel="resources" hidden>
           <div class="learning-panel-head">
-            <div><h3>開放與官方學習資源</h3><p>以新分頁開啟來源網站；本站只做導讀與連結，不複製外部教材或未授權試題。</p></div>
-            <span class="learning-result-count"><strong id="learningResourceCount">0</strong> 個已核對來源</span>
+            <div><h3>开放与官方学习资源</h3><p>以新分页开启来源网站；本站只做导读与链接，不复制外部教材或未授权试题。</p></div>
+            <span class="learning-result-count"><strong id="learningResourceCount">0</strong> 个已核对来源</span>
           </div>
-          <div class="resource-note">「開放授權」與「免費瀏覽」不是同一件事。每張資源卡會標示存取方式與授權摘要；實際再利用時仍以來源頁最新條款為準。</div>
+          <div class="resource-note">「开放授权」与「免费浏览」不是同一件事。每张资源卡会标示存取方式与授权摘要；实际再利用时仍以来源页最新条款为准。</div>
           <div id="learningResourceList" class="learning-resource-grid"></div>
         </section>
       </section>
@@ -481,25 +481,25 @@
       <section id="vocabReviewView" class="view">
         <div class="toolbar">
           <div>
-            <h2 style="margin:0">單字複習</h2>
-            <p style="color:var(--muted);margin:5px 0 0">用分級完整詞條練英翻中、例句填空與聽音辨字。</p>
+            <h2 style="margin:0">单词复习</h2>
+            <p style="color:var(--muted);margin:5px 0 0">用分级完整词条练英翻中、例句填空与听音辨字。</p>
           </div>
         </div>
 
         <div class="setup-grid">
           <article class="card">
-            <h3 style="margin-top:0">建立單字測驗</h3>
+            <h3 style="margin-top:0">建立单词测验</h3>
             <div class="form-grid">
-              <label><span>題型</span><select id="vocabReviewMode"><option value="mixed" selected>混合題型</option><option value="meaning">英翻中</option><option value="cloze">例句填空</option><option value="audio">聽音辨字</option></select></label>
-              <label><span>題數</span><select id="vocabReviewCount"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
-              <label><span>來源 Part</span><select id="vocabReviewPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
-              <label><span>出題來源</span><select id="vocabReviewSource"><option value="known" selected>全部完整詞條</option><option value="toeic-core">只練多益核心</option><option value="toeic-extended">只練多益延伸</option><option value="broad">只練雅思／托福廣域</option><option value="personal">個人單字本</option></select></label>
+              <label><span>题型</span><select id="vocabReviewMode"><option value="mixed" selected>混合题型</option><option value="meaning">英翻中</option><option value="cloze">例句填空</option><option value="audio">听音辨字</option></select></label>
+              <label><span>题数</span><select id="vocabReviewCount"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
+              <label><span>来源 Part</span><select id="vocabReviewPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
+              <label><span>出题来源</span><select id="vocabReviewSource"><option value="known" selected>全部完整词条</option><option value="toeic-core">只练托业核心</option><option value="toeic-extended">只练托业延伸</option><option value="broad">只练雅思／托福广域</option><option value="personal">个人单词本</option></select></label>
             </div>
-            <button class="btn primary" id="startVocabReview" style="width:100%;margin-top:18px;padding:14px">開始單字複習</button>
+            <button class="btn primary" id="startVocabReview" style="width:100%;margin-top:18px;padding:14px">开始单词复习</button>
           </article>
 
           <article class="card">
-            <h3 style="margin-top:0">可用單字</h3>
+            <h3 style="margin-top:0">可用单词</h3>
             <div class="mini-list" id="vocabReviewSummary"></div>
           </article>
         </div>
@@ -512,8 +512,8 @@
           <div class="progress"><div id="vocabQuizProgress"></div></div>
           <div id="vocabQuizArea" class="vocab-quiz-area"></div>
           <div class="quiz-actions">
-            <button class="btn danger" id="resetVocabReview">重設單字測驗</button>
-            <button class="btn primary" id="nextVocabQuestion" disabled>下一題</button>
+            <button class="btn danger" id="resetVocabReview">重设单词测验</button>
+            <button class="btn primary" id="nextVocabQuestion" disabled>下一题</button>
           </div>
         </article>
       </section>
@@ -521,59 +521,59 @@
       <section id="sprintView" class="view">
         <div class="toolbar sprint-toolbar">
           <div>
-            <h2 style="margin:0">五天衝刺工作台</h2>
-            <p style="color:var(--muted);margin:5px 0 0">有一定底子者的考前壓縮計畫：每天只處理一組核心任務。</p>
+            <h2 style="margin:0">五天冲刺工作台</h2>
+            <p style="color:var(--muted);margin:5px 0 0">有一定底子者的考前压缩计划：每天只处理一组核心任务。</p>
           </div>
-          <button class="btn danger" id="resetSprint">重設五天進度</button>
+          <button class="btn danger" id="resetSprint">重设五天进度</button>
         </div>
 
         <section class="sprint-overview" aria-labelledby="sprintDayTitle">
           <div class="sprint-overview-main">
             <div class="badges"><span class="badge" id="sprintDayBadge">Day 1</span><span class="badge gray" id="sprintDayFocus">Part 5 + Part 1</span></div>
-            <h2 id="sprintDayTitle">建立弱點基準</h2>
+            <h2 id="sprintDayTitle">建立弱点基准</h2>
             <p id="sprintDayGoal"></p>
-            <div class="progress" role="progressbar" aria-label="五天任務完成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sprintProgressTrack"><div id="sprintProgressBar"></div></div>
-            <small id="sprintProgressText">0 / 15 項任務</small>
+            <div class="progress" role="progressbar" aria-label="五天任务完成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sprintProgressTrack"><div id="sprintProgressBar"></div></div>
+            <small id="sprintProgressText">0 / 15 项任务</small>
           </div>
-          <div class="sprint-day-tabs" id="sprintDayTabs" role="tablist" aria-label="選擇衝刺日"></div>
+          <div class="sprint-day-tabs" id="sprintDayTabs" role="tablist" aria-label="选择冲刺日"></div>
         </section>
 
         <div class="sprint-work-grid">
           <section aria-labelledby="sprintTasksTitle">
-            <div class="section-head"><div><h2 id="sprintTasksTitle">今日任務</h2><p>完成後勾選，進度長期儲存在本機。</p></div></div>
+            <div class="section-head"><div><h2 id="sprintTasksTitle">今日任务</h2><p>完成后勾选，进度长期存储在本机。</p></div></div>
             <div class="sprint-task-list" id="sprintTaskList"></div>
           </section>
           <section aria-labelledby="sprintLogTitle">
-            <div class="section-head"><div><h2 id="sprintLogTitle">練習紀錄</h2><p>外部題目只記數據與主要錯因。</p></div></div>
+            <div class="section-head"><div><h2 id="sprintLogTitle">练习记录</h2><p>外部题目只记数据与主要错因。</p></div></div>
             <form class="card sprint-log-form" id="sprintLogForm">
               <div class="form-grid">
-                <label><span>練習來源</span><select id="sprintLogSource"><option value="ets">ETS 官方</option><option value="abceed">abceed</option><option value="leaton">獵頓英語</option><option value="xdf">新東方</option><option value="other">其他合法素材</option></select></label>
-                <label><span>題數</span><input id="sprintLogTotal" type="number" min="1" max="200" value="20" required></label>
-                <label><span>答對</span><input id="sprintLogCorrect" type="number" min="0" max="200" value="0" required></label>
-                <label><span>主要錯因</span><select id="sprintLogError"></select></label>
+                <label><span>练习来源</span><select id="sprintLogSource"><option value="ets">ETS 官方</option><option value="abceed">abceed</option><option value="leaton">猎顿英语</option><option value="xdf">新东方</option><option value="other">其他合法素材</option></select></label>
+                <label><span>题数</span><input id="sprintLogTotal" type="number" min="1" max="200" value="20" required></label>
+                <label><span>答对</span><input id="sprintLogCorrect" type="number" min="0" max="200" value="0" required></label>
+                <label><span>主要错因</span><select id="sprintLogError"></select></label>
               </div>
-              <label><span>簡短備註</span><input id="sprintLogNote" type="text" maxlength="80" placeholder="例：because / because of 混淆"></label>
-              <div class="group"><button class="btn primary" type="submit">記錄這次練習</button><button class="btn" type="button" id="sprintFindCard">回手冊查考點</button></div>
+              <label><span>简短备注</span><input id="sprintLogNote" type="text" maxlength="80" placeholder="例：because / because of 混淆"></label>
+              <div class="group"><button class="btn primary" type="submit">记录这次练习</button><button class="btn" type="button" id="sprintFindCard">回手册查考点</button></div>
             </form>
           </section>
         </div>
 
         <div class="stats-grid sprint-stats">
-          <article class="card"><div class="stat-label">累積題數</div><div class="stat-value" id="sprintLoggedTotal">0</div><div class="stat-foot">所有外部練習</div></article>
-          <article class="card"><div class="stat-label">整體正確率</div><div class="stat-value" id="sprintLoggedAccuracy">0%</div><div class="stat-foot">依紀錄計算</div></article>
-          <article class="card"><div class="stat-label">主要錯因</div><div class="stat-value" id="sprintTopError" style="font-size:21px">—</div><div class="stat-foot">V / G / L / P / T / C</div></article>
-          <article class="card"><div class="stat-label">手冊卡片</div><div class="stat-value" id="sprintCardCount">0</div><div class="stat-foot">原始 JSON 資料</div></article>
+          <article class="card"><div class="stat-label">累积题数</div><div class="stat-value" id="sprintLoggedTotal">0</div><div class="stat-foot">所有外部练习</div></article>
+          <article class="card"><div class="stat-label">整体正确率</div><div class="stat-value" id="sprintLoggedAccuracy">0%</div><div class="stat-foot">依记录计算</div></article>
+          <article class="card"><div class="stat-label">主要错因</div><div class="stat-value" id="sprintTopError" style="font-size:21px">—</div><div class="stat-foot">V / G / L / P / T / C</div></article>
+          <article class="card"><div class="stat-label">手册卡片</div><div class="stat-value" id="sprintCardCount">0</div><div class="stat-foot">原始 JSON 资料</div></article>
         </div>
 
-        <div class="section-head"><div><h2>三軌資源配置</h2><p>50% 官方校準、30% 智慧刷題、20% 中文補強。</p></div></div>
+        <div class="section-head"><div><h2>三轨资源配置</h2><p>50% 官方校准、30% 智慧刷题、20% 中文补强。</p></div></div>
         <div class="sprint-source-grid" id="sprintSourceGrid"></div>
 
-        <div class="section-head"><div><h2>手冊技巧卡</h2><p id="sprintCardStatus">載入五天手冊卡片中。</p></div></div>
+        <div class="section-head"><div><h2>手册技巧卡</h2><p id="sprintCardStatus">载入五天手册卡片中。</p></div></div>
         <article class="card sprint-card-filter">
           <div class="form-grid">
-            <label><span>搜尋卡片</span><input id="sprintCardSearch" type="search" placeholder="because / Part 2 / 固定搭配"></label>
-            <label><span>分類</span><select id="sprintCardCategory"><option value="all">全部分類</option></select></label>
-            <label><span>顯示範圍</span><select id="sprintCardScope"><option value="day" selected>今天相關</option><option value="all">全部 103 張</option></select></label>
+            <label><span>搜索卡片</span><input id="sprintCardSearch" type="search" placeholder="because / Part 2 / 固定搭配"></label>
+            <label><span>分类</span><select id="sprintCardCategory"><option value="all">全部分类</option></select></label>
+            <label><span>显示范围</span><select id="sprintCardScope"><option value="day" selected>今天相关</option><option value="all">全部 103 张</option></select></label>
           </div>
         </article>
         <div class="sprint-card-grid" id="sprintCardList"></div>
@@ -582,25 +582,25 @@
       <section id="strategyView" class="view">
         <div class="toolbar">
           <div>
-            <h2 style="margin:0">答題技巧專區</h2>
-            <p style="color:var(--muted);margin:5px 0 0">把相同解題戰術的題目聚在一起：先學判斷訊號，再練同類題。</p>
+            <h2 style="margin:0">答题技巧专区</h2>
+            <p style="color:var(--muted);margin:5px 0 0">把相同解题战术的题目聚在一起：先学判断讯号，再练同类题。</p>
           </div>
-          <div class="group"><button class="btn primary" id="startStrategyMix">隨機技巧 20 題</button></div>
+          <div class="group"><button class="btn primary" id="startStrategyMix">随机技巧 20 题</button></div>
         </div>
 
         <div class="stats-grid strategy-stats">
-          <article class="card"><div class="stat-label">技巧分類</div><div class="stat-value" id="strategyTotal">0</div><div class="stat-foot">依題庫自動歸類</div></article>
-          <article class="card"><div class="stat-label">已分類題目</div><div class="stat-value" id="strategyMapped">0</div><div class="stat-foot">可直接開始練習</div></article>
-          <article class="card"><div class="stat-label">高頻戰術</div><div class="stat-value" id="strategyHighYield">0</div><div class="stat-foot">命中 20 題以上</div></article>
-          <article class="card"><div class="stat-label">目前顯示</div><div class="stat-value" id="strategyShown">0</div><div class="stat-foot">受篩選條件影響</div></article>
+          <article class="card"><div class="stat-label">技巧分类</div><div class="stat-value" id="strategyTotal">0</div><div class="stat-foot">依题库自动归类</div></article>
+          <article class="card"><div class="stat-label">已分类题目</div><div class="stat-value" id="strategyMapped">0</div><div class="stat-foot">可直接开始练习</div></article>
+          <article class="card"><div class="stat-label">高频战术</div><div class="stat-value" id="strategyHighYield">0</div><div class="stat-foot">命中 20 题以上</div></article>
+          <article class="card"><div class="stat-label">目前显示</div><div class="stat-value" id="strategyShown">0</div><div class="stat-foot">受筛选条件影响</div></article>
         </div>
 
         <article class="card strategy-panel">
           <div class="form-grid">
-            <label><span>搜尋技巧</span><input id="strategySearch" type="text" placeholder="詞性 / Part 2 / 雙篇 / 同義改寫"></label>
-            <label><span>來源 Part</span><select id="strategyPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
-            <label><span>技巧類型</span><select id="strategyType"><option value="all" selected>全部類型</option><option value="grammar">文法快判</option><option value="reading">閱讀定位</option><option value="listening">聽力戰術</option><option value="vocabulary">字彙搭配</option></select></label>
-            <label><span>排序</span><select id="strategySort"><option value="yield" selected>高命中優先</option><option value="part">Part 順序</option><option value="level">難度階梯</option></select></label>
+            <label><span>搜索技巧</span><input id="strategySearch" type="text" placeholder="词性 / Part 2 / 双篇 / 同义改写"></label>
+            <label><span>来源 Part</span><select id="strategyPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
+            <label><span>技巧类型</span><select id="strategyType"><option value="all" selected>全部类型</option><option value="grammar">语法快判</option><option value="reading">阅读定位</option><option value="listening">听力战术</option><option value="vocabulary">词汇搭配</option></select></label>
+            <label><span>排序</span><select id="strategySort"><option value="yield" selected>高命中优先</option><option value="part">Part 顺序</option><option value="level">难度阶梯</option></select></label>
           </div>
         </article>
 
@@ -612,49 +612,49 @@
       <section id="readingView" class="view">
         <div class="toolbar literacy-toolbar">
           <div>
-            <h2 style="margin:0">閱讀素養專區</h2>
-            <p style="color:var(--muted);margin:5px 0 0">每題都有人工核對的證據句與選項診斷，不使用自動生成線索。</p>
+            <h2 style="margin:0">阅读素养专区</h2>
+            <p style="color:var(--muted);margin:5px 0 0">每题都有人工核对的证据句与选项诊断，不使用自动生成线索。</p>
           </div>
-          <button class="btn primary" id="startLiteracyMix">開始精選題組</button>
+          <button class="btn primary" id="startLiteracyMix">开始精选题组</button>
         </div>
 
         <div class="stats-grid literacy-stats">
-          <article class="card"><div class="stat-label">精選題目</div><div class="stat-value" id="literacyQuestionCount">0</div><div class="stat-foot">完整題組抽取</div></article>
-          <article class="card"><div class="stat-label">閱讀能力</div><div class="stat-value" id="literacySkillCount">0</div><div class="stat-foot">可分項訓練</div></article>
-          <article class="card"><div class="stat-label">人工標註</div><div class="stat-value" id="literacyAnnotatedCount">0</div><div class="stat-foot">證據句與選項診斷</div></article>
-          <article class="card"><div class="stat-label">目前篩選</div><div class="stat-value" id="literacyCurrentCount">0</div><div class="stat-foot">符合能力條件</div></article>
+          <article class="card"><div class="stat-label">精选题目</div><div class="stat-value" id="literacyQuestionCount">0</div><div class="stat-foot">完整题组抽取</div></article>
+          <article class="card"><div class="stat-label">阅读能力</div><div class="stat-value" id="literacySkillCount">0</div><div class="stat-foot">可分项训练</div></article>
+          <article class="card"><div class="stat-label">人工标注</div><div class="stat-value" id="literacyAnnotatedCount">0</div><div class="stat-foot">证据句与选项诊断</div></article>
+          <article class="card"><div class="stat-label">目前筛选</div><div class="stat-value" id="literacyCurrentCount">0</div><div class="stat-foot">符合能力条件</div></article>
         </div>
 
-        <section class="literacy-workflow" aria-label="閱讀判斷流程">
-          <div><span>1</span><strong>先讀題幹</strong><small>確認問的是規則、順序、數據或立場</small></div>
-          <div><span>2</span><strong>回文定位</strong><small>找限制詞、轉折詞與跨文件時間</small></div>
-          <div><span>3</span><strong>證據作答</strong><small>選能被原文明確支持的答案</small></div>
+        <section class="literacy-workflow" aria-label="阅读判断流程">
+          <div><span>1</span><strong>先读题干</strong><small>确认问的是规则、顺序、数据或立场</small></div>
+          <div><span>2</span><strong>回文定位</strong><small>找限制词、转折词与跨文件时间</small></div>
+          <div><span>3</span><strong>证据作答</strong><small>选能被原文明确支持的答案</small></div>
         </section>
 
         <article class="card literacy-filter">
-          <label><span>訓練能力</span><select id="readingSkillSelect">
+          <label><span>训练能力</span><select id="readingSkillSelect">
             <option value="all" selected>全部能力</option>
-            <option value="條件例外">條件與例外</option>
-            <option value="流程順序">流程與順序</option>
-            <option value="跨文件推論">跨文件推論</option>
-            <option value="數據判讀">數據判讀</option>
-            <option value="目的意圖">目的與意圖</option>
-            <option value="語氣立場">語氣與立場</option>
+            <option value="条件例外">条件与例外</option>
+            <option value="流程顺序">流程与顺序</option>
+            <option value="跨文件推论">跨文件推论</option>
+            <option value="数据判读">数据判读</option>
+            <option value="目的意图">目的与意图</option>
+            <option value="语气立场">语气与立场</option>
           </select></label>
         </article>
         <div id="literacySkillGrid" class="literacy-skill-grid"></div>
       </section>
 
       <section id="historyView" class="view">
-        <div class="toolbar"><div><h2 style="margin:0">歷史成績</h2><p style="color:var(--muted);margin:5px 0 0">最多保留最近 50 次。</p></div><button class="btn danger" id="clearHistory">清空紀錄</button></div>
-        <div class="card" style="overflow:auto"><table><thead><tr><th>日期</th><th>模式</th><th>題數</th><th>答對</th><th>正確率</th><th>題型</th></tr></thead><tbody id="historyRows"></tbody></table></div>
-        <div class="section-head"><div><h2>逐題答案與詳解</h2><p>使用 Local Storage 長期保存；同一題會累積最近 20 次作答，而不是重複建立卡片。</p></div><div class="group"><button class="btn" id="exportAnswerArchive">匯出解析</button><button class="btn danger" id="clearAnswerArchive">清空解析</button></div></div>
+        <div class="toolbar"><div><h2 style="margin:0">历史成绩</h2><p style="color:var(--muted);margin:5px 0 0">最多保留最近 50 次。</p></div><button class="btn danger" id="clearHistory">清空记录</button></div>
+        <div class="card" style="overflow:auto"><table><thead><tr><th>日期</th><th>模式</th><th>题数</th><th>答对</th><th>正确率</th><th>题型</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+        <div class="section-head"><div><h2>逐题答案与详解</h2><p>使用 Local Storage 长期保存；同一题会累积最近 20 次作答，而不是重复建立卡片。</p></div><div class="group"><button class="btn" id="exportAnswerArchive">导出解析</button><button class="btn danger" id="clearAnswerArchive">清空解析</button></div></div>
         <article class="card answer-archive-filter">
           <div class="form-grid">
-            <label><span>搜尋</span><input id="answerArchiveSearch" type="search" placeholder="題目、分類、解析"></label>
-            <label><span>來源 Part</span><select id="answerArchivePart"><option value="all">全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
-            <label><span>最近結果</span><select id="answerArchiveResult"><option value="all">全部結果</option><option value="correct">最近答對</option><option value="wrong">最近答錯／未答</option></select></label>
-            <label><span>排序</span><select id="answerArchiveSort"><option value="recent">最近作答</option><option value="attempts">作答次數</option><option value="part">Part 與題號</option></select></label>
+            <label><span>搜索</span><input id="answerArchiveSearch" type="search" placeholder="题目、分类、解析"></label>
+            <label><span>来源 Part</span><select id="answerArchivePart"><option value="all">全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
+            <label><span>最近结果</span><select id="answerArchiveResult"><option value="all">全部结果</option><option value="correct">最近答对</option><option value="wrong">最近答错／未答</option></select></label>
+            <label><span>排序</span><select id="answerArchiveSort"><option value="recent">最近作答</option><option value="attempts">作答次数</option><option value="part">Part 与题号</option></select></label>
           </div>
           <div class="answer-archive-summary" id="answerArchiveSummary"></div>
         </article>
@@ -663,69 +663,69 @@
 
       <section id="analyticsView" class="view">
         <div class="toolbar">
-          <div><h2 style="margin:0">長期弱點分析</h2><p style="color:var(--muted);margin:5px 0 0">依所有已完成練習累積，不只看最近一次。</p></div>
-          <button class="btn danger" id="clearAnalytics">清空分析資料</button>
+          <div><h2 style="margin:0">长期弱点分析</h2><p style="color:var(--muted);margin:5px 0 0">依所有已完成练习累积，不只看最近一次。</p></div>
+          <button class="btn danger" id="clearAnalytics">清空分析资料</button>
         </div>
         <div class="stats-grid">
-          <article class="card"><div class="stat-label">分析題數</div><div class="stat-value" id="analyticsTotal">0</div><div class="stat-foot">完成後才納入</div></article>
+          <article class="card"><div class="stat-label">分析题数</div><div class="stat-value" id="analyticsTotal">0</div><div class="stat-foot">完成后才纳入</div></article>
           <article class="card"><div class="stat-label">Listening</div><div class="stat-value" id="analyticsListening">0%</div><div class="stat-foot">Part 1–4</div></article>
           <article class="card"><div class="stat-label">Reading</div><div class="stat-value" id="analyticsReading">0%</div><div class="stat-foot">Part 5–7</div></article>
-          <article class="card"><div class="stat-label">最弱分類</div><div class="stat-value" id="analyticsWeakest" style="font-size:20px">—</div><div class="stat-foot">至少作答 3 題</div></article>
-          <article class="card"><div class="stat-label">最弱技巧</div><div class="stat-value" id="analyticsWeakestStrategy" style="font-size:20px">—</div><div class="stat-foot">依答題技巧歸因</div></article>
-          <article class="card"><div class="stat-label">技巧掌握度</div><div class="stat-value" id="analyticsMastery">0%</div><div class="stat-foot">已練技巧平均</div></article>
+          <article class="card"><div class="stat-label">最弱分类</div><div class="stat-value" id="analyticsWeakest" style="font-size:20px">—</div><div class="stat-foot">至少作答 3 题</div></article>
+          <article class="card"><div class="stat-label">最弱技巧</div><div class="stat-value" id="analyticsWeakestStrategy" style="font-size:20px">—</div><div class="stat-foot">依答题技巧归因</div></article>
+          <article class="card"><div class="stat-label">技巧掌握度</div><div class="stat-value" id="analyticsMastery">0%</div><div class="stat-foot">已练技巧平均</div></article>
         </div>
         <article class="card mastery-panel" style="margin-top:18px">
           <div class="section-head" style="margin-top:0">
-            <div><h2>技巧掌握度雷達</h2><p>以答題紀錄回推 12 種解題戰術的掌握情況。</p></div>
+            <div><h2>技巧掌握度雷达</h2><p>以答题记录回推 12 种解题战术的掌握情况。</p></div>
           </div>
           <div id="strategyMasteryGrid" class="mastery-grid"></div>
         </article>
         <div class="analytics-grid" style="margin-top:18px">
-          <article class="card"><h3 style="margin-top:0">依 Part 統計</h3><div id="partAnalytics"></div></article>
-          <article class="card"><h3 style="margin-top:0">依考點分類</h3><div id="categoryAnalytics"></div></article>
+          <article class="card"><h3 style="margin-top:0">依 Part 统计</h3><div id="partAnalytics"></div></article>
+          <article class="card"><h3 style="margin-top:0">依考点分类</h3><div id="categoryAnalytics"></div></article>
         </div>
         <article class="card" style="margin-top:18px">
-          <h3 style="margin-top:0">系統建議</h3>
+          <h3 style="margin-top:0">系统建议</h3>
           <div id="analyticsRecommendations" class="mini-list"></div>
         </article>
       </section>
 
       <section id="storageView" class="view">
-        <div class="section-head"><div><h2>儲存中心</h2><p>本機資料各自分工，需要跨裝置時再建立加密雲端備份。</p></div></div>
+        <div class="section-head"><div><h2>存储中心</h2><p>本机资料各自分工，需要跨装置时再建立加密云端备份。</p></div></div>
         <article class="card cloud-sync-card">
           <div class="cloud-sync-head">
             <div>
-              <div class="badges"><span class="badge">Cloud Sync</span><span class="badge gray">跨裝置</span><span class="badge green">裝置端加密</span></div>
-              <h3>同步收藏與學習紀錄</h3>
-              <p>收藏、錯題、個人單字、複習排程、歷史成績與逐題詳解會先在本機加密，再保存到雲端。持有完整代碼的裝置才能解密。</p>
+              <div class="badges"><span class="badge">Cloud Sync</span><span class="badge gray">跨装置</span><span class="badge green">装置端加密</span></div>
+              <h3>同步收藏与学习记录</h3>
+              <p>收藏、错题、个人单词、复习排程、历史成绩与逐题详解会先在本机加密，再保存到云端。持有完整代码的装置才能解密。</p>
             </div>
-            <div class="cloud-sync-security" aria-label="同步安全說明"><strong>AES-256-GCM</strong><span>雲端只保存密文</span></div>
+            <div class="cloud-sync-security" aria-label="同步安全说明"><strong>AES-256-GCM</strong><span>云端只保存密文</span></div>
           </div>
           <div class="cloud-sync-grid">
             <section class="cloud-sync-pane" aria-labelledby="cloudCreateTitle">
               <span class="cloud-sync-step">1</span>
-              <h4 id="cloudCreateTitle">建立同步代碼</h4>
-              <p>每次建立都會產生一組新代碼；舊代碼不會被改寫。</p>
-              <button class="btn primary" id="createCloudBackup">建立加密備份</button>
+              <h4 id="cloudCreateTitle">建立同步代码</h4>
+              <p>每次建立都会产生一组新代码；旧代码不会被改写。</p>
+              <button class="btn primary" id="createCloudBackup">建立加密备份</button>
               <div class="cloud-code-result" id="cloudCodeResult" hidden>
-                <label for="cloudGeneratedCode">本次同步代碼</label>
+                <label for="cloudGeneratedCode">本次同步代码</label>
                 <div class="cloud-code-row">
                   <output id="cloudGeneratedCode" for="createCloudBackup"></output>
-                  <button class="icon-btn" id="copyCloudCode" type="button" title="複製同步代碼" aria-label="複製同步代碼">⧉</button>
+                  <button class="icon-btn" id="copyCloudCode" type="button" title="复制同步代码" aria-label="复制同步代码">⧉</button>
                 </div>
-                <small>請妥善保存；遺失代碼後，本站也無法解開雲端密文。</small>
+                <small>请妥善保存；遗失代码后，本站也无法解开云端密文。</small>
               </div>
             </section>
             <section class="cloud-sync-pane" aria-labelledby="cloudRestoreTitle">
               <span class="cloud-sync-step">2</span>
-              <h4 id="cloudRestoreTitle">在其他裝置讀取</h4>
-              <label for="cloudSyncCode">貼上同步代碼</label>
+              <h4 id="cloudRestoreTitle">在其他装置读取</h4>
+              <label for="cloudSyncCode">贴上同步代码</label>
               <input id="cloudSyncCode" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TQ1-...">
-              <button class="btn" id="previewCloudBackup">讀取並預覽</button>
+              <button class="btn" id="previewCloudBackup">读取并预览</button>
               <div class="cloud-preview" id="cloudBackupPreview" hidden aria-live="polite"></div>
               <div class="storage-actions cloud-import-actions" id="cloudImportActions" hidden>
-                <button class="btn primary" id="mergeCloudBackup">補入本機缺少資料</button>
-                <button class="btn danger" id="overwriteCloudBackup">以雲端完整覆蓋</button>
+                <button class="btn primary" id="mergeCloudBackup">补入本机缺少资料</button>
+                <button class="btn danger" id="overwriteCloudBackup">以云端完整覆盖</button>
               </div>
             </section>
           </div>
@@ -734,98 +734,98 @@
         <div class="storage-grid">
           <article class="card storage-card">
             <div class="badges"><span class="badge">Cookie</span><span class="badge gray">小型偏好</span></div>
-            <h3>每日練習目標</h3>
-            <p>Cookie 容量小、會隨同網域請求送出，因此只放不敏感的小型偏好。</p>
-            <label><span>每日目標題數</span><input id="cookieDailyGoal" type="number" min="1" max="200" value="20"></label>
+            <h3>每日练习目标</h3>
+            <p>Cookie 容量小、会随同网域请求送出，因此只放不敏感的小型偏好。</p>
+            <label><span>每日目标题数</span><input id="cookieDailyGoal" type="number" min="1" max="200" value="20"></label>
             <label><span>保留期限</span><select id="cookieExpireDays"><option value="7">7 天</option><option value="30" selected>30 天</option><option value="90">90 天</option></select></label>
-            <div class="storage-actions"><button class="btn primary" id="saveCookieGoal">儲存 Cookie</button><button class="btn danger" id="clearCookieGoal">清除 Cookie</button></div>
+            <div class="storage-actions"><button class="btn primary" id="saveCookieGoal">存储 Cookie</button><button class="btn danger" id="clearCookieGoal">清除 Cookie</button></div>
             <div class="mini-list" id="cookieSummary"></div>
           </article>
 
           <article class="card storage-card">
-            <div class="badges"><span class="badge">Local Storage</span><span class="badge gray">長期資料</span></div>
-            <h3>學習資料備份</h3>
-            <p>錯題、歷史、逐題解析、弱點分析、間隔複習與自訂題庫都適合長期保存在本機。</p>
+            <div class="badges"><span class="badge">Local Storage</span><span class="badge gray">长期资料</span></div>
+            <h3>学习资料备份</h3>
+            <p>错题、历史、逐题解析、弱点分析、间隔复习与自订题库都适合长期保存在本机。</p>
             <div class="mini-list" id="localStorageSummary"></div>
-            <div class="storage-actions"><button class="btn primary" id="exportLearningState">匯出學習備份</button><button class="btn" id="refreshStorageSummary">重新整理</button></div>
+            <div class="storage-actions"><button class="btn primary" id="exportLearningState">导出学习备份</button><button class="btn" id="refreshStorageSummary">重新整理</button></div>
           </article>
 
           <article class="card storage-card">
-            <div class="badges"><span class="badge">Session Storage</span><span class="badge gray">單分頁暫存</span></div>
-            <h3>本分頁考場筆記</h3>
-            <p>這份筆記只保留在目前分頁，不會同步到其他視窗，關閉分頁後自然消失。</p>
-            <label><span>臨時筆記</span><textarea id="sessionScratchpad" rows="8" placeholder="例如：容易混淆的介系詞、剛才聽到的關鍵字、待查單字..."></textarea></label>
-            <div class="storage-actions"><button class="btn danger" id="clearSessionScratchpad">清除本分頁筆記</button></div>
+            <div class="badges"><span class="badge">Session Storage</span><span class="badge gray">单分页暂存</span></div>
+            <h3>本分页考场笔记</h3>
+            <p>这份笔记只保留在目前分页，不会同步到其他窗口，关闭分页后自然消失。</p>
+            <label><span>临时笔记</span><textarea id="sessionScratchpad" rows="8" placeholder="例如：容易混淆的介词、刚才听到的关键字、待查单词..."></textarea></label>
+            <div class="storage-actions"><button class="btn danger" id="clearSessionScratchpad">清除本分页笔记</button></div>
             <div class="mini-list" id="sessionStorageSummary"></div>
           </article>
         </div>
         <article class="card" style="margin-top:18px">
           <h3 style="margin-top:0">本站目前分工</h3>
           <div class="storage-map">
-            <div><strong>Cookie</strong><span>每日目標題數、上次造訪日期，小而可過期。</span></div>
-            <div><strong>Local Storage</strong><span>錯題、歷史成績、逐題答案與詳解、自訂題庫、間隔複習排程、弱點分析。</span></div>
-            <div><strong>Session Storage</strong><span>本分頁考場筆記與短暫狀態，不跨視窗共享。</span></div>
+            <div><strong>Cookie</strong><span>每日目标题数、上次造访日期，小而可过期。</span></div>
+            <div><strong>Local Storage</strong><span>错题、历史成绩、逐题答案与详解、自订题库、间隔复习排程、弱点分析。</span></div>
+            <div><strong>Session Storage</strong><span>本分页考场笔记与短暂状态，不跨窗口共享。</span></div>
           </div>
         </article>
       </section>
 
       <section id="bankView" class="view">
-        <div class="section-head"><div><h2>題庫管理</h2><p>可匯出內建題庫格式，擴充後再匯入。</p></div></div>
+        <div class="section-head"><div><h2>题库管理</h2><p>可导出内建题库格式，扩充后再导入。</p></div></div>
         <div class="setup-grid">
           <article class="card">
-            <h3 style="margin-top:0">匯入題庫 JSON</h3>
-            <p style="color:var(--muted);line-height:1.7">匯入的題目會存進 localStorage。相同 id 的題目會覆蓋舊資料。</p>
+            <h3 style="margin-top:0">导入题库 JSON</h3>
+            <p style="color:var(--muted);line-height:1.7">导入的题目会存进 localStorage。相同 id 的题目会覆盖旧资料。</p>
             <input type="file" id="importFile" accept=".json,application/json">
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
-              <button class="btn primary" id="importBank">匯入</button><button class="btn" id="exportBank">匯出完整題庫</button>
-              <button class="btn danger" id="resetBank">移除自訂題庫</button>
+              <button class="btn primary" id="importBank">导入</button><button class="btn" id="exportBank">导出完整题库</button>
+              <button class="btn danger" id="resetBank">移除自订题库</button>
             </div>
           </article>
           <article class="card">
-            <h3 style="margin-top:0">題庫格式</h3>
+            <h3 style="margin-top:0">题库格式</h3>
             <pre style="white-space:pre-wrap;background:var(--surface-2);padding:14px;border-radius:12px;border:1px solid var(--line);font-size:12px;overflow:auto">{
   "id": "CUSTOM-001",
   "part": "5",
   "difficulty": "600",
-  "category": "介系詞",
+  "category": "介词",
   "prompt": "Question...",
   "choices": ["A","B","C","D"],
   "answer": 0,
   "explanation": "中文解析",
-  "translation": "中文翻譯",
+  "translation": "中文翻译",
   "passage": "",
   "audioText": "",
-  "sourceLabel": "自行填寫的來源名稱（會標示為個人匯入）"
+  "sourceLabel": "自行填写的来源名称（会标示为个人导入）"
 }</pre>
           </article>
         </div>
-        <div class="section-head"><div><h2>合法模擬題來源庫</h2><p>收集可外連的官方與免費練習來源；本站只保留連結、授權判定與原創出題靈感，不搬運題文。</p></div></div>
+        <div class="section-head"><div><h2>合法模拟题来源库</h2><p>收集可外连的官方与免费练习来源；本站只保留链接、授权判定与原创出题灵感，不搬运题文。</p></div></div>
         <div class="stats-grid source-stats">
-          <article class="card"><div class="stat-label">來源總數</div><div class="stat-value" id="sourceTotal">0</div><div class="stat-foot">外部連結與判定</div></article>
-          <article class="card"><div class="stat-label">官方來源</div><div class="stat-value" id="sourceOfficial">0</div><div class="stat-foot">ETS / 官方委辦</div></article>
-          <article class="card"><div class="stat-label">免費練習</div><div class="stat-value" id="sourceFree">0</div><div class="stat-foot">僅外連不複製</div></article>
-          <article class="card"><div class="stat-label">匯入規則</div><div class="stat-value" style="font-size:20px">Link-only</div><div class="stat-foot">不爬題、不重發</div></article>
+          <article class="card"><div class="stat-label">来源总数</div><div class="stat-value" id="sourceTotal">0</div><div class="stat-foot">外部链接与判定</div></article>
+          <article class="card"><div class="stat-label">官方来源</div><div class="stat-value" id="sourceOfficial">0</div><div class="stat-foot">ETS / 官方委办</div></article>
+          <article class="card"><div class="stat-label">免费练习</div><div class="stat-value" id="sourceFree">0</div><div class="stat-foot">仅外连不复制</div></article>
+          <article class="card"><div class="stat-label">导入规则</div><div class="stat-value" style="font-size:20px">Link-only</div><div class="stat-foot">不爬题、不重发</div></article>
         </div>
         <article class="card source-policy">
-          <strong>收集原則</strong>
-          <p>合法來源庫只放「去哪裡看／怎麼判斷可用性」。若來源沒有明確允許重製，本站不會複製題目文字、圖片、音檔、答案或解析；新題一律以原創商務情境重新撰寫。</p>
+          <strong>收集原则</strong>
+          <p>合法来源库只放「去哪里看／怎么判断可用性」。若来源没有明确允许重制，本站不会复制题目文字、图片、音频、答案或解析；新题一律以原创商务情境重新撰写。</p>
         </article>
         <div id="legalSourceList" class="source-grid"></div>
-        <div class="section-head"><div><h2>題目品質後台</h2><p>標記停用、爭議答案、待複查題目，並查看每題答對率。</p></div></div>
+        <div class="section-head"><div><h2>题目质量后台</h2><p>标记停用、争议答案、待复查题目，并查看每题答对率。</p></div></div>
         <div class="stats-grid quality-stats">
-          <article class="card"><div class="stat-label">題庫總量</div><div class="stat-value" id="qualityTotal">0</div><div class="stat-foot">含自訂題</div></article>
-          <article class="card"><div class="stat-label">已停用</div><div class="stat-value" id="qualityDisabled">0</div><div class="stat-foot">不進一般練習</div></article>
-          <article class="card"><div class="stat-label">爭議答案</div><div class="stat-value" id="qualityDisputed">0</div><div class="stat-foot">需人工確認</div></article>
-          <article class="card"><div class="stat-label">待複查</div><div class="stat-value" id="qualityReview">0</div><div class="stat-foot">品質工作佇列</div></article>
-          <article class="card"><div class="stat-label">自動稽核</div><div class="stat-value" id="qualityAutoIssues">0</div><div class="stat-foot">結構錯誤與提醒</div></article>
+          <article class="card"><div class="stat-label">题库总量</div><div class="stat-value" id="qualityTotal">0</div><div class="stat-foot">含自订题</div></article>
+          <article class="card"><div class="stat-label">已停用</div><div class="stat-value" id="qualityDisabled">0</div><div class="stat-foot">不进一般练习</div></article>
+          <article class="card"><div class="stat-label">争议答案</div><div class="stat-value" id="qualityDisputed">0</div><div class="stat-foot">需人工确认</div></article>
+          <article class="card"><div class="stat-label">待复查</div><div class="stat-value" id="qualityReview">0</div><div class="stat-foot">质量工作伫列</div></article>
+          <article class="card"><div class="stat-label">自动稽核</div><div class="stat-value" id="qualityAutoIssues">0</div><div class="stat-foot">结构错误与提醒</div></article>
         </div>
         <div class="quality-audit-hint" id="qualityAuditHint"></div>
         <article class="card quality-panel">
           <div class="form-grid">
-            <label><span>搜尋題目</span><input id="qualitySearch" type="text" placeholder="P5-169 / cybersecurity / 詞性"></label>
-            <label><span>狀態</span><select id="qualityStatus"><option value="all" selected>全部題目</option><option value="active">啟用中</option><option value="disabled">已停用</option><option value="disputed">爭議答案</option><option value="review">待複查</option><option value="audit">自動稽核警示</option></select></label>
-            <label><span>來源 Part</span><select id="qualityPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
-            <label><span>排序</span><select id="qualitySort"><option value="accuracy" selected>低答對率優先</option><option value="attempts">作答次數優先</option><option value="id">題號 A-Z</option></select></label>
+            <label><span>搜索题目</span><input id="qualitySearch" type="text" placeholder="P5-169 / cybersecurity / 词性"></label>
+            <label><span>状态</span><select id="qualityStatus"><option value="all" selected>全部题目</option><option value="active">启用中</option><option value="disabled">已停用</option><option value="disputed">争议答案</option><option value="review">待复查</option><option value="audit">自动稽核警示</option></select></label>
+            <label><span>来源 Part</span><select id="qualityPart"><option value="all" selected>全部 Part</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select></label>
+            <label><span>排序</span><select id="qualitySort"><option value="accuracy" selected>低答对率优先</option><option value="attempts">作答次数优先</option><option value="id">题号 A-Z</option></select></label>
           </div>
         </article>
         <div id="qualityList" class="quality-list"></div>
@@ -833,19 +833,19 @@
     </div>
   </main>
 </div>
-<nav class="mobile-dock" aria-label="手機主要導覽">
-  <button class="active" data-mobile-nav="homeView"><span>⌂</span><small>總覽</small></button>
-  <button data-mobile-nav="setupView"><span>▶</span><small>練習</small></button>
-  <button data-mobile-nav="readingView"><span>▤</span><small>閱讀</small></button>
-  <button data-mobile-nav="wrongView"><span>✎</span><small>複習</small></button>
+<nav class="mobile-dock" aria-label="手机主要导航">
+  <button class="active" data-mobile-nav="homeView"><span>⌂</span><small>总览</small></button>
+  <button data-mobile-nav="setupView"><span>▶</span><small>练习</small></button>
+  <button data-mobile-nav="readingView"><span>▤</span><small>阅读</small></button>
+  <button data-mobile-nav="wrongView"><span>✎</span><small>复习</small></button>
   <button id="mobileMore"><span>☰</span><small>更多</small></button>
 </nav>
 <dialog class="part1-image-dialog" id="part1ImageDialog" aria-labelledby="part1ImageDialogTitle">
   <div class="part1-image-dialog-head">
-    <h2 id="part1ImageDialogTitle">圖片檢視</h2>
+    <h2 id="part1ImageDialogTitle">图片检视</h2>
     <div class="part1-image-dialog-actions">
-      <button class="icon-btn" id="togglePart1ImageZoom" type="button" aria-label="放大圖片內容" title="放大圖片">＋</button>
-      <button class="icon-btn" id="closePart1ImageDialog" type="button" aria-label="關閉圖片檢視" title="關閉">×</button>
+      <button class="icon-btn" id="togglePart1ImageZoom" type="button" aria-label="放大图片内容" title="放大图片">＋</button>
+      <button class="icon-btn" id="closePart1ImageDialog" type="button" aria-label="关闭图片检视" title="关闭">×</button>
     </div>
   </div>
   <div class="part1-image-preview-stage" id="part1ImagePreviewStage">
@@ -854,18 +854,18 @@
 </dialog>
 <dialog class="mock-section-dialog" id="mockSectionResultDialog" aria-labelledby="mockSectionResultTitle" aria-describedby="mockSectionResultDescription">
   <div class="mock-section-dialog-body">
-    <div class="badges"><span class="badge" id="mockSectionResultBadge">Listening 完成</span><span class="badge gray">非官方換算</span></div>
+    <div class="badges"><span class="badge" id="mockSectionResultBadge">Listening 完成</span><span class="badge gray">非官方换算</span></div>
     <h2 id="mockSectionResultTitle">Listening 已完成</h2>
-    <p id="mockSectionResultDescription">成績已保存。Reading 計時尚未開始。</p>
+    <p id="mockSectionResultDescription">成绩已保存。Reading 计时尚未开始。</p>
     <div class="mock-section-score-grid">
-      <div><span>答對題數</span><strong id="mockSectionRawScore">0 / 100</strong></div>
-      <div><span>預估分數</span><strong id="mockSectionScaledScore">5 / 495</strong></div>
+      <div><span>答对题数</span><strong id="mockSectionRawScore">0 / 100</strong></div>
+      <div><span>预估分数</span><strong id="mockSectionScaledScore">5 / 495</strong></div>
     </div>
     <div class="mock-section-break" id="mockSectionBreakNote">
-      <strong>現在可以安心休息</strong>
-      <span>Reading 的 75 分鐘倒數會在你按下開始後才啟動，重新整理頁面也能回到這個休息點。</span>
+      <strong>现在可以安心休息</strong>
+      <span>Reading 的 75 分钟倒数会在你按下开始后才启动，重新整理页面也能回到这个休息点。</span>
     </div>
-    <button class="btn primary mock-section-action" id="mockSectionResultAction" type="button">開始 Reading 75 分鐘</button>
+    <button class="btn primary mock-section-action" id="mockSectionResultAction" type="button">开始 Reading 75 分钟</button>
   </div>
 </dialog>
 <aside class="selection-translate-menu" id="selectionTranslateMenu" role="dialog" aria-labelledby="selectionLookupWord" hidden>
@@ -874,14 +874,14 @@
       <span class="selection-translate-kicker">英中快查</span>
       <strong id="selectionLookupWord"></strong>
     </div>
-    <button class="icon-btn" id="closeSelectionLookup" type="button" aria-label="關閉翻譯選單" title="關閉">×</button>
+    <button class="icon-btn" id="closeSelectionLookup" type="button" aria-label="关闭翻译菜单" title="关闭">×</button>
   </div>
   <div class="selection-translate-pronunciation" id="selectionLookupPronunciation" hidden></div>
-  <div class="selection-translate-result" id="selectionLookupResult" aria-live="polite">翻譯中…</div>
+  <div class="selection-translate-result" id="selectionLookupResult" aria-live="polite">翻译中…</div>
   <div class="selection-translate-source" id="selectionLookupSource"></div>
   <div class="selection-translate-actions">
-    <button class="btn primary" id="selectionAddVocab" type="button" disabled>加入個人單字本</button>
-    <button class="btn" id="selectionLookupOnly" type="button">僅查看</button>
+    <button class="btn primary" id="selectionAddVocab" type="button" disabled>加入个人单词本</button>
+    <button class="btn" id="selectionLookupOnly" type="button">仅查看</button>
   </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>

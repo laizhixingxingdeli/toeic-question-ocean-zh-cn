@@ -66,7 +66,7 @@ test("encrypted cloud codes preview, merge, and overwrite learning records acros
       },
       async read(recordId) {
         const record = window.__cloudRecords.get(recordId);
-        if (!record) throw new Error("找不到這組同步代碼");
+        if (!record) throw new Error("找不到这组同步代码");
         return structuredClone(record);
       }
     });
@@ -98,7 +98,7 @@ test("encrypted cloud codes preview, merge, and overwrite learning records acros
       id: "VOC-CLOUD",
       key: "invoice",
       word: "invoice",
-      meaning: "發票",
+      meaning: "发票",
       familiarity: 2,
       nextReviewAt: 1,
       createdAt: 1,
@@ -125,8 +125,8 @@ test("encrypted cloud codes preview, merge, and overwrite learning records acros
     localStorage.setItem("toeicOcean.reviewSchedule.v1", "{}");
   });
   await page.locator("#previewCloudBackup").click();
-  await expect(page.locator("#cloudBackupPreview")).toContainText("題目收藏");
-  await expect(page.locator("#cloudBackupPreview")).toContainText("逐題詳解");
+  await expect(page.locator("#cloudBackupPreview")).toContainText("题目收藏");
+  await expect(page.locator("#cloudBackupPreview")).toContainText("逐题详解");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("toeicOcean.favoriteQuestions.v1")))).toEqual(["LOCAL-KEEP"]);
 
   await page.locator("#mergeCloudBackup").click();
@@ -136,7 +136,7 @@ test("encrypted cloud codes preview, merge, and overwrite learning records acros
   page.once("dialog", dialog => dialog.accept());
   await page.locator("#overwriteCloudBackup").click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("toeicOcean.favoriteQuestions.v1")))).toEqual(["P5-001"]);
-  await expect(page.locator("#cloudSyncStatus")).toContainText("已覆蓋");
+  await expect(page.locator("#cloudSyncStatus")).toContainText("已覆盖");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBe(0);
   await expectNoSeriousA11yViolations(page, "#storageView");
@@ -178,8 +178,8 @@ test("Part 1 practice keeps image, displayed choices, and spoken order aligned",
   const image = page.locator(".part1-image-frame img");
   await expect(image).toBeVisible();
   expect(await image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator(".part1-figure figcaption")).toContainText(/Pexels|AI 生成情境圖/);
-  await expect(page.locator("#quizProgressTrack")).toHaveAttribute("aria-valuetext", "第 1 題，共 5 題");
+  await expect(page.locator(".part1-figure figcaption")).toContainText(/Pexels|AI 生成情境图/);
+  await expect(page.locator("#quizProgressTrack")).toHaveAttribute("aria-valuetext", "第 1 题，共 5 题");
 
   const imageSource = await image.getAttribute("src");
   const zoomButton = page.locator("[data-preview-image]");
@@ -223,7 +223,7 @@ test("desktop selection translates before optionally saving to the vocabulary bo
       headers: { "access-control-allow-origin": "*" },
       body: JSON.stringify({
         responseStatus: 200,
-        responseData: { translatedText: "設施監控協議" }
+        responseData: { translatedText: "设施监控协议" }
       })
     });
   });
@@ -234,8 +234,8 @@ test("desktop selection translates before optionally saving to the vocabulary bo
 
   await selectPracticeText(page, "FACILITY MONITORING AGREEMENT");
   await expect(page.locator("#selectionTranslateMenu")).toBeVisible();
-  await expect(page.locator("#selectionLookupResult")).toHaveText("設施監控協議");
-  await expect(page.locator("#selectionLookupSource")).toContainText("線上翻譯");
+  await expect(page.locator("#selectionLookupResult")).toHaveText("设施监控协议");
+  await expect(page.locator("#selectionLookupSource")).toContainText("在线翻译");
   await page.locator("#selectionLookupOnly").click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("toeicOcean.vocab.v1") || "[]"))).toHaveLength(0);
 
@@ -245,7 +245,7 @@ test("desktop selection translates before optionally saving to the vocabulary bo
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("toeicOcean.vocab.v1") || "[]")[0]);
   expect(saved).toMatchObject({
     word: "FACILITY MONITORING AGREEMENT",
-    meaning: "設施監控協議",
+    meaning: "设施监控协议",
     part: "7",
     sourceQuestionId: "P7-R104-Q1"
   });
@@ -260,7 +260,7 @@ test("mobile and tablet long press open an in-viewport translation menu without 
       headers: { "access-control-allow-origin": "*" },
       body: JSON.stringify({
         responseStatus: 200,
-        responseData: { translatedText: "年度基本費用" }
+        responseData: { translatedText: "年度基本费用" }
       })
     });
   });
@@ -271,7 +271,7 @@ test("mobile and tablet long press open an in-viewport translation menu without 
 
   await selectPracticeText(page, "Annual base fee", "touch");
   await expect(page.locator("#selectionTranslateMenu")).toBeVisible();
-  await expect(page.locator("#selectionLookupResult")).toHaveText("年度基本費用");
+  await expect(page.locator("#selectionLookupResult")).toHaveText("年度基本费用");
   const layout = await page.locator("#selectionTranslateMenu").evaluate((element) => {
     const rect = element.getBoundingClientRect();
     return {
@@ -480,11 +480,11 @@ test("Part 3 audio announces the group and reads prompts five seconds apart", as
 test("Part 3 directions and all three questions appear before grouped practice", async ({ page }) => {
   await navigate(page, "setupView");
   await page.locator("#partSelect").selectOption("3");
-  await expect(page.locator("#directionReferenceContent")).toContainText("PART 3 簡短對話");
+  await expect(page.locator("#directionReferenceContent")).toContainText("PART 3 简短对话");
   await expect(page.locator("#directionReferenceContent")).toContainText("three questions");
   await page.locator("#countSelect").selectOption("5");
   await page.locator("#startPractice").click();
-  await expect(page.locator(".part-direction-cue")).toContainText("PART 3 簡短對話");
+  await expect(page.locator(".part-direction-cue")).toContainText("PART 3 简短对话");
   await expect(page.locator(".group-overview .group-question")).toHaveCount(3);
 });
 
@@ -493,7 +493,7 @@ test("Reading directions show the 75-minute overview and switch by part", async 
   await page.locator('[data-direction-tab="3"]').focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('[data-direction-tab="4"]')).toBeFocused();
-  await expect(page.locator("#directionReferenceContent")).toContainText("PART 4 簡短獨白");
+  await expect(page.locator("#directionReferenceContent")).toContainText("PART 4 简短独白");
   await page.locator('[data-direction-tab="reading"]').click();
   await expect(page.locator("#directionReferenceContent")).toContainText("75 minutes");
   await page.locator("#partSelect").selectOption("6");
@@ -502,7 +502,7 @@ test("Reading directions show the 75-minute overview and switch by part", async 
   await page.locator("#partSelect").selectOption("5");
   await page.locator("#countSelect").selectOption("5");
   await page.locator("#startPractice").click();
-  await expect(page.locator(".reading-intro-strip")).toContainText("閱讀測驗共 75 分鐘");
+  await expect(page.locator(".reading-intro-strip")).toContainText("阅读测验共 75 分钟");
   await expect(page.locator(".part-direction-cue")).toContainText("PART 5 句子填空");
 });
 
@@ -519,7 +519,7 @@ test("Part 5 directions open ten complete exercises with questions, choices, and
   await expect(page.locator("#part5GuideList .part5-guide-question")).toHaveCount(12);
   await expect(page.locator("#part5GuideList .part5-guide-choices li")).toHaveCount(48);
   await expect(page.locator("#part5GuideAnswerKey button")).toHaveCount(12);
-  await expect(page.locator("#practicePart5GuideExercise")).toContainText("12 題");
+  await expect(page.locator("#practicePart5GuideExercise")).toContainText("12 题");
   await expect(page.locator("#part5GuideSourceLink")).toHaveAttribute(
     "href",
     "https://www.esl-lounge.com/student/toeic/toeic-045-reading-part-five-1.php"
@@ -548,7 +548,7 @@ test("Part 5 directions open ten complete exercises with questions, choices, and
     completeQuestionCount: 120
   });
 
-  await page.locator("#part5GuideSearch").fill("副詞");
+  await page.locator("#part5GuideSearch").fill("副词");
   const filteredCount = await page.locator("#part5GuideList .part5-guide-item").count();
   expect(filteredCount).toBeGreaterThan(0);
   expect(filteredCount).toBeLessThan(12);
@@ -583,7 +583,7 @@ test("Part 5 and complete Part 6-7 exercise guides start from directions", async
   await expect(page.locator("#practiceView")).toHaveClass(/active/);
   await expect(page.locator("#quizBadges")).toContainText("Q1/12");
   await expect(page.locator("#quizBadges")).toContainText("Part 5");
-  await expect(page.locator("#quizBadges")).toContainText("使用者整理");
+  await expect(page.locator("#quizBadges")).toContainText("用户整理");
   await expect(page.locator("#currentQuestionPrompt")).toContainText("______");
 
   await navigate(page, "setupView");
@@ -602,7 +602,7 @@ test("Part 5 and complete Part 6-7 exercise guides start from directions", async
   await expect(page.locator("#practiceView")).toHaveClass(/active/);
   await expect(page.locator("#quizBadges")).toContainText("Q1/12");
   await expect(page.locator("#quizBadges")).toContainText("Part 6");
-  await expect(page.locator("#quizBadges")).toContainText("使用者整理");
+  await expect(page.locator("#quizBadges")).toContainText("用户整理");
   await expect(page.locator("#questionArea .passage")).toContainText("__________");
   await expect(page.locator("#questionArea .group-question")).toHaveCount(4);
 
@@ -631,7 +631,7 @@ test("Part 5 and complete Part 6-7 exercise guides start from directions", async
   await expect(page.locator("#practiceView")).toHaveClass(/active/);
   await expect(page.locator("#quizBadges")).toContainText("Q1/12");
   await expect(page.locator("#quizBadges")).toContainText("Part 7");
-  await expect(page.locator("#quizBadges")).toContainText("使用者整理");
+  await expect(page.locator("#quizBadges")).toContainText("用户整理");
 
   const guideAudit = await page.evaluate(() => {
     const guides = window.TOEIC_READING_EXERCISE_GUIDES;
@@ -692,8 +692,8 @@ test("Part 6 completion sets and Part 7 literacy documents remain structurally d
     const questions = getActiveBank().filter((question) => question.groupId === "P7-R90");
     startSession(questions, { count: questions.length, seconds: 0, shuffle: false, instant: true, mode: "literacy" });
   });
-  await expect(page.locator(".reading-format-cue.part7")).toContainText("文件閱讀理解");
-  await expect(page.locator(".reading-format-cue.part7")).toContainText("單篇文件");
+  await expect(page.locator(".reading-format-cue.part7")).toContainText("文件阅读理解");
+  await expect(page.locator(".reading-format-cue.part7")).toContainText("单篇文件");
   await expect(page.locator(".group-overview .group-question")).toHaveCount(4);
   await expect(page.locator(".group-overview")).toContainText("In which position marked [1], [2], [3], or [4]");
 
@@ -701,7 +701,7 @@ test("Part 6 completion sets and Part 7 literacy documents remain structurally d
     const questions = getActiveBank().filter((question) => question.groupId === "P7-R107");
     startSession(questions, { count: questions.length, seconds: 0, shuffle: false, instant: true, mode: "literacy" });
   });
-  await expect(page.locator(".reading-format-cue.part7")).toContainText("雙文件");
+  await expect(page.locator(".reading-format-cue.part7")).toContainText("双文件");
   await expect(page.locator(".group-overview .group-question")).toHaveCount(4);
   await expect(page.locator(".passage")).toContainText("FIRST-QUARTER LEAD REPORT");
 });
@@ -723,14 +723,14 @@ test("completed answers and explanations persist in Local Storage", async ({ pag
   await navigate(page, "historyView");
   await expect(page.locator("#answerArchiveList .answer-archive-card")).toHaveCount(5);
   await expect(page.locator("#answerArchiveList .source-badge")).toHaveCount(5);
-  await expect(page.locator("#answerArchiveList").first()).toContainText("詳解：");
-  await expect(page.locator("#answerArchiveSummary")).toContainText("5 題已保存");
+  await expect(page.locator("#answerArchiveList").first()).toContainText("详解：");
+  await expect(page.locator("#answerArchiveSummary")).toContainText("5 题已保存");
 
   await page.reload();
   await expect(page.locator("#totalBank")).toHaveText("1443");
   await navigate(page, "historyView");
   await expect(page.locator("#answerArchiveList .answer-archive-card")).toHaveCount(5);
-  await expect(page.locator("#answerArchiveSummary")).toContainText("5 題已保存");
+  await expect(page.locator("#answerArchiveSummary")).toContainText("5 题已保存");
 });
 
 test("question provenance is complete and external platforms remain link-only", async ({ page }) => {
@@ -740,7 +740,7 @@ test("question provenance is complete and external platforms remain link-only", 
     return {
       total: rows.length,
       incomplete: rows.filter((row) => !row.label || !row.type || !row.detail).map((row) => row.id),
-      mislabeled: rows.filter((row) => /^(ETS|abceed|獵頓|猎顿|Leaton)/i.test(row.label)).map((row) => row.id)
+      mislabeled: rows.filter((row) => /^(ETS|abceed|猎顿|猎顿|Leaton)/i.test(row.label)).map((row) => row.id)
     };
   });
   expect(audit).toEqual({ total: 1443, incomplete: [], mislabeled: [] });
@@ -748,8 +748,8 @@ test("question provenance is complete and external platforms remain link-only", 
   await navigate(page, "bankView");
   await expect(page.locator("#legalSourceList .source-card")).toHaveCount(8);
   await expect(page.locator("#legalSourceList")).toContainText("abceed / Globee");
-  await expect(page.locator("#legalSourceList")).toContainText("獵頓英語 / Leaton");
-  await expect(page.locator("#legalSourceList")).toContainText("不收錄其題文、音檔、答案或解析");
+  await expect(page.locator("#legalSourceList")).toContainText("猎顿英语 / Leaton");
+  await expect(page.locator("#legalSourceList")).toContainText("不收录其题文、音频、答案或解析");
 });
 
 test("mock exam starts with Part 1 without exposing spoken descriptions", async ({ page }) => {
@@ -759,7 +759,7 @@ test("mock exam starts with Part 1 without exposing spoken descriptions", async 
   await expect(page.locator("#quizBadges")).toContainText("Part 1");
   await expect(page.locator(".part1-image-frame img")).toBeVisible();
   await expect(page.locator(".choice")).toHaveCount(4);
-  await expect(page.locator(".choice").first()).toContainText("聆聽敘述後選擇");
+  await expect(page.locator(".choice").first()).toContainText("聆听叙述后选择");
   await expect(page.locator(".choice").first()).not.toContainText("A woman");
   for(let index=0;index<6;index++){
     await page.locator('[data-choice="0"]').click();
@@ -767,7 +767,7 @@ test("mock exam starts with Part 1 without exposing spoken descriptions", async 
   }
   await expect(page.locator("#quizBadges")).toContainText("Part 2");
   await expect(page.locator(".choice")).toHaveCount(3);
-  await expect(page.locator(".choice").first()).toContainText("聆聽回應後選擇");
+  await expect(page.locator(".choice").first()).toContainText("聆听回应后选择");
 });
 
 test("mock exam uses stratified quotas and pauses between section scores", async ({ page }) => {
@@ -786,13 +786,13 @@ test("mock exam uses stratified quotas and pauses between section scores", async
     "6": { "400": 0, "600": 8, "800": 8 },
     "7": { "400": 0, "600": 24, "800": 30 }
   });
-  await expect(page.locator("#mockBlueprintStatus")).toContainText("800+ 90 題");
+  await expect(page.locator("#mockBlueprintStatus")).toContainText("800+ 90 题");
 
   await page.evaluate(() => completeListeningSection("manual"));
   await expect(page.locator("#mockSectionResultDialog")).toBeVisible();
   await expect(page.locator("#mockSectionResultTitle")).toHaveText("Listening 已完成");
   await expect(page.locator("#mockSectionRawScore")).toHaveText("0 / 100");
-  await expect(page.locator("#mockSectionResultDescription")).toContainText("Reading 計時尚未開始");
+  await expect(page.locator("#mockSectionResultDescription")).toContainText("Reading 计时尚未开始");
   const dialogBounds = await page.locator("#mockSectionResultDialog").evaluate((element) => {
     const box = element.getBoundingClientRect();
     return { left: box.left, right: box.right, viewport: innerWidth, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
@@ -805,7 +805,7 @@ test("mock exam uses stratified quotas and pauses between section scores", async
   expect(breakSnapshot.mockSection).toBe("break");
   expect(breakSnapshot.sectionEndsAt).toBeNull();
   await page.waitForTimeout(1100);
-  await expect(page.locator("#mockSectionTime")).toHaveText("Reading 未計時");
+  await expect(page.locator("#mockSectionTime")).toHaveText("Reading 未计时");
 
   await page.locator("#mockSectionResultAction").click();
   await expect(page.locator("#quizBadges")).toContainText("Part 5");
@@ -818,8 +818,8 @@ test("mock exam uses stratified quotas and pauses between section scores", async
   await expect(page.locator("#mockSectionRawScore")).toHaveText("0 / 100");
   await page.locator("#mockSectionResultAction").click();
   await expect(page.locator("#resultView")).toHaveClass(/active/);
-  await expect(page.locator("#estimateGrid .estimate-card").nth(0)).toContainText("0/100 題");
-  await expect(page.locator("#estimateGrid .estimate-card").nth(1)).toContainText("0/100 題");
+  await expect(page.locator("#estimateGrid .estimate-card").nth(0)).toContainText("0/100 题");
+  await expect(page.locator("#estimateGrid .estimate-card").nth(1)).toContainText("0/100 题");
 });
 
 test("home and setup views have no serious automated accessibility violations", async ({ page }) => {
@@ -847,7 +847,7 @@ test("vocabulary entries require Chinese, KK, and part of speech", async ({ page
   const card = page.locator("#autoVocabList .word-card").first();
   await expect(card.locator("h3")).toContainText("team");
   await expect(card.locator("h3 small")).toHaveText("/tim/");
-  await expect(card).toContainText("團隊");
+  await expect(card).toContainText("团队");
   await expect(card).toContainText("The design team is preparing a revised proposal.");
 });
 
@@ -856,7 +856,7 @@ test("learning hub keeps vocabulary and adds grammar, collocations, and resource
   await page.locator("#mobileHome").click();
   await expect(page.locator(".sidebar")).toHaveClass(/mobile-open/);
   await navigate(page, "autoVocabView");
-  await expect(page.locator("#viewTitle")).toHaveText("多益學習區");
+  await expect(page.locator("#viewTitle")).toHaveText("托业学习区");
   await expect(page.locator('[data-learning-tab]')).toHaveCount(4);
   await expect(page.locator('[data-learning-tab="vocabulary"]')).toHaveAttribute("aria-selected", "true");
   expect(Number(await page.locator("#autoVocabKnown").textContent())).toBeGreaterThan(384);
@@ -864,19 +864,19 @@ test("learning hub keeps vocabulary and adds grammar, collocations, and resource
   await expect(page.locator("#autoVocabLoadMore")).toBeVisible();
   await page.locator("#autoVocabSource").selectOption("davinci");
   await expect(page.locator("#autoVocabShown")).toHaveText("170");
-  await expect(page.locator("#autoVocabDisplayCount")).toHaveText("目前顯示 100 / 170 個");
+  await expect(page.locator("#autoVocabDisplayCount")).toHaveText("目前显示 100 / 170 个");
   await expect(page.locator("#vocabFitProgress .fit-progress-item")).toHaveCount(3);
   await page.locator("#autoVocabFit").selectOption("broad");
   const broadCount=Number(await page.locator("#autoVocabShown").textContent());
   expect(broadCount).toBeGreaterThanOrEqual(40);
   await expect(page.locator("#autoVocabList .word-card")).toHaveCount(broadCount);
-  await expect(page.locator("#autoVocabList .fit-chip.broad").first()).toHaveText("雅思／托福廣域");
+  await expect(page.locator("#autoVocabList .fit-chip.broad").first()).toHaveText("雅思／托福广域");
   await page.locator("#autoVocabFit").selectOption("toeic-core");
   await page.locator("#autoVocabSearch").fill("revenue");
   const sourceCard=page.locator("#autoVocabList .word-card");
   await expect(sourceCard).toHaveCount(1);
-  await expect(sourceCard).toContainText("多益核心");
-  await expect(sourceCard).toContainText("達文西 2 p.48");
+  await expect(sourceCard).toContainText("托业核心");
+  await expect(sourceCard).toContainText("达文西 2 p.48");
   await page.locator("#practiceCoreVocab").click();
   await expect(page.locator("#vocabReviewSource")).toHaveValue("toeic-core");
   await expect(page.locator("[data-vocab-choice]")).toHaveCount(4);
@@ -918,7 +918,7 @@ test("five-day sprint tracks tasks, external practice, and handbook cards", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#mobileHome").click();
   await navigate(page, "sprintView");
-  await expect(page.locator("#viewTitle")).toHaveText("五天衝刺工作台");
+  await expect(page.locator("#viewTitle")).toHaveText("五天冲刺工作台");
   await expect(page.locator("[data-sprint-day]")).toHaveCount(5);
   await expect(page.locator("[data-sprint-task]")).toHaveCount(3);
   await expect(page.locator("#sprintSourceGrid .sprint-source-card")).toHaveCount(3);
@@ -926,14 +926,14 @@ test("five-day sprint tracks tasks, external practice, and handbook cards", asyn
   await expect(page.locator("#sprintCardCount")).toHaveText("103");
 
   await page.locator('[data-sprint-task="0"]').check();
-  await expect(page.locator("#sprintProgressText")).toHaveText("1 / 15 項任務");
+  await expect(page.locator("#sprintProgressText")).toHaveText("1 / 15 项任务");
   await page.locator("#sprintLogTotal").fill("20");
   await page.locator("#sprintLogCorrect").fill("15");
   await page.locator("#sprintLogError").selectOption("G");
   await page.locator("#sprintLogForm button[type='submit']").click();
   await expect(page.locator("#sprintLoggedTotal")).toHaveText("20");
   await expect(page.locator("#sprintLoggedAccuracy")).toHaveText("75%");
-  await expect(page.locator("#sprintTopError")).toHaveText("G · 文法");
+  await expect(page.locator("#sprintTopError")).toHaveText("G · 语法");
 
   await page.locator("#sprintFindCard").click();
   await expect(page.locator("#sprintCardList .sprint-handbook-card")).not.toHaveCount(0);

@@ -4,27 +4,27 @@
 
   const optionIndex = (letter) => Math.max(0, "ABCD".indexOf(String(letter || "").toUpperCase()));
   const categoryFor = (testPoint = "") => {
-    if (/固定搭配|搭配|片語動詞/.test(testPoint)) return "固定搭配";
-    if (/詞性|形容詞|副詞|名詞/.test(testPoint)) return "詞性";
-    if (/時態|完成式/.test(testPoint)) return "時態";
-    if (/被動/.test(testPoint)) return "被動語態";
-    if (/連接詞|條件|讓步|對比/.test(testPoint)) return "連接詞";
-    if (/代名詞|關係/.test(testPoint)) return "代名詞";
-    return "商務字彙";
+    if (/固定搭配|搭配|片语动词/.test(testPoint)) return "固定搭配";
+    if (/词性|形容词|副词|名词/.test(testPoint)) return "词性";
+    if (/时态|完成式/.test(testPoint)) return "时态";
+    if (/被动/.test(testPoint)) return "被动语态";
+    if (/连接词|条件|让步|对比/.test(testPoint)) return "连接词";
+    if (/代名词|关系/.test(testPoint)) return "代名词";
+    return "商务词汇";
   };
   const difficultyFor = (testPoint = "") => {
-    if (/倒裝|假設|完成式|分詞構句|關係副詞/.test(testPoint)) return "800";
-    if (/固定搭配|搭配|時態|被動|連接詞|代名詞/.test(testPoint)) return "600";
+    if (/倒装|假设|完成式|分词构句|关系副词/.test(testPoint)) return "800";
+    if (/固定搭配|搭配|时态|被动|连接词|代名词/.test(testPoint)) return "600";
     return "400";
   };
   const tagsFor = (testPoint = "") => {
     const tags = ["part5", "exercise-set", "user-provided"];
     if (/固定搭配|搭配/.test(testPoint)) tags.push("collocation");
-    if (/片語動詞/.test(testPoint)) tags.push("phrasal-verb");
-    if (/詞性/.test(testPoint)) tags.push("word-form");
-    if (/時態|完成式/.test(testPoint)) tags.push("tense");
-    if (/被動/.test(testPoint)) tags.push("passive");
-    if (/連接詞|條件|讓步|對比/.test(testPoint)) tags.push("logic");
+    if (/片语动词/.test(testPoint)) tags.push("phrasal-verb");
+    if (/词性/.test(testPoint)) tags.push("word-form");
+    if (/时态|完成式/.test(testPoint)) tags.push("tense");
+    if (/被动/.test(testPoint)) tags.push("passive");
+    if (/连接词|条件|让步|对比/.test(testPoint)) tags.push("logic");
     return tags;
   };
 
@@ -46,10 +46,10 @@
         exerciseSet: exercise.exercise,
         tags: tagsFor(question.testPoint),
         sourceType: "user",
-        sourceLabel: "使用者整理 × ESL Lounge",
+        sourceLabel: "用户整理 × ESL Lounge",
         sourceProvider: guide.sourceName,
         sourceUrl: exercise.sourceUrl,
-        sourceDetail: "由使用者提供的 Part 5 全題詳解整理檔匯入，保留原始練習連結。"
+        sourceDetail: "由用户提供的 Part 5 全题详解整理档导入，保留原始练习链接。"
       });
     });
   });
@@ -75,7 +75,7 @@
       phrase,
       zh: question.explanation.split("，")[0].replace(`${phrase} 表示`, "").trim() || question.translation,
       category: categoryForPhrase(phrase),
-      pattern: "題庫高頻搭配",
+      pattern: "题库高频搭配",
       parts: ["5"],
       example: question.completedSentence
     });

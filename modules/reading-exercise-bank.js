@@ -4,8 +4,8 @@
 
   const answerIndex = (letter) => Math.max(0, "ABCD".indexOf(String(letter || "").toUpperCase()));
   const difficultyFor = (part, testPoint = "") => {
-    if (part === "7" && /推論|字義|跨|意圖|計算|整合/.test(testPoint)) return "800";
-    if (part === "6" && /句子插入|篇章|假設|完成式|倒裝/.test(testPoint)) return "800";
+    if (part === "7" && /推论|字义|跨|意图|计算|整合/.test(testPoint)) return "800";
+    if (part === "6" && /句子插入|篇章|假设|完成式|倒装/.test(testPoint)) return "800";
     return "600";
   };
 
@@ -17,7 +17,7 @@
           const isPart6 = guide.part === "6";
           const explanation = [
             question.explanation,
-            question.evidenceNote ? `答案線索：${question.evidenceNote}` : "",
+            question.evidenceNote ? `答案线索：${question.evidenceNote}` : "",
             question.distractorAnalysis
           ].filter(Boolean).join(" ");
           window.BUILTIN_BANK.push({
@@ -45,10 +45,10 @@
               ...(isPart6 ? ["sentence-insertion"] : ["literacy-practice"])
             ],
             sourceType: "user",
-            sourceLabel: `使用者整理 × ${guide.sourceName}`,
+            sourceLabel: `用户整理 × ${guide.sourceName}`,
             sourceProvider: guide.sourceName,
             sourceUrl: exercise.sourceUrl,
-            sourceDetail: `由使用者提供的 Part ${guide.part} 全題詳解整理檔匯入，保留原始練習連結。`
+            sourceDetail: `由用户提供的 Part ${guide.part} 全题详解整理档导入，保留原始练习链接。`
           });
         });
       });

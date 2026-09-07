@@ -143,7 +143,7 @@ test("selection translation menu stays usable on a phone", async ({ page }) => {
       headers: { "access-control-allow-origin": "*" },
       body: JSON.stringify({
         responseStatus: 200,
-        responseData: { translatedText: "年度基本費用" }
+        responseData: { translatedText: "年度基本费用" }
       })
     });
   });
@@ -164,7 +164,7 @@ test("selection translation menu stays usable on a phone", async ({ page }) => {
     selection.addRange(range);
     root.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerType: "touch" }));
   });
-  await expect(page.locator("#selectionLookupResult")).toHaveText("年度基本費用");
+  await expect(page.locator("#selectionLookupResult")).toHaveText("年度基本费用");
   await page.evaluate(() => window.getSelection().removeAllRanges());
   await page.addStyleTag({
     content: `*, *::before, *::after { animation: none !important; transition: none !important; }`

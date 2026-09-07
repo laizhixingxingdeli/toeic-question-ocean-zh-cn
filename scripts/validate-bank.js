@@ -74,7 +74,7 @@ if (!Array.isArray(bank)) {
     if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer >= (question.choices || []).length) errors.push(`${label}: invalid answer index`);
     const source = provenance?.resolve(question);
     if (!source || !source.label || !source.type || !source.detail) errors.push(`${label}: missing resolved provenance`);
-    if (/^(?:ETS|abceed|獵頓|猎顿|Leaton)/i.test(source?.label || "") && question.sourceType !== "licensed" && question.sourceType !== "official") {
+    if (/^(?:ETS|abceed|猎顿|猎顿|Leaton)/i.test(source?.label || "") && question.sourceType !== "licensed" && question.sourceType !== "official") {
       errors.push(`${label}: restricted provider label requires verified official or licensed provenance`);
     }
     ["prompt", "explanation"].forEach((field) => {
@@ -88,7 +88,7 @@ if (!Array.isArray(bank)) {
       if (!imagePath.startsWith(`${part1Root}${path.sep}`)) errors.push(`${label}: Part 1 image must stay inside assets/part1`);
       if (!fs.existsSync(imagePath)) errors.push(`${label}: Part 1 image file is missing`);
       if (question.imageOrigin === "ai-generated") {
-        if (question.imageGenerator !== "OpenAI" || question.imageLicense !== "本專案原創模擬素材") errors.push(`${label}: AI image provenance metadata is incomplete`);
+        if (question.imageGenerator !== "OpenAI" || question.imageLicense !== "本专案原创模拟素材") errors.push(`${label}: AI image provenance metadata is incomplete`);
       } else {
         if (!/^https:\/\/www\.pexels\.com\/photo\//i.test(String(question.imageSource || ""))) errors.push(`${label}: Part 1 image source must be a Pexels photo page`);
         if (question.imageLicense !== "Pexels License" || question.imageLicenseUrl !== "https://www.pexels.com/legal-pages/license/") errors.push(`${label}: Part 1 license metadata is incomplete`);
@@ -126,7 +126,7 @@ if (humanReviewed.length !== 159) errors.push(`Expected 159 human-reviewed liter
 const v43Items = Array.isArray(bank) ? bank.filter((question) => /^P5-32[1-4]$|^P7-R7[78]-Q[1-3]$/.test(question.id)) : [];
 if (v43Items.length !== 10) errors.push(`Expected 10 v4.3 questions, received ${v43Items.length}`);
 v43Items.forEach((question) => {
-  if (question.sourceType !== "original" || question.sourceLabel !== "本站原創模擬") errors.push(`${question.id}: explicit original provenance is missing`);
+  if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
 });
 
 const v44Items = Array.isArray(bank) ? bank.filter((question) =>
@@ -135,7 +135,7 @@ const v44Items = Array.isArray(bank) ? bank.filter((question) =>
 if (v44Items.length !== 23) errors.push(`Expected 23 v4.4 questions, received ${v44Items.length}`);
 v44Items.forEach((question) => {
   if (question.difficulty !== "800") errors.push(`${question.id}: v4.4 expansion item must be difficulty 800`);
-  if (question.sourceType !== "original" || question.sourceLabel !== "本站原創模擬") errors.push(`${question.id}: explicit original provenance is missing`);
+  if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
 });
 
 const v45Items = Array.isArray(bank) ? bank.filter((question) =>
@@ -144,7 +144,7 @@ const v45Items = Array.isArray(bank) ? bank.filter((question) =>
 if (v45Items.length !== 25) errors.push(`Expected 25 v4.5 questions, received ${v45Items.length}`);
 v45Items.forEach((question) => {
   if (question.difficulty !== "800") errors.push(`${question.id}: v4.5 expansion item must be difficulty 800`);
-  if (question.sourceType !== "original" || question.sourceLabel !== "本站原創模擬") errors.push(`${question.id}: explicit original provenance is missing`);
+  if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
 });
 
 const correctedPart7 = Array.isArray(bank) ? bank.filter((question) => question.correctedFromPart === "6") : [];
@@ -159,7 +159,7 @@ const v46Items = Array.isArray(bank) ? bank.filter((question) => /^P7-R(?:9[8-9]
 if (v46Items.length !== 24) errors.push(`Expected 24 v4.6 questions, received ${v46Items.length}`);
 v46Items.forEach((question) => {
   if (question.difficulty !== "800") errors.push(`${question.id}: v4.6 expansion item must be difficulty 800`);
-  if (question.sourceType !== "original" || question.sourceLabel !== "本站原創模擬") errors.push(`${question.id}: explicit original provenance is missing`);
+  if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
 });
 
 const correctedPart7Structure = Array.isArray(bank) ? bank.filter((question) => question.structureCorrected === true) : [];
@@ -171,7 +171,7 @@ const v47Items = Array.isArray(bank) ? bank.filter((question) =>
 if (v47Items.length !== 24) errors.push(`Expected 24 v4.7 questions, received ${v47Items.length}`);
 v47Items.forEach((question) => {
   if (question.difficulty !== "800") errors.push(`${question.id}: v4.7 expansion item must be difficulty 800`);
-  if (question.sourceType !== "original" || question.sourceLabel !== "本站原創模擬") errors.push(`${question.id}: explicit original provenance is missing`);
+  if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
 });
 
 if (Array.isArray(bank)) {
@@ -229,7 +229,7 @@ if (!correctedInversion) {
 } else {
   const correctChoice = correctedInversion.choices?.[correctedInversion.answer];
   if (correctChoice !== "was") errors.push(`P5-073: expected correct choice "was", received "${correctChoice}"`);
-  if (!correctedInversion.explanation.includes("雙主詞")) errors.push("P5-073: explanation must identify the double-subject trap");
+  if (!correctedInversion.explanation.includes("双主词")) errors.push("P5-073: explanation must identify the double-subject trap");
 }
 
 if (Array.isArray(bank)) {

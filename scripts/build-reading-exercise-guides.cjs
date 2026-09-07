@@ -13,7 +13,7 @@ const p7Source = readJson(part7Path);
 
 const part6 = {
   part: "6",
-  title: "TOEIC Part 6 Exercise 1-10 全題詳解",
+  title: "TOEIC Part 6 Exercise 1-10 全题详解",
   totalExercises: p6Source.exercises.length,
   totalDocuments: p6Source.exercises.reduce((sum, exercise) => sum + exercise.documents.length, 0),
   totalQuestions: p6Source.exercises.reduce(
@@ -22,7 +22,7 @@ const part6 = {
   ),
   sourceName: "ESL Lounge Student",
   sourceIndex: "https://www.esl-lounge.com/student/toeic-reading-part-six.php",
-  notice: "題組與詳解由使用者提供的整理檔匯入；本站保留來源標示與原始練習連結。",
+  notice: "题组与详解由用户提供的整理档导入；本站保留来源标示与原始练习链接。",
   exercises: p6Source.exercises.map((exercise, exerciseIndex) => ({
     exercise: exercise.exercise,
     code: `TOEIC${String(55 + exerciseIndex).padStart(3, "0")}`,
@@ -50,7 +50,7 @@ const part6 = {
 
 const part7 = {
   part: "7",
-  title: "TOEIC Part 7 Exercise 1-8 全題詳解",
+  title: "TOEIC Part 7 Exercise 1-8 全题详解",
   totalExercises: p7Source.exercises.length,
   totalDocuments: p7Source.exercises.reduce((sum, exercise) => sum + exercise.blocks.length, 0),
   totalQuestions: p7Source.exercises.reduce(
@@ -59,7 +59,7 @@ const part7 = {
   ),
   sourceName: "ESL Lounge Student",
   sourceIndex: "https://www.esl-lounge.com/student/toeic-reading-part-seven.php",
-  notice: "題組與詳解由使用者提供的整理檔匯入；本站保留來源標示與原始練習連結。",
+  notice: "题组与详解由用户提供的整理档导入；本站保留来源标示与原始练习链接。",
   exercises: p7Source.exercises.map((exercise, exerciseIndex) => ({
     exercise: exercise.exercise,
     code: `TOEIC${String(65 + exerciseIndex).padStart(3, "0")}`,

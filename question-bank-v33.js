@@ -11,8 +11,8 @@
         "Some boxes are being unloaded from the trunk."
       ],
       answer: 0,
-      explanation: "男子正把充電接頭插入車身後側的充電口。畫面中沒有清洗擋風玻璃、更換輪胎或從行李廂卸貨。",
-      answerTranslation: "一條充電線正被接上車輛。",
+      explanation: "男子正把充电接头插入车身后侧的充电口。画面中没有清洗挡风玻璃、更换轮胎或从行李厢卸货。",
+      answerTranslation: "一条充电线正被接上车辆。",
       difficulty: "600",
       skillTags: ["detail-observation", "technology-context"]
     },
@@ -26,8 +26,8 @@
         "Someone is vacuuming the carpet."
       ],
       answer: 1,
-      explanation: "房務人員站在工作推車旁摺疊白色毛巾。走廊上沒有搬床、紙箱或吸塵作業。",
-      answerTranslation: "一名房務人員正在推車旁摺疊毛巾。",
+      explanation: "房务人员站在工作推车旁折叠白色毛巾。走廊上没有搬床、纸箱或吸尘作业。",
+      answerTranslation: "一名房务人员正在推车旁折叠毛巾。",
       difficulty: "400",
       skillTags: ["detail-observation", "workplace-context"]
     },
@@ -41,8 +41,8 @@
         "Some boxes are being carried outdoors."
       ],
       answer: 2,
-      explanation: "工作人員站在梯子上，雙手正把紙箱放到較高的貨架。貨架並非空的，梯子也沒有收起。",
-      answerTranslation: "一名工作人員正在把箱子放上高處的架子。",
+      explanation: "工作人员站在梯子上，双手正把纸箱放到较高的货架。货架并非空的，梯子也没有收起。",
+      answerTranslation: "一名工作人员正在把箱子放上高处的架子。",
       difficulty: "600",
       skillTags: ["detail-observation", "spatial-relation"]
     },
@@ -56,8 +56,8 @@
         "Two commuters are comparing transit maps."
       ],
       answer: 3,
-      explanation: "兩名通勤者手持紙本路線圖，旁邊也有大型路線圖，顯示他們正在比對交通資訊；畫面沒有列車或售票機。",
-      answerTranslation: "兩名通勤者正在比較交通路線圖。",
+      explanation: "两名通勤者手持纸本路线图，旁边也有大型路线图，显示他们正在比对交通信息；画面没有列车或售票机。",
+      answerTranslation: "两名通勤者正在比较交通路线图。",
       difficulty: "600",
       skillTags: ["visual-literacy", "context-evidence"]
     },
@@ -71,8 +71,8 @@
         "The window frame is being painted."
       ],
       answer: 0,
-      explanation: "工作人員將捲尺水平拉過窗框，正在量測寬度。畫面中沒有窗簾、清潔工具或油漆刷。",
-      answerTranslation: "一名工作人員正在測量窗框的寬度。",
+      explanation: "工作人员将卷尺水平拉过窗框，正在量测宽度。画面中没有窗帘、清洁工具或油漆刷。",
+      answerTranslation: "一名工作人员正在测量窗框的宽度。",
       difficulty: "600",
       skillTags: ["detail-observation", "tool-purpose"]
     },
@@ -86,8 +86,8 @@
         "The awning has been folded above the entrance."
       ],
       answer: 2,
-      explanation: "數張椅子整齊堆疊在咖啡館桌子旁。桌面沒有桌巾或顧客，遮陽棚則是展開狀態。",
-      answerTranslation: "幾張椅子堆疊在咖啡館桌子旁。",
+      explanation: "数张椅子整齐堆叠在咖啡馆桌子旁。桌面没有桌巾或顾客，遮阳棚则是展开状态。",
+      answerTranslation: "几张椅子堆叠在咖啡馆桌子旁。",
       difficulty: "800",
       skillTags: ["visual-literacy", "object-state"]
     }
@@ -96,16 +96,16 @@
   window.BUILTIN_BANK.push(...items.map((item) => ({
     ...item,
     part: "1",
-    category: "圖片描述",
+    category: "图片描述",
     prompt: "Look at the picture and select the sentence that best describes it.",
-    translation: "請看圖片，選出最符合畫面的敘述。",
+    translation: "请看图片，选出最符合画面的叙述。",
     passage: "",
     audioText: item.choices.map((choice, index) => `${String.fromCharCode(65 + index)}. ${choice}`).join(" "),
     audioTranslation: item.answerTranslation,
     imageAlt: "Part 1 question photograph.",
     imageOrigin: "ai-generated",
     imageGenerator: "OpenAI",
-    imageLicense: "本專案原創模擬素材",
+    imageLicense: "本专案原创模拟素材",
     imageLicenseUrl: "",
     tags: ["part1", "photo-description", "listening", "ai-generated", ...(item.skillTags || [])],
     sourceNote

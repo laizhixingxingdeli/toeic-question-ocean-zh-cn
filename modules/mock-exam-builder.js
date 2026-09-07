@@ -33,7 +33,7 @@
       size: entries.length,
       part: String(entries[0]?.part || ""),
       difficulty: String(entries[0]?.difficulty || "600"),
-      category: String(entries[0]?.category || "未分類"),
+      category: String(entries[0]?.category || "未分类"),
       focus: focusFor(entries)
     }));
   }
@@ -42,7 +42,7 @@
     const tags = entries.flatMap((entry) => entry.tags || [])
       .map((tag) => String(tag).toLowerCase())
       .filter((tag) => tag && !GENERIC_TAGS.has(tag));
-    return tags[0] || String(entries[0]?.category || "未分類");
+    return tags[0] || String(entries[0]?.category || "未分类");
   }
 
   function shuffled(values, random) {
@@ -212,13 +212,13 @@
         recentIds,
         trials: options.trials
       });
-      if (!selected) throw new Error(`Part ${part} 無法依分層規格組成 ${blueprint[part].count} 題`);
+      if (!selected) throw new Error(`Part ${part} 无法依分层规格组成 ${blueprint[part].count} 题`);
       unitsByPart[part] = arrangeUnits(selected, random);
     });
 
     const diagnostics = diagnosticsFor(unitsByPart, blueprint, recentIds);
     if (diagnostics.total !== 200 || diagnostics.duplicateIds.length) {
-      throw new Error("模考組卷稽核失敗：題數或題目唯一性不符規格");
+      throw new Error("模考组卷稽核失败：题数或题目唯一性不符规格");
     }
     return { unitsByPart, diagnostics, blueprint };
   }

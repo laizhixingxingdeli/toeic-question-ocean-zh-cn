@@ -8,7 +8,9 @@
     "validate:sprint": "node scripts/audit-five-day-sprint.js",
     "test:ui": "playwright test",
     "test:update-snapshots": "playwright test tests/visual.spec.js --update-snapshots",
-    "test": "pnpm run check:js && pnpm run validate:bank && pnpm run validate:vocab && pnpm run validate:learning && pnpm run validate:davinci && pnpm run validate:sprint && pnpm run test:ui"
+    "test": "pnpm run check:js && pnpm run validate:bank && pnpm run validate:vocab && pnpm run validate:learning && pnpm run validate:davinci && pnpm run validate:sprint && pnpm run test:a11y",
+    "test:a11y": "playwright test tests/accessibility.spec.js",
+    "test:ui": "playwright test"
   },
   "private": true,
   "packageManager": "pnpm@11.9.0",

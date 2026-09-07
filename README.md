@@ -1,3 +1,21 @@
+# 托业题海（简体中文版）
+
+本地优先的 TOEIC / 托业 Parts 1–7 练习网站。纯静态前端，练习历史、错题、复习计划、单词本、答题策略、主题偏好与可恢复会话都保存在浏览器本地。
+
+> 本仓库由 [toeic-question-ocean](https://github.com/laizhixingxingdeli/toeic-question-ocean) 衍生，界面与中文讲解已转为**简体中文**（大陆常用术语），英文题干与选项保持原样。
+
+## 在线访问
+
+部署完成后打开：<https://laizhixingxingdeli.github.io/toeic-question-ocean-zh-cn/>
+
+## 与原版的关系
+
+- 上游原版（繁体）：https://github.com/laizhixingxingdeli/toeic-question-ocean
+- 公开演示站（原作者镜像）：https://kdeppaei.github.io/toeic-question-ocean/
+- 本仓库变更：OpenCC 繁转简 + 大陆用词本地化（如 多益→托业、单字→单词、软体→软件）+ `lang=zh-Hans` / `zh-CN` locale
+
+---
+
 # TOEIC Question Ocean
 
 Local-first TOEIC practice site for Parts 1-7. The app runs as a static website and stores practice history, wrong answers, spaced-review schedules, vocabulary notebooks, strategy practice, theme preference, and resumable sessions in the browser.
@@ -72,7 +90,7 @@ Each feature release should include a focused question-bank expansion. Large cha
 - Grouped Part 3, Part 4, Part 6, and Part 7 sets now grade each sub-question independently instead of waiting for the whole group to be completed.
 - The question navigator marks correct and wrong answers immediately when instant feedback is enabled.
 - Improved automatic vocabulary normalization for forms like `archived`, `updated`, and `requires` so extracted words map back to their dictionary headwords more often.
-- Added 60 high-frequency TOEIC workplace and technology lexicon entries with KK/IPA-style pronunciation, Traditional Chinese definitions, and examples.
+- Added 60 high-frequency TOEIC workplace and technology lexicon entries with KK/IPA-style pronunciation, Simplified Chinese definitions, and examples.
 - Expanded the built-in bank from 610 to 620 questions with original Part 5 technology-workplace items.
 
 ### v2.6.1
@@ -150,7 +168,7 @@ Each feature release should include a focused question-bank expansion. Large cha
 ### v1.8
 
 - Added an A-Z question-bank vocabulary page that scans current question text, answer choices, passages, and listening transcripts.
-- Added a local TOEIC vocabulary lexicon with Traditional Chinese meanings, KK phonetics, parts of speech, and question-sourced examples.
+- Added a local TOEIC vocabulary lexicon with Simplified Chinese meanings, KK phonetics, parts of speech, and question-sourced examples.
 - New question-bank words appear automatically; unknown terms are shown in a pending lexicon view for future enrichment.
 - Expanded the built-in bank from 456 to 476 questions with new Part 5 and Part 7 practice.
 
@@ -184,7 +202,7 @@ Each feature release should include a focused question-bank expansion. Large cha
 - Split analytics, strategy, and quality-management views out of `app.js` without changing browser storage schemas.
 - Add manual NVDA and VoiceOver acceptance notes. Axe and keyboard scripts remain first-pass checks, not proof of complete assistive-technology support.
 - Add listening voice-availability diagnostics; browser speech synthesis cannot guarantee that every device has a distinct male voice for every accent.
-- Expand the lexicon in reviewed batches with sourced pronunciation and Traditional Chinese definitions rather than auto-filling uncertain entries.
+- Expand the lexicon in reviewed batches with sourced pronunciation and Simplified Chinese definitions rather than auto-filling uncertain entries.
 
 ## Local Development Preview
 

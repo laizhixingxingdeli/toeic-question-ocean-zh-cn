@@ -11,8 +11,8 @@
         "Some luggage is being carried through the lobby."
       ],
       answer: 1,
-      explanation: "女子將門禁卡靠近旋轉閘門的讀卡區。她沒有整理花卉、清潔玻璃門或搬運行李。",
-      answerTranslation: "一名女子正在旋轉閘門的讀卡機上感應門禁卡。",
+      explanation: "女子将门禁卡靠近旋转闸门的读卡区。她没有整理花卉、清洁玻璃门或搬运行李。",
+      answerTranslation: "一名女子正在旋转闸门的读卡机上感应门禁卡。",
       difficulty: "600",
       skillTags: ["detail-observation", "tool-purpose", "technology-context"]
     },
@@ -26,8 +26,8 @@
         "Packing material is being removed from a box."
       ],
       answer: 2,
-      explanation: "工作人員正用膠帶台沿著紙箱頂部封箱；他沒有掃描標籤、把箱子上架或取出包材。",
-      answerTranslation: "一名工作人員正在用膠帶封住包裹。",
+      explanation: "工作人员正用胶带台沿着纸箱顶部封箱；他没有扫描标签、把箱子上架或取出包材。",
+      answerTranslation: "一名工作人员正在用胶带封住包裹。",
       difficulty: "400",
       skillTags: ["detail-observation", "tool-purpose"]
     },
@@ -41,8 +41,8 @@
         "Some wiring is being removed from the ceiling."
       ],
       answer: 0,
-      explanation: "工作人員伸手按下牆上的恆溫器控制面板。畫面沒有掛畫、油漆或拆除天花板線路。",
-      answerTranslation: "一名工作人員正在調整壁掛式恆溫器。",
+      explanation: "工作人员伸手按下墙上的恒温器控制面板。画面没有挂画、油漆或拆除天花板线路。",
+      answerTranslation: "一名工作人员正在调整壁挂式恒温器。",
       difficulty: "600",
       skillTags: ["detail-observation", "tool-purpose", "workplace-context"]
     },
@@ -56,8 +56,8 @@
         "Rows of chairs are facing a presentation screen."
       ],
       answer: 3,
-      explanation: "空教室中的椅子分列成數排，全部朝向前方的簡報幕。椅子沒有堆疊，現場也沒有人或桌子。",
-      answerTranslation: "一排排椅子面向簡報幕。",
+      explanation: "空教室中的椅子分列成数排，全部朝向前方的简报幕。椅子没有堆叠，现场也没有人或桌子。",
+      answerTranslation: "一排排椅子面向简报幕。",
       difficulty: "600",
       skillTags: ["visual-literacy", "spatial-relation", "object-state"]
     },
@@ -71,8 +71,8 @@
         "Several cyclists are riding past an office."
       ],
       answer: 1,
-      explanation: "通勤者將鎖具環繞自行車車架與停車架，正在固定自行車；畫面沒有車輛、換胎或其他騎士。",
-      answerTranslation: "一名通勤者正在把自行車鎖在停車架上。",
+      explanation: "通勤者将锁具环绕自行车车架与停车架，正在固定自行车；画面没有车辆、换胎或其他骑士。",
+      answerTranslation: "一名通勤者正在把自行车锁在停车架上。",
       difficulty: "600",
       skillTags: ["detail-observation", "tool-purpose", "spatial-relation"]
     },
@@ -86,8 +86,8 @@
         "The shelves are being moved across the room."
       ],
       answer: 0,
-      explanation: "圖書館員雙手拿著書，正將它放到有輪子的書車上；畫面沒有紙箱、閱讀桌或移動書架。",
-      answerTranslation: "一名圖書館員正在把書放到推車上。",
+      explanation: "图书馆员双手拿着书，正将它放到有轮子的书车上；画面没有纸箱、阅读桌或移动书架。",
+      answerTranslation: "一名图书馆员正在把书放到推车上。",
       difficulty: "400",
       skillTags: ["detail-observation", "workplace-context"]
     },
@@ -101,8 +101,8 @@
         "A technician is coiling an electrical cable."
       ],
       answer: 3,
-      explanation: "技術人員雙手整理多圈電纜，正在將它捲收。電纜沒有接到插座，也沒有人搬喇叭或清潔地面。",
-      answerTranslation: "一名技術人員正在捲收電纜。",
+      explanation: "技术人员双手整理多圈电缆，正在将它卷收。电缆没有接到插座，也没有人搬喇叭或清洁地面。",
+      answerTranslation: "一名技术人员正在卷收电缆。",
       difficulty: "600",
       skillTags: ["detail-observation", "tool-purpose", "object-state"]
     }
@@ -111,16 +111,16 @@
   window.BUILTIN_BANK.push(...items.map((item) => ({
     ...item,
     part: "1",
-    category: "圖片描述",
+    category: "图片描述",
     prompt: "Look at the picture and select the sentence that best describes it.",
-    translation: "請看圖片，選出最符合畫面的敘述。",
+    translation: "请看图片，选出最符合画面的叙述。",
     passage: "",
     audioText: item.choices.map((choice, index) => `${String.fromCharCode(65 + index)}. ${choice}`).join(" "),
     audioTranslation: item.answerTranslation,
     imageAlt: "Part 1 question photograph.",
     imageOrigin: "ai-generated",
     imageGenerator: "OpenAI",
-    imageLicense: "本專案原創模擬素材",
+    imageLicense: "本专案原创模拟素材",
     imageLicenseUrl: "",
     tags: ["part1", "photo-description", "listening", "ai-generated", ...(item.skillTags || [])],
     sourceNote

@@ -26,9 +26,9 @@
     if (input.dueCount > 0) {
       missions.push({
         tone: "urgent",
-        title: "先清今日到期複習",
-        detail: `${input.dueCount} 題已到複習日，先用間隔複習把記憶拉回來。`,
-        cta: "開始複習",
+        title: "先清今日到期复习",
+        detail: `${input.dueCount} 题已到复习日，先用间隔复习把记忆拉回来。`,
+        cta: "开始复习",
         action: "dueReview"
       });
     }
@@ -36,17 +36,17 @@
     if (strategy) {
       missions.push({
         tone: "primary",
-        title: `補強技巧：${strategy.title}`,
-        detail: `目前 ${percent(strategy)}%（${strategy.correct}/${strategy.total}），建議做一回合技巧專練。`,
+        title: `补强技巧：${strategy.title}`,
+        detail: `目前 ${percent(strategy)}%（${strategy.correct}/${strategy.total}），建议做一回合技巧专练。`,
         cta: "看技巧分析",
         action: "analytics"
       });
     } else if (category) {
       missions.push({
         tone: "primary",
-        title: `補強考點：${category.name}`,
-        detail: `目前 ${percent(category)}%（${category.correct}/${category.total}），適合安排 10 題同類型練習。`,
-        cta: "看弱點分析",
+        title: `补强考点：${category.name}`,
+        detail: `目前 ${percent(category)}%（${category.correct}/${category.total}），适合安排 10 题同类型练习。`,
+        cta: "看弱点分析",
         action: "analytics"
       });
     }
@@ -54,9 +54,9 @@
     if (input.wrongCount >= 8) {
       missions.push({
         tone: "warning",
-        title: "錯題本需要整理",
-        detail: `目前累積 ${input.wrongCount} 題，建議先重練錯題再增加新題量。`,
-        cta: "打開錯題本",
+        title: "错题本需要整理",
+        detail: `目前累积 ${input.wrongCount} 题，建议先重练错题再增加新题量。`,
+        cta: "打开错题本",
         action: "wrongBook"
       });
     }
@@ -64,9 +64,9 @@
     if (input.vocabCount < 20) {
       missions.push({
         tone: "calm",
-        title: "建立高頻單字基底",
-        detail: "從題庫單字庫挑 10 個高出現率單字加入個人單字本。",
-        cta: "看題庫單字",
+        title: "建立高频单词基底",
+        detail: "从题库单词库挑 10 个高出现率单词加入个人单词本。",
+        cta: "看题库单词",
         action: "autoVocab"
       });
     }
@@ -74,9 +74,9 @@
     if (input.qualityCount > 0) {
       missions.push({
         tone: "admin",
-        title: "處理題目品質佇列",
-        detail: `${input.qualityCount} 筆品質標記正在追蹤，可複查爭議或停用題。`,
-        cta: "進入後台",
+        title: "处理题目质量伫列",
+        detail: `${input.qualityCount} 笔质量标记正在追踪，可复查争议或停用题。`,
+        cta: "进入后台",
         action: "quality"
       });
     }
@@ -84,18 +84,18 @@
     if (!missions.length) {
       missions.push({
         tone: "primary",
-        title: "今天先完成一回合練習",
-        detail: `目前題庫 ${input.bankCount} 題，建議先做 20 題混合練習累積分析資料。`,
-        cta: "設定練習",
+        title: "今天先完成一回合练习",
+        detail: `目前题库 ${input.bankCount} 题，建议先做 20 题混合练习累积分析资料。`,
+        cta: "设置练习",
         action: "practice"
       });
     }
 
     missions.push({
       tone: "roadmap",
-      title: "本週產品化目標",
-      detail: "完成 3 回合練習、1 次錯題複習、1 次單字複習，讓弱點分析更可靠。",
-      cta: "查看總覽",
+      title: "本周产品化目标",
+      detail: "完成 3 回合练习、1 次错题复习、1 次单词复习，让弱点分析更可靠。",
+      cta: "查看总览",
       action: "home"
     });
 

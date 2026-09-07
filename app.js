@@ -8,7 +8,7 @@ const LEARNING_HUB = window.TOEIC_LEARNING_HUB || { grammarTopics: [], collocati
 const LEARNING_COMMAND_CENTER = window.TOEIC_LEARNING_COMMAND_CENTER || { buildStudyMissions: () => [] };
 const LEGAL_PRACTICE_SOURCES = window.TOEIC_LEGAL_PRACTICE_SOURCES || [];
 const QUESTION_PROVENANCE = window.TOEIC_QUESTION_PROVENANCE || {
-  resolve: () => ({ type: "original", label: "本站原創模擬", provider: "TOEIC Question Ocean", url: "", detail: "本站自行撰寫的模擬題。" })
+  resolve: () => ({ type: "original", label: "本站原创模拟", provider: "TOEIC Question Ocean", url: "", detail: "本站自行撰写的模拟题。" })
 };
 const QUESTION_AUDIT = window.TOEIC_QUESTION_AUDIT || { auditBank: () => ({ byId:{}, issues:[], errors:[], warnings:[], checked:0 }) };
 const MOCK_EXAM_BUILDER = window.TOEIC_MOCK_EXAM_BUILDER || null;
@@ -47,13 +47,13 @@ const SESSION_KEYS = {
   scratchUpdatedAt: "toeicOcean.sessionScratchUpdatedAt"
 };
 const AUDIO_ACCENTS = [
-  { id:"auto", label:"自動", lang:"en-US", hints:[] },
+  { id:"auto", label:"自动", lang:"en-US", hints:[] },
   { id:"us", label:"美式", lang:"en-US", hints:["united states","american","us english","samantha","alex","david","zira","jenny","aria"] },
   { id:"uk", label:"英式", lang:"en-GB", hints:["united kingdom","british","uk english","daniel","serena","george","libby","martha"] },
   { id:"au", label:"澳洲", lang:"en-AU", hints:["australia","australian","karen","lee","matilda","olivia"] },
   { id:"ca", label:"加拿大", lang:"en-CA", hints:["canada","canadian"] },
-  { id:"nz", label:"紐西蘭", lang:"en-NZ", hints:["new zealand","moira"] },
-  { id:"ie", label:"愛爾蘭", lang:"en-IE", hints:["ireland","irish"] },
+  { id:"nz", label:"新西兰", lang:"en-NZ", hints:["new zealand","moira"] },
+  { id:"ie", label:"爱尔兰", lang:"en-IE", hints:["ireland","irish"] },
   { id:"in", label:"印度", lang:"en-IN", hints:["india","indian","rishi","heera"] },
   { id:"sg", label:"新加坡", lang:"en-SG", hints:["singapore"] },
   { id:"za", label:"南非", lang:"en-ZA", hints:["south africa"] }
@@ -81,170 +81,170 @@ const AUTO_VOCAB_STOP_WORDS = new Set([
 const STRATEGY_DECKS = [
   {
     id: "part5-word-form",
-    title: "Part 5 詞性快判",
+    title: "Part 5 词性快判",
     parts: ["5"],
     type: "grammar",
     level: 1,
-    summary: "先看空格左右，不急著翻完整句；判斷空格需要名詞、形容詞、副詞或分詞。",
-    signal: "選項是同字根變化，或空格旁有冠詞、介系詞、名詞、be 動詞。",
-    steps: ["圈出空格前後各 2-3 個字", "判斷空格在句中扮演的詞性", "再用句意淘汰看似同形但詞性不合的選項"],
-    trap: "同字根選項很像時，不要靠熟悉度選；先讓文法位置決定答案。",
-    match: q => q.part === "5" && (hasTag(q,"word-form","adjective","adverb","noun","participle","quantifier") || hasCategory(q,"詞性","形容詞","副詞","分詞","數量詞"))
+    summary: "先看空格左右，不急着翻完整句；判断空格需要名词、形容词、副词或分词。",
+    signal: "选项是同字根变化，或空格旁有冠词、介词、名词、be 动词。",
+    steps: ["圈出空格前后各 2-3 个字", "判断空格在句中扮演的词性", "再用句意淘汰看似同形但词性不合的选项"],
+    trap: "同字根选项很像时，不要靠熟悉度选；先让语法位置决定答案。",
+    match: q => q.part === "5" && (hasTag(q,"word-form","adjective","adverb","noun","participle","quantifier") || hasCategory(q,"词性","形容词","副词","分词","数量词"))
   },
   {
     id: "part5-verb-engine",
-    title: "Part 5 動詞型態引擎",
+    title: "Part 5 动词型态引擎",
     parts: ["5"],
     type: "grammar",
     level: 2,
-    summary: "把動詞題拆成主詞、時間線、語態與固定接法，不靠中文語感硬猜。",
-    signal: "選項包含時態、被動、動名詞、不定詞、假設語氣或 will / has / be 附近的空格。",
-    steps: ["先找真正主詞與動詞位置", "看時間副詞或助動詞決定時態", "檢查主動被動與後方接名詞、to V 或 V-ing"],
-    trap: "看到熟字先別選；多益常用 will、has、by、before 逼你選正確型態。",
-    match: q => q.part === "5" && (hasTag(q,"tense","verb-form","passive","subjunctive","gerund","to-infinitive","participle-clause","subject-verb","verb","scheduled-to","present-perfect","past-perfect","future-perfect") || hasCategory(q,"時態","動名詞","被動語態","假設語氣","動詞搭配","不定詞","分詞構句"))
+    summary: "把动词题拆成主词、时间线、语态与固定接法，不靠中文语感硬猜。",
+    signal: "选项包含时态、被动、动名词、不定词、假设语气或 will / has / be 附近的空格。",
+    steps: ["先找真正主词与动词位置", "看时间副词或助动词决定时态", "检查主动被动与后方接名词、to V 或 V-ing"],
+    trap: "看到熟字先别选；托业常用 will、has、by、before 逼你选正确型态。",
+    match: q => q.part === "5" && (hasTag(q,"tense","verb-form","passive","subjunctive","gerund","to-infinitive","participle-clause","subject-verb","verb","scheduled-to","present-perfect","past-perfect","future-perfect") || hasCategory(q,"时态","动名词","被动语态","假设语气","动词搭配","不定词","分词构句"))
   },
   {
     id: "part5-connector-prep",
-    title: "連接詞 / 介系詞分流",
+    title: "连接词 / 介词分流",
     parts: ["5"],
     type: "grammar",
     level: 2,
-    summary: "先判斷空格後面是名詞片語還是完整子句，再決定用介系詞、連接詞或連接副詞。",
-    signal: "because / because of、although / despite、therefore / meanwhile 這類功能字混在選項中。",
-    steps: ["看空格後方是否有主詞加動詞", "判斷前後語意是因果、讓步、時間或轉折", "確認標點：分號後常接連接副詞"],
-    trap: "because of 後接名詞片語；because 後接完整子句，兩者不能只看中文『因為』。",
-    match: q => q.part === "5" && (hasTag(q,"preposition","conjunction","transition","concession","because-of","despite","unless","during","within","according-to","addition","behalf","contrast") || hasCategory(q,"介系詞","連接詞","連接副詞","片語介系詞","讓步"))
+    summary: "先判断空格后面是名词片语还是完整子句，再决定用介词、连接词或连接副词。",
+    signal: "because / because of、although / despite、therefore / meanwhile 这类功能字混在选项中。",
+    steps: ["看空格后方是否有主词加动词", "判断前后语意是因果、让步、时间或转折", "确认标点：分号后常接连接副词"],
+    trap: "because of 后接名词片语；because 后接完整子句，两者不能只看中文『因为』。",
+    match: q => q.part === "5" && (hasTag(q,"preposition","conjunction","transition","concession","because-of","despite","unless","during","within","according-to","addition","behalf","contrast") || hasCategory(q,"介词","连接词","连接副词","片语介词","让步"))
   },
   {
     id: "part5-inversion",
-    title: "否定／限制語置首倒裝",
+    title: "否定／限制语置首倒装",
     parts: ["5"],
     type: "grammar",
     level: 3,
-    summary: "先還原正常語序，再判斷主句是 be 動詞、已有助動詞，還是一般動詞；這一步會直接決定倒裝形式。",
-    signal: "Never、Rarely、Seldom、Not until、Only after、Only when、Hardly、No sooner、Little、Under no circumstances 置於句首。",
-    steps: ["先找空格後是否已有主詞，避免補出雙主詞", "還原正常語序並找真正的主要動詞", "有 be／助動詞就搬到主詞前；一般動詞才補 do、does 或 did"],
-    trap: "看到過去語意就選 did 並不可靠。若原句是 was open，倒裝應為 was + 主詞 + open；空格後已有主詞時也不能再填 was it。",
-    match: q => q.part === "5" && (hasTag(q,"inversion","negative-fronting","restrictive-fronting","conditional-inversion") || hasCategory(q,"倒裝"))
+    summary: "先还原正常语序，再判断主句是 be 动词、已有助动词，还是一般动词；这一步会直接决定倒装形式。",
+    signal: "Never、Rarely、Seldom、Not until、Only after、Only when、Hardly、No sooner、Little、Under no circumstances 置于句首。",
+    steps: ["先找空格后是否已有主词，避免补出双主词", "还原正常语序并找真正的主要动词", "有 be／助动词就搬到主词前；一般动词才补 do、does 或 did"],
+    trap: "看到过去语意就选 did 并不可靠。若原句是 was open，倒装应为 was + 主词 + open；空格后已有主词时也不能再填 was it。",
+    match: q => q.part === "5" && (hasTag(q,"inversion","negative-fronting","restrictive-fronting","conditional-inversion") || hasCategory(q,"倒装"))
   },
   {
     id: "part5-clause-pattern",
-    title: "關係詞與從句缺口",
+    title: "关系词与从句缺口",
     parts: ["5"],
     type: "grammar",
     level: 3,
-    summary: "看先行詞與從句裡缺哪個角色，而不是只背 who / which / where 的中文。",
-    signal: "空格後是一小段從句，選項含 who、which、whose、where、whether、that。",
-    steps: ["找空格前的先行詞或引導詞位置", "檢查從句中缺主詞、受詞、所有格或地點", "確認逗號與介系詞是否改變關係詞選擇"],
-    trap: "where 不等於所有地點名詞都能選；從句若缺受詞，常需要 which / that。",
-    match: q => q.part === "5" && (hasTag(q,"relative-clause","noun-clause","whose","prep-relative","where","whether","so-that") || hasCategory(q,"關係代名詞","名詞子句","子句"))
+    summary: "看先行词与从句里缺哪个角色，而不是只背 who / which / where 的中文。",
+    signal: "空格后是一小段从句，选项含 who、which、whose、where、whether、that。",
+    steps: ["找空格前的先行词或引导词位置", "检查从句中缺主词、受词、所有格或地点", "确认逗号与介词是否改变关系词选择"],
+    trap: "where 不等于所有地点名词都能选；从句若缺受词，常需要 which / that。",
+    match: q => q.part === "5" && (hasTag(q,"relative-clause","noun-clause","whose","prep-relative","where","whether","so-that") || hasCategory(q,"关系代名词","名词子句","子句"))
   },
   {
     id: "part6-context-flow",
-    title: "Part 6 前後文銜接",
+    title: "Part 6 前后文衔接",
     parts: ["6"],
     type: "reading",
     level: 2,
-    summary: "短文填空不要只看單句；先看段落任務，再用前後句決定時態、代名詞與語氣。",
-    signal: "題目來自 email、公告、備忘錄或通知，答案需要靠上一句或下一句判斷。",
-    steps: ["先快速看主旨與收件情境", "回到空格前後各一句找線索", "確認答案是否讓整段邏輯順下去"],
-    trap: "Part 6 常把單句可行但段落不合的選項放進去，別只解空格那一句。",
+    summary: "短文填空不要只看单句；先看段落任务，再用前后句决定时态、代名词与语气。",
+    signal: "题目来自 email、公告、备忘录或通知，答案需要靠上一句或下一句判断。",
+    steps: ["先快速看主旨与收件情境", "回到空格前后各一句找线索", "确认答案是否让整段逻辑顺下去"],
+    trap: "Part 6 常把单句可行但段落不合的选项放进去，别只解空格那一句。",
     match: q => q.part === "6" || hasTag(q,"text-completion")
   },
   {
     id: "part2-first-word",
-    title: "Part 2 問句開頭戰術",
+    title: "Part 2 问句开头战术",
     parts: ["2"],
     type: "listening",
     level: 1,
-    summary: "抓第一個疑問詞與語氣，比逐字翻譯更快；先預測答案類型。",
-    signal: "Who / When / Where / Why / How、Yes-No 問句、建議句或否定問句。",
-    steps: ["聽第一個關鍵字判斷答案類型", "避開重複題目原字的誘答", "若聽不清，選最自然、最不硬塞關鍵字的回應"],
-    trap: "Part 2 很常用相同或相近發音的字當陷阱，重複原字不一定是答案。",
+    summary: "抓第一个疑问词与语气，比逐字翻译更快；先预测答案类型。",
+    signal: "Who / When / Where / Why / How、Yes-No 问句、建议句或否定问句。",
+    steps: ["听第一个关键字判断答案类型", "避开重复题目原字的诱答", "若听不清，选最自然、最不硬塞关键字的回应"],
+    trap: "Part 2 很常用相同或相近发音的字当陷阱，重复原字不一定是答案。",
     match: q => q.part === "2"
   },
   {
     id: "part34-preview",
-    title: "Part 3 / 4 先讀題定位",
+    title: "Part 3 / 4 先读题定位",
     parts: ["3","4"],
     type: "listening",
     level: 2,
-    summary: "播放前先讀題幹，預測要聽人物、地點、問題、下一步或目的。",
-    signal: "對話與獨白題通常問 speaker、location、problem、next action、purpose。",
-    steps: ["播放前先看三題題幹", "用題幹名詞預測場景", "聽到同義改寫時立即定位，不等逐字重複"],
-    trap: "正解常不是逐字出現，而是把 meeting room 改成 conference space 之類的同義表達。",
+    summary: "播放前先读题干，预测要听人物、地点、问题、下一步或目的。",
+    signal: "对话与独白题通常问 speaker、location、problem、next action、purpose。",
+    steps: ["播放前先看三题题干", "用题干名词预测场景", "听到同义改写时立即定位，不等逐字重复"],
+    trap: "正解常不是逐字出现，而是把 meeting room 改成 conference space 之类的同义表达。",
     match: q => q.part === "3" || q.part === "4"
   },
   {
     id: "p7-purpose-main",
-    title: "Part 7 目的 / 主旨題",
+    title: "Part 7 目的 / 主旨题",
     parts: ["7"],
     type: "reading",
     level: 1,
-    summary: "先抓文章種類、標題、主旨句與結尾行動，不必逐句翻譯。",
-    signal: "題幹出現 purpose、mainly、why、what is being announced / advertised。",
-    steps: ["先看文章標題、Subject 或第一段", "確認作者想讓讀者做什麼", "排除只提到細節、但不是整篇目的的選項"],
-    trap: "選項若只引用文章某個小細節，通常不是主旨題答案。",
+    summary: "先抓文章种类、标题、主旨句与结尾行动，不必逐句翻译。",
+    signal: "题干出现 purpose、mainly、why、what is being announced / advertised。",
+    steps: ["先看文章标题、Subject 或第一段", "确认作者想让读者做什么", "排除只提到细节、但不是整篇目的的选项"],
+    trap: "选项若只引用文章某个小细节，通常不是主旨题答案。",
     match: q => q.part === "7" && /purpose|mainly|why|announced|advertised|notice|e-mail|email/i.test(questionPromptText(q))
   },
   {
     id: "p7-date-number",
-    title: "日期 / 時間 / 數字定位",
+    title: "日期 / 时间 / 数字定位",
     parts: ["7"],
     type: "reading",
     level: 1,
-    summary: "看到 when、how much、how many、by、before、after，先掃日期與數字附近。",
-    signal: "題目或文章含星期、月份、A.M. / P.M.、價格、百分比、期限或數量。",
-    steps: ["圈題幹中的時間或數量詞", "回文中掃同類格式", "注意 before / after / no later than 會改變答案"],
-    trap: "文章常有多個日期；答案通常在題幹關鍵字附近，不是第一個看到的日期。",
+    summary: "看到 when、how much、how many、by、before、after，先扫日期与数字附近。",
+    signal: "题目或文章含星期、月份、A.M. / P.M.、价格、百分比、期限或数量。",
+    steps: ["圈题干中的时间或数量词", "回文中扫同类格式", "注意 before / after / no later than 会改变答案"],
+    trap: "文章常有多个日期；答案通常在题干关键字附近，不是第一个看到的日期。",
     match: q => q.part === "7" && /when|how much|how many|deadline|by |before|after|no later than|a\.m\.|p\.m\.|monday|tuesday|wednesday|thursday|friday|january|february|march|april|may|june|july|august|september|october|november|december|\$|\d/i.test(questionContentText(q))
   },
   {
     id: "p7-cross-reference",
-    title: "雙篇 / 三篇交叉比對",
+    title: "双篇 / 三篇交叉比对",
     parts: ["7"],
     type: "reading",
     level: 3,
-    summary: "把每份文件當成不同證人：先找各文件角色，再把資訊接起來推論。",
-    signal: "雙篇、三篇、text message + e-mail，或題幹問 suggested / indicated / most likely。",
-    steps: ["先標出每篇文件的發件人、時間與目的", "題幹若問推論，至少回到兩個文件找證據", "把人物、日期、物品名稱串起來再選"],
-    trap: "交叉題的錯誤選項常只符合其中一篇文件，卻和另一篇矛盾。",
+    summary: "把每份文件当成不同证人：先找各文件角色，再把信息接起来推论。",
+    signal: "双篇、三篇、text message + e-mail，或题干问 suggested / indicated / most likely。",
+    steps: ["先标出每篇文件的发件人、时间与目的", "题干若问推论，至少回到两个文件找证据", "把人物、日期、物品名称串起来再选"],
+    trap: "交叉题的错误选项常只符合其中一篇文件，却和另一篇矛盾。",
     match: q => q.part === "7" && (hasTag(q,"double-passage","triple-passage","cross-reference","inference") || /TEXT MESSAGE|INVOICE|FORM|SCHEDULE|ADVERTISEMENT|E-MAIL[\s\S]+TEXT MESSAGE/i.test(questionText(q)))
   },
   {
     id: "vocab-paraphrase",
-    title: "同義改寫與固定搭配",
+    title: "同义改写与固定搭配",
     parts: ["5","6","7"],
     type: "vocabulary",
     level: 2,
-    summary: "多益常把正解藏在同義改寫裡；用搭配詞與商務情境判斷，而不是只背單字中文。",
-    signal: "題目含 collocation、business vocabulary，或選項是 notify / inform、revise / update 這類商務動詞。",
-    steps: ["看空格前後的固定搭配名詞", "找文章中與題幹同義的說法", "選最符合商務情境且語氣自然的答案"],
-    trap: "中文意思相近不代表搭配正確，例如 make a decision，不說 do a decision。",
-    match: q => hasTag(q,"vocabulary","collocation","business-verb","be-adj-prep") || hasCategory(q,"商務字彙","固定搭配","動詞搭配")
+    summary: "托业常把正解藏在同义改写里；用搭配词与商务情境判断，而不是只背单词中文。",
+    signal: "题目含 collocation、business vocabulary，或选项是 notify / inform、revise / update 这类商务动词。",
+    steps: ["看空格前后的固定搭配名词", "找文章中与题干同义的说法", "选最符合商务情境且语气自然的答案"],
+    trap: "中文意思相近不代表搭配正确，例如 make a decision，不说 do a decision。",
+    match: q => hasTag(q,"vocabulary","collocation","business-verb","be-adj-prep") || hasCategory(q,"商务词汇","固定搭配","动词搭配")
   },
   {
     id: "trap-elimination",
-    title: "高難度陷阱排除",
+    title: "高难度陷阱排除",
     parts: ["5","6","7"],
     type: "reading",
     level: 3,
-    summary: "先刪掉語法不合、範圍過大、只符合局部或與原文方向相反的選項。",
-    signal: "800 分難度、推論題、雙篇/三篇題，或選項都看似合理。",
-    steps: ["先排除文法位置不合的選項", "閱讀題排除只符合單一句細節的選項", "留下最能被原文直接支持的答案"],
-    trap: "不要選『聽起來合理』；要選『文章或句構能證明』的答案。",
+    summary: "先删掉语法不合、范围过大、只符合局部或与原文方向相反的选项。",
+    signal: "800 分难度、推论题、双篇/三篇题，或选项都看似合理。",
+    steps: ["先排除语法位置不合的选项", "阅读题排除只符合单一句细节的选项", "留下最能被原文直接支持的答案"],
+    trap: "不要选『听起来合理』；要选『文章或句构能证明』的答案。",
     match: q => ["5","6","7"].includes(q.part) && (q.difficulty === "800" || hasTag(q,"inference","triple-passage","double-passage"))
   }
 ];
 
 const READING_LITERACY_SKILLS = [
-  { id:"all", label:"全部能力", description:"混合條件、流程、跨文件、數據、目的與立場判讀。" },
-  { id:"條件例外", label:"條件與例外", description:"追蹤 only、unless、however 與規則中的適用邊界。" },
-  { id:"流程順序", label:"流程與順序", description:"依 before、next、then、after 排出動作先後。" },
-  { id:"跨文件推論", label:"跨文件推論", description:"連接兩份文件中的時間、人物、限制與後續行動。" },
-  { id:"數據判讀", label:"數據判讀", description:"比較表格欄位，再用文字說明判斷數字背後的原因。" },
-  { id:"目的意圖", label:"目的與意圖", description:"辨識作者為何寫、希望讀者知道或採取什麼行動。" },
-  { id:"語氣立場", label:"語氣與立場", description:"區分支持、反對、保留與附帶條件的態度。" }
+  { id:"all", label:"全部能力", description:"混合条件、流程、跨文件、数据、目的与立场判读。" },
+  { id:"条件例外", label:"条件与例外", description:"追踪 only、unless、however 与规则中的适用边界。" },
+  { id:"流程顺序", label:"流程与顺序", description:"依 before、next、then、after 排出动作先后。" },
+  { id:"跨文件推论", label:"跨文件推论", description:"连接两份文件中的时间、人物、限制与后续行动。" },
+  { id:"数据判读", label:"数据判读", description:"比较表格栏位，再用文字说明判断数字背后的原因。" },
+  { id:"目的意图", label:"目的与意图", description:"辨识作者为何写、希望读者知道或采取什么行动。" },
+  { id:"语气立场", label:"语气与立场", description:"区分支持、反对、保留与附带条件的态度。" }
 ];
 
 const state = {
@@ -309,12 +309,12 @@ const AUDIO_PRIMER_PAUSE_MS = 350;
 const DIALOGUE_SEGMENT_PAUSE_MS = 320;
 const PART34_QUESTION_PAUSE_MS = 5000;
 const buildPart1AudioText = (choices=[]) => choices.map((choice,index)=>`${letter(index)}. ${choice}`).join(" ");
-const nowLabel = () => new Intl.DateTimeFormat("zh-TW",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(new Date());
+const nowLabel = () => new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(new Date());
 const safe = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 function questionSourceMeta(question){ return QUESTION_PROVENANCE.resolve(question||{}); }
 function renderQuestionSourceBadge(question){
   const source=questionSourceMeta(question);
-  return `<span class="source-badge source-${safe(source.type)}" title="${safe(source.detail)}" aria-label="題目來源：${safe(source.label)}">${safe(source.label)}</span>`;
+  return `<span class="source-badge source-${safe(source.type)}" title="${safe(source.detail)}" aria-label="题目来源：${safe(source.label)}">${safe(source.label)}</span>`;
 }
 function renderQuestionImage(question, context="practice"){
   const image=String(question?.image||"");
@@ -326,12 +326,12 @@ function renderQuestionImage(question, context="practice"){
     ? `<a href="${safe(source)}" target="_blank" rel="noopener noreferrer">${safe(credit)} / Pexels</a>`
     : `${safe(credit)} / Pexels`;
   const provenance=isGenerated
-    ? `AI 生成情境圖 · ${safe(question.imageLicense||"本專案原創模擬素材")}`
+    ? `AI 生成情境图 · ${safe(question.imageLicense||"本专案原创模拟素材")}`
     : `Photo: ${sourceLink} · ${safe(question.imageLicense||"Pexels License")}`;
   return `<figure class="part1-figure ${context==="compact"?"compact":""}">
     <div class="part1-image-frame">
       <img src="${safe(image)}" alt="${safe(question.imageAlt||"Part 1 question photograph.")}" ${context==="practice"?'loading="eager"':'loading="lazy"'}>
-      <button class="part1-zoom" type="button" data-preview-image="${safe(image)}" data-preview-alt="${safe(question.imageAlt||"Part 1 question photograph.")}" aria-label="放大圖片" title="放大圖片">⛶</button>
+      <button class="part1-zoom" type="button" data-preview-image="${safe(image)}" data-preview-alt="${safe(question.imageAlt||"Part 1 question photograph.")}" aria-label="放大图片" title="放大图片">⛶</button>
     </div>
     <figcaption>${provenance}</figcaption>
   </figure>`;
@@ -343,8 +343,8 @@ function setPart1ImageZoom(zoomed){
   if(!stage||!button) return;
   stage.classList.toggle("is-zoomed",zoomed);
   button.textContent=zoomed?"−":"＋";
-  button.setAttribute("aria-label",zoomed?"縮小圖片內容":"放大圖片內容");
-  button.title=zoomed?"縮小圖片":"放大圖片";
+  button.setAttribute("aria-label",zoomed?"缩小图片内容":"放大图片内容");
+  button.title=zoomed?"缩小图片":"放大图片";
   if(!zoomed) stage.scrollTo({top:0,left:0});
 }
 function openPart1ImagePreview(trigger){
@@ -372,18 +372,18 @@ function renderPassageText(question, revealEvidence=false){
 }
 function renderLiteracyFeedback(question, selected){
   if(!(question?.tags||[]).includes("literacy-core")||!question.evidence) return "";
-  const selectedNote=Number.isInteger(selected)?question.choiceNotes?.[selected]:"未作答，因此沒有可診斷的選項。";
+  const selectedNote=Number.isInteger(selected)?question.choiceNotes?.[selected]:"未作答，因此没有可诊断的选项。";
   const choiceNotes=Array.isArray(question.choiceNotes)?question.choiceNotes:[];
-  return `<section class="literacy-feedback" aria-label="閱讀線索與選項診斷">
+  return `<section class="literacy-feedback" aria-label="阅读线索与选项诊断">
     <div class="evidence-callout">
-      <span>線索定位 · ${safe(question.evidenceLocation||"人工標註")}</span>
+      <span>线索定位 · ${safe(question.evidenceLocation||"人工标注")}</span>
       <blockquote>${safe(question.evidence)}</blockquote>
     </div>
     <div class="choice-diagnosis">
-      <span>本次選項診斷</span>
-      <p>${safe(selectedNote||"請依據線索句重新比對選項。")}</p>
+      <span>本次选项诊断</span>
+      <p>${safe(selectedNote||"请依据线索句重新比对选项。")}</p>
     </div>
-    ${choiceNotes.length?`<details class="choice-notes"><summary>查看全部選項陷阱</summary>${choiceNotes.map((note,index)=>`<div><strong>${letter(index)}</strong><span>${safe(note)}</span></div>`).join("")}</details>`:""}
+    ${choiceNotes.length?`<details class="choice-notes"><summary>查看全部选项陷阱</summary>${choiceNotes.map((note,index)=>`<div><strong>${letter(index)}</strong><span>${safe(note)}</span></div>`).join("")}</details>`:""}
   </section>`;
 }
 const memoryStore = {};
@@ -484,7 +484,7 @@ function toggleFavoriteQuestion(id=currentQ()?.id){
   const ids=getFavoriteIds();
   const exists=ids.includes(id);
   setFavoriteIds(exists?ids.filter(x=>x!==id):[id,...ids]);
-  showToast(exists?"已取消題目收藏":"已收藏題目");
+  showToast(exists?"已取消题目收藏":"已收藏题目");
   if(state.currentView==="practiceView") renderQuestion();
   if(state.currentView==="wrongView") renderWrongBook();
   renderDashboard();
@@ -495,7 +495,7 @@ function getAnswerArchive(){
   return Array.isArray(archive)?archive:[];
 }
 function saveAnswerArchive(archive){ save(KEYS.answerArchive,archive); }
-function archiveResults(results,mode="自由練習"){
+function archiveResults(results,mode="自由练习"){
   const map=new Map(getAnswerArchive().map(entry=>[entry.id,entry]));
   const answeredAt=new Date().toISOString();
   results.forEach(result=>{
@@ -514,7 +514,7 @@ function archiveResults(results,mode="自由練習"){
       id:q.id,
       part:String(q.part),
       groupId:q.groupId||null,
-      category:q.category||"未分類",
+      category:q.category||"未分类",
       difficulty:q.difficulty||"",
       prompt:q.prompt||"",
       choices:[...(q.choices||[])],
@@ -545,7 +545,7 @@ function saveReviewSchedule(schedule){ save(KEYS.reviewSchedule, schedule); }
 function dateAfterDays(days){ const d=new Date(); d.setDate(d.getDate()+days); d.setHours(0,0,0,0); return d.getTime(); }
 function formatReviewDate(timestamp){
   if(!timestamp) return "未排程";
-  return new Date(timestamp).toLocaleDateString("zh-TW",{month:"numeric",day:"numeric"});
+  return new Date(timestamp).toLocaleDateString("zh-CN",{month:"numeric",day:"numeric"});
 }
 function updateReviewSchedule(id, correct){
   const schedule=getReviewSchedule();
@@ -583,7 +583,7 @@ function startDueReview(){
   const ids=dueReviewIds();
   const map=new Map(getBank().map(q=>[q.id,q]));
   const list=ids.map(id=>map.get(id)).filter(Boolean);
-  if(!list.length){ showToast("今天沒有到期複習題"); return; }
+  if(!list.length){ showToast("今天没有到期复习题"); return; }
   startSession(list,{count:list.length,seconds:0,shuffle:true,instant:true,mode:"review"});
 }
 function getVocab(){ return load(KEYS.vocab, []); }
@@ -600,7 +600,7 @@ function dateFromInput(value){
 }
 function upsertVocab(entry){
   const word=normalizeWord(entry.word);
-  if(!word){ showToast("請輸入單字或片語"); return false; }
+  if(!word){ showToast("请输入单词或片语"); return false; }
   const list=getVocab();
   const key=word.toLowerCase();
   const existingIndex=list.findIndex(item=>item.key===key);
@@ -639,11 +639,11 @@ function saveVocabFromForm(){
     familiarity:Number($("#vocabFamiliarity").value),
     nextReviewAt:dateAfterDays(7)
   });
-  if(ok){ resetVocabForm(); renderVocab(); showToast("單字已儲存"); }
+  if(ok){ resetVocabForm(); renderVocab(); showToast("单词已存储"); }
 }
 function addSelectedVocab(){
   const details=currentSelectionDetails();
-  if(!details){ showToast("請先在題目、文章或選項中選取英文"); return; }
+  if(!details){ showToast("请先在题目、文章或选项中选取英文"); return; }
   openSelectionLookup(details.text,details.rect);
 }
 function removeVocab(id){
@@ -669,23 +669,23 @@ function renderVocab(){
   const due=list.filter(item=>(item.nextReviewAt||0)<=Date.now()).length;
   const avg=list.length?Math.round(list.reduce((s,item)=>s+(item.familiarity||1),0)/list.length*10)/10:0;
   $("#vocabSummary").innerHTML=`
-    <div class="mini-item">總單字 <strong style="float:right">${list.length}</strong></div>
+    <div class="mini-item">总单词 <strong style="float:right">${list.length}</strong></div>
     <div class="mini-item">今日到期 <strong style="float:right;color:var(--amber)">${due}</strong></div>
     <div class="mini-item">平均熟悉度 <strong style="float:right;color:var(--primary)">${avg || "—"}</strong></div>`;
   $("#vocabList").innerHTML=list.length?list.map(item=>`
     <article class="vocab-item">
       <div class="badges"><span class="badge">Part ${safe(item.part)}</span><span class="badge gray">下次 ${formatReviewDate(item.nextReviewAt)}</span>${item.sourceQuestionId?`<span class="badge gray">${safe(item.sourceQuestionId)}</span>`:""}</div>
       <h3>${safe(item.word)}</h3>
-      <p><b>中文／筆記：</b>${safe(item.meaning||"未填寫")}</p>
+      <p><b>中文／笔记：</b>${safe(item.meaning||"未填写")}</p>
       ${item.example?`<p><b>例句：</b>${safe(item.example)}</p>`:""}
       <div class="vocab-meta">
         <label><span>熟悉度</span><select data-vocab-id="${item.id}" data-vocab-field="familiarity">
           ${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(item.familiarity)===n?"selected":""}>${n}</option>`).join("")}
         </select></label>
-        <label><span>下次複習</span><input type="date" value="${dateInputValue(item.nextReviewAt)}" data-vocab-id="${item.id}" data-vocab-field="nextReviewAt"></label>
+        <label><span>下次复习</span><input type="date" value="${dateInputValue(item.nextReviewAt)}" data-vocab-id="${item.id}" data-vocab-field="nextReviewAt"></label>
         <button class="btn danger" data-remove-vocab="${item.id}">移除</button>
       </div>
-    </article>`).join(""):'<div class="card empty">尚未加入單字。練習時選取題目中的單字，或手動新增。</div>';
+    </article>`).join(""):'<div class="card empty">尚未加入单词。练习时选取题目中的单词，或手动新增。</div>';
   $$("[data-remove-vocab]").forEach(btn=>btn.onclick=()=>removeVocab(btn.dataset.removeVocab));
   $$("[data-vocab-field]").forEach(input=>input.onchange=()=>updateVocabField(input.dataset.vocabId,input.dataset.vocabField,input.value));
 }
@@ -810,22 +810,22 @@ async function translateSelectionText(text,signal){
     const key=autoLexiconKey(normalized);
     const info=TOEIC_VOCAB_LEXICON[key];
     if(info?.zh){
-      return { meaning:info.zh, kk:info.kk||"", pos:info.pos||"", source:"題庫單字庫" };
+      return { meaning:info.zh, kk:info.kk||"", pos:info.pos||"", source:"题库单词库" };
     }
   }
   const cached=getTranslationCache()[text.toLowerCase()];
   if(cached?.meaning){
-    return { meaning:cached.meaning, kk:cached.kk||"", pos:cached.pos||"", source:"翻譯快取" };
+    return { meaning:cached.meaning, kk:cached.kk||"", pos:cached.pos||"", source:"翻译快取" };
   }
   const url=new URL(SELECTION_TRANSLATION_ENDPOINT);
   url.searchParams.set("q",text);
-  url.searchParams.set("langpair","en|zh-TW");
+  url.searchParams.set("langpair","en|zh-CN");
   const response=await fetch(url,{signal,headers:{Accept:"application/json"}});
   if(!response.ok) throw new Error(`Translation request failed: ${response.status}`);
   const payload=await response.json();
   const meaning=decodeTranslationText(payload?.responseData?.translatedText);
   if(!meaning||meaning.toLowerCase()===text.toLowerCase()) throw new Error("Translation unavailable");
-  const result={meaning,kk:"",pos:"",source:"MyMemory 線上翻譯"};
+  const result={meaning,kk:"",pos:"",source:"MyMemory 在线翻译"};
   cacheTranslation(text,result);
   return result;
 }
@@ -853,7 +853,7 @@ function positionSelectionLookup(rect){
 async function openSelectionLookup(text,rect){
   const normalized=normalizeLookupText(text);
   if(!normalized){
-    showToast("請選取 12 個字以內的英文單字或片語");
+    showToast("请选取 12 个字以内的英文单词或片语");
     return;
   }
   const menu=$("#selectionTranslateMenu");
@@ -871,9 +871,9 @@ async function openSelectionLookup(text,rect){
   $("#selectionLookupWord").textContent=normalized;
   $("#selectionLookupPronunciation").hidden=true;
   $("#selectionLookupPronunciation").textContent="";
-  $("#selectionLookupResult").textContent="翻譯中…";
+  $("#selectionLookupResult").textContent="翻译中…";
   $("#selectionLookupResult").className="selection-translate-result is-loading";
-  $("#selectionLookupSource").textContent="正在查詢中文解釋";
+  $("#selectionLookupSource").textContent="正在查询中文解释";
   $("#selectionAddVocab").disabled=true;
   menu.hidden=false;
   positionSelectionLookup(rect);
@@ -890,14 +890,14 @@ async function openSelectionLookup(text,rect){
     const pronunciation=[result.pos,result.kk].filter(Boolean).join(" · ");
     $("#selectionLookupPronunciation").textContent=pronunciation;
     $("#selectionLookupPronunciation").hidden=!pronunciation;
-    $("#selectionLookupSource").textContent=`來源：${result.source}｜查看不會自動收藏`;
+    $("#selectionLookupSource").textContent=`来源：${result.source}｜查看不会自动收藏`;
     $("#selectionAddVocab").disabled=false;
     positionSelectionLookup(rect);
   }catch(error){
     if(error?.name==="AbortError"||requestId!==selectionLookupState.requestId) return;
-    $("#selectionLookupResult").textContent="暫時無法取得翻譯";
+    $("#selectionLookupResult").textContent="暂时无法取得翻译";
     $("#selectionLookupResult").className="selection-translate-result is-error";
-    $("#selectionLookupSource").textContent="請確認網路後重新選取；題目作答不受影響";
+    $("#selectionLookupSource").textContent="请确认网络后重新选取；题目作答不受影响";
     positionSelectionLookup(rect);
   }finally{
     clearTimeout(timeoutId);
@@ -928,7 +928,7 @@ function saveSelectionLookupVocab(){
   if(ok){
     closeSelectionLookup({clearSelection:true});
     renderVocab();
-    showToast("已加入個人單字本");
+    showToast("已加入个人单词本");
   }
 }
 function scheduleSelectionLookup(delay=450){
@@ -1038,17 +1038,17 @@ function autoVocabFilteredEntries(sourceEntries=buildAutoVocabEntries()){
 }
 function addAutoVocabToPersonal(key){
   const entry=buildAutoVocabEntries().find(x=>x.key===key);
-  if(!entry){ showToast("找不到這個題庫單字"); return; }
+  if(!entry){ showToast("找不到这个题库单词"); return; }
   const ok=upsertVocab({
     word:entry.word,
-    meaning:entry.zh || "待補中文解釋",
+    meaning:entry.zh || "待补中文解释",
     example:entry.example,
     part:entry.parts[0] || "other",
     familiarity:1,
     sourceQuestionId:entry.questionIds[0] || "",
     nextReviewAt:dateAfterDays(3)
   });
-  if(ok) showToast("已加入個人單字本");
+  if(ok) showToast("已加入个人单词本");
 }
 function getVocabFitProgress(){
   return load(KEYS.vocabFitProgress,{});
@@ -1076,9 +1076,9 @@ function renderVocabFitProgress(entries){
     const accuracy=current.answered?Math.round(current.correct/current.answered*100):0;
     const width=total?Math.round(seen/total*100):0;
     return `<article class="fit-progress-item fit-${safe(fit)}">
-      <div><span class="fit-chip ${safe(fit)}">${safe(DAVINCI_VOCABULARY.fitLabels?.[fit]||fit)}</span><strong>${seen}/${total} 詞</strong></div>
+      <div><span class="fit-chip ${safe(fit)}">${safe(DAVINCI_VOCABULARY.fitLabels?.[fit]||fit)}</span><strong>${seen}/${total} 词</strong></div>
       <div class="progress"><span style="width:${width}%"></span></div>
-      <small>作答 ${current.answered||0} 題 · 正確率 ${accuracy}%</small>
+      <small>作答 ${current.answered||0} 题 · 正确率 ${accuracy}%</small>
     </article>`;
   }).join("");
 }
@@ -1115,31 +1115,31 @@ function renderAutoVocab(){
     return `<button class="az-btn ${active?"active":""}" data-auto-letter="${letter}">${label}<small>${count}</small></button>`;
   }).join("");
   $("#autoVocabList").innerHTML=entries.length?visibleEntries.map(entry=>{
-    const fitLabel=DAVINCI_VOCABULARY.fitLabels?.[entry.fit] || "多益核心";
+    const fitLabel=DAVINCI_VOCABULARY.fitLabels?.[entry.fit] || "托业核心";
     const sourceLabels=[
-      entry.questionIds.length ? `題庫：${entry.questionIds.slice(0,6).join(", ")}${entry.questionIds.length>6?` 等 ${entry.questionIds.length} 題`:""}` : "",
+      entry.questionIds.length ? `题库：${entry.questionIds.slice(0,6).join(", ")}${entry.questionIds.length>6?` 等 ${entry.questionIds.length} 题`:""}` : "",
       ...(entry.sourceRefs||[])
     ].filter(Boolean);
     return `
     <article class="word-card ${entry.known?"":"pending"} fit-${safe(entry.fit)}">
       <div class="badges">
         <span class="badge">${safe(entry.letter)}</span>
-        ${entry.count?`<span class="badge gray">題庫出現 ${entry.count} 次</span>`:""}
+        ${entry.count?`<span class="badge gray">题库出现 ${entry.count} 次</span>`:""}
         ${entry.parts.length?`<span class="badge gray">Part ${entry.parts.map(safe).join(" / ")}</span>`:""}
         <span class="fit-chip ${safe(entry.fit)}">${safe(fitLabel)}</span>
-        ${entry.sourceKinds.includes("davinci")?'<span class="badge gray">達文西補庫</span>':""}
-        ${entry.known?`<span class="badge">完整詞條</span>`:`<span class="badge amber">待補詞庫</span>`}
+        ${entry.sourceKinds.includes("davinci")?'<span class="badge gray">达文西补库</span>':""}
+        ${entry.known?`<span class="badge">完整词条</span>`:`<span class="badge amber">待补词库</span>`}
       </div>
-      <h3><span>${safe(entry.word)}</span> <small>${safe(entry.kk || "KK 待補")}</small><button class="icon-btn speak-word" data-speak-word="${safe(entry.word)}" aria-label="播放 ${safe(entry.word)} 發音">▶</button></h3>
-      <p><b>${safe(entry.pos || "詞性待補")}</b>　${safe(entry.zh || "待補中文解釋")}</p>
-      <p class="example"><b>${entry.sourceKinds.includes("questions")?"題庫／學習例句":"學習例句"}：</b>${safe(entry.example || "尚未擷取到完整例句")}</p>
-      <div class="sources">來源：${safe(sourceLabels.join("；") || "現有詞庫")}</div>
-      <div class="vocab-meta"><button class="btn" data-add-auto-vocab="${safe(entry.key)}">加入個人單字本</button>${entry.known?`<button class="btn" data-review-auto-vocab="${safe(entry.key)}">練這個單字</button>`:""}</div>
+      <h3><span>${safe(entry.word)}</span> <small>${safe(entry.kk || "KK 待补")}</small><button class="icon-btn speak-word" data-speak-word="${safe(entry.word)}" aria-label="播放 ${safe(entry.word)} 发音">▶</button></h3>
+      <p><b>${safe(entry.pos || "词性待补")}</b>　${safe(entry.zh || "待补中文解释")}</p>
+      <p class="example"><b>${entry.sourceKinds.includes("questions")?"题库／学习例句":"学习例句"}：</b>${safe(entry.example || "尚未撷取到完整例句")}</p>
+      <div class="sources">来源：${safe(sourceLabels.join("；") || "现有词库")}</div>
+      <div class="vocab-meta"><button class="btn" data-add-auto-vocab="${safe(entry.key)}">加入个人单词本</button>${entry.known?`<button class="btn" data-review-auto-vocab="${safe(entry.key)}">练这个单词</button>`:""}</div>
     </article>`;
-  }).join(""):'<div class="card empty">這個條件下沒有單字。試著切換來源、考試適配、字母或清空搜尋。</div>';
+  }).join(""):'<div class="card empty">这个条件下没有单词。试着切换来源、考试适配、字母或清空搜索。</div>';
   const loadMore=$("#autoVocabLoadMoreWrap");
   loadMore.hidden=visibleCount>=entries.length;
-  $("#autoVocabDisplayCount").textContent=`目前顯示 ${visibleCount} / ${entries.length} 個`;
+  $("#autoVocabDisplayCount").textContent=`目前显示 ${visibleCount} / ${entries.length} 个`;
   $("#autoVocabLoadMore").onclick=()=>{
     state.autoVocabVisible=Math.min(entries.length,visibleCount+100);
     renderAutoVocab();
@@ -1167,7 +1167,7 @@ function learningTopicQuestions(topic, selectedPart="all"){
   });
 }
 function learningLevelLabel(level){
-  return level==="advanced"?"進階 700–950":"基礎 400–700";
+  return level==="advanced"?"进阶 700–950":"基础 400–700";
 }
 function grammarTopicViews(){
   const level=$("#learningGrammarLevel")?.value||"all";
@@ -1190,7 +1190,7 @@ function grammarTopicViews(){
   }
   const sort=$("#learningGrammarSort")?.value||"path";
   if(sort==="questions") views.sort((a,b)=>b.questions.length-a.questions.length||a.pathIndex-b.pathIndex);
-  else if(sort==="title") views.sort((a,b)=>a.title.localeCompare(b.title,"zh-Hant"));
+  else if(sort==="title") views.sort((a,b)=>a.title.localeCompare(b.title,"zh-Hans"));
   else views.sort((a,b)=>a.pathIndex-b.pathIndex);
   return views;
 }
@@ -1205,9 +1205,9 @@ function renderLearningGrammar(){
         <div class="badges">
           <span class="badge">${safe(learningLevelLabel(topic.level))}</span>
           <span class="badge gray">${topic.parts.map(part=>`Part ${safe(part)}`).join(" / ")}</span>
-          <span class="badge gray">${topic.questions.length} 題可練</span>
+          <span class="badge gray">${topic.questions.length} 题可练</span>
         </div>
-        <button class="btn primary" data-learning-grammar-practice="${safe(topic.id)}" ${topic.questions.length?"":"disabled"}>練這個主題</button>
+        <button class="btn primary" data-learning-grammar-practice="${safe(topic.id)}" ${topic.questions.length?"":"disabled"}>练这个主题</button>
       </div>
       <h3>${safe(topic.title)}</h3>
       <p>${safe(topic.summary)}</p>
@@ -1220,28 +1220,28 @@ function renderLearningGrammar(){
         </div>`).join("")}
       </div>
       <details class="learning-pitfalls">
-        <summary>常見陷阱與快判提醒</summary>
+        <summary>常见陷阱与快判提醒</summary>
         <ul>${(topic.pitfalls||[]).map(item=>`<li>${safe(item)}</li>`).join("")}</ul>
       </details>
     </article>
-  `).join(""):'<div class="empty">目前條件下沒有文法主題，請調整搜尋或篩選。</div>';
+  `).join(""):'<div class="empty">目前条件下没有语法主题，请调整搜索或筛选。</div>';
   $$("[data-learning-grammar-practice]").forEach(button=>{
     button.onclick=()=>startLearningGrammarPractice(button.dataset.learningGrammarPractice);
   });
 }
 function startLearningGrammarPractice(id){
   const topic=(LEARNING_HUB.grammarTopics||[]).find(item=>item.id===id);
-  if(!topic){ showToast("找不到這個文法主題"); return; }
+  if(!topic){ showToast("找不到这个语法主题"); return; }
   const selectedPart=$("#learningGrammarPart")?.value||"all";
   const questions=learningTopicQuestions(topic,selectedPart);
-  if(!questions.length){ showToast("目前題庫沒有可配對的練習題"); return; }
+  if(!questions.length){ showToast("目前题库没有可配对的练习题"); return; }
   startSession(questions,{
     count:Math.min(20,questions.length),
     seconds:0,
     shuffle:true,
     instant:true,
     mode:"strategy",
-    strategyTitle:`文法：${topic.title}`
+    strategyTitle:`语法：${topic.title}`
   });
 }
 function filteredLearningCollocations(){
@@ -1268,29 +1268,29 @@ function renderLearningCollocations(){
           <span class="badge gray">${safe(item.pattern)}</span>
           <span class="badge gray">Part ${item.parts.map(safe).join(" / ")}</span>
         </div>
-        <button class="icon-btn speak-word" data-speak-phrase="${safe(item.phrase)}" aria-label="播放 ${safe(item.phrase)} 發音">▶</button>
+        <button class="icon-btn speak-word" data-speak-phrase="${safe(item.phrase)}" aria-label="播放 ${safe(item.phrase)} 发音">▶</button>
       </div>
       <h3>${safe(item.phrase)}</h3>
       <p class="collocation-meaning">${safe(item.zh)}</p>
       <p class="collocation-example">${safe(item.example)}</p>
     </article>
-  `).join(""):'<div class="empty">目前條件下沒有搭配詞，請調整搜尋或篩選。</div>';
+  `).join(""):'<div class="empty">目前条件下没有搭配词，请调整搜索或筛选。</div>';
   $$("[data-speak-phrase]").forEach(button=>button.onclick=()=>speakWord(button.dataset.speakPhrase));
 }
 function startCollocationPractice(){
   const questions=getActiveBank().filter(q=>
     ["5","6"].includes(q.part) &&
     ((q.tags||[]).some(tag=>["collocation","vocabulary","business-verb","be-adj-prep"].includes(tag)) ||
-      ["固定搭配","商務字彙","動詞搭配","名詞搭配","介系詞搭配"].some(category=>String(q.category||"").includes(category)))
+      ["固定搭配","商务词汇","动词搭配","名词搭配","介词搭配"].some(category=>String(q.category||"").includes(category)))
   );
-  if(!questions.length){ showToast("目前題庫沒有可用的搭配詞練習"); return; }
+  if(!questions.length){ showToast("目前题库没有可用的搭配词练习"); return; }
   startSession(questions,{
     count:Math.min(20,questions.length),
     seconds:0,
     shuffle:true,
     instant:true,
     mode:"strategy",
-    strategyTitle:"常用搭配詞專練"
+    strategyTitle:"常用搭配词专练"
   });
 }
 function renderLearningResources(){
@@ -1305,8 +1305,8 @@ function renderLearningResources(){
       <h3>${safe(resource.title)}</h3>
       <strong class="resource-topic">${safe(resource.topic)}</strong>
       <p>${safe(resource.description)}</p>
-      <div class="resource-license"><span>授權／存取</span><strong>${safe(resource.license)}</strong></div>
-      <a class="btn resource-link" href="${safe(resource.url)}" target="_blank" rel="noopener noreferrer">開啟來源 <span aria-hidden="true">↗</span></a>
+      <div class="resource-license"><span>授权／存取</span><strong>${safe(resource.license)}</strong></div>
+      <a class="btn resource-link" href="${safe(resource.url)}" target="_blank" rel="noopener noreferrer">开启来源 <span aria-hidden="true">↗</span></a>
     </article>
   `).join("");
 }
@@ -1346,7 +1346,7 @@ function vocabReviewPool(){
         word:normalizeWord(item.word),
         zh:item.meaning,
         kk:"",
-        pos:"個人單字",
+        pos:"个人单词",
         example:item.example||"",
         parts:[String(item.part||"other")],
         questionIds:item.sourceQuestionId?[item.sourceQuestionId]:[],
@@ -1366,10 +1366,10 @@ function renderVocabReviewSummary(){
   const personal=getVocab().filter(item=>item.word&&item.meaning).length;
   const pool=vocabReviewPool();
   $("#vocabReviewSummary").innerHTML=`
-    <div class="mini-item">完整詞條 <strong style="float:right;color:var(--primary)">${known}</strong></div>
-    <div class="mini-item">個人單字可出題 <strong style="float:right;color:var(--green)">${personal}</strong></div>
-    <div class="mini-item">目前條件可用 <strong style="float:right">${pool.length}</strong></div>
-    <div class="mini-item">題型 <strong style="float:right">${safe($("#vocabReviewMode")?.selectedOptions?.[0]?.textContent||"混合題型")}</strong></div>`;
+    <div class="mini-item">完整词条 <strong style="float:right;color:var(--primary)">${known}</strong></div>
+    <div class="mini-item">个人单词可出题 <strong style="float:right;color:var(--green)">${personal}</strong></div>
+    <div class="mini-item">目前条件可用 <strong style="float:right">${pool.length}</strong></div>
+    <div class="mini-item">题型 <strong style="float:right">${safe($("#vocabReviewMode")?.selectedOptions?.[0]?.textContent||"混合题型")}</strong></div>`;
 }
 function clozeText(example, word){
   if(!example) return "";
@@ -1402,14 +1402,14 @@ function buildVocabReviewQuestions(){
       ? `「${entry.word}」的中文意思是？`
       : mode==="cloze"
         ? clozeText(entry.example, entry.word)
-        : "請聽發音，選出正確單字。";
+        : "请听发音，选出正确单词。";
     return {entry, mode, prompt, choices, answer};
   });
 }
 function startSingleVocabReview(key){
   const pool=buildAutoVocabEntries().filter(entry=>entry.known&&entry.zh);
   const target=pool.find(entry=>entry.key===key);
-  if(!target){ showToast("這個單字還沒有完整詞條"); return; }
+  if(!target){ showToast("这个单词还没有完整词条"); return; }
   const extras=shuffle(pool.filter(entry=>entry.key!==key)).slice(0,4);
   $("#vocabReviewSource").value="known";
   $("#vocabReviewMode").value="mixed";
@@ -1420,7 +1420,7 @@ function startSingleVocabReview(key){
     return {
       entry,
       mode,
-      prompt:mode==="meaning"?`「${entry.word}」的中文意思是？`:mode==="cloze"?clozeText(entry.example, entry.word):"請聽發音，選出正確單字。",
+      prompt:mode==="meaning"?`「${entry.word}」的中文意思是？`:mode==="cloze"?clozeText(entry.example, entry.word):"请听发音，选出正确单词。",
       choices,
       answer:choices.findIndex(choice=>choice.key===entry.key)
     };
@@ -1430,7 +1430,7 @@ function startSingleVocabReview(key){
 }
 function startVocabReview(){
   const pool=vocabReviewPool();
-  if(pool.length<4){ showToast("目前條件至少需要 4 個可用單字"); return; }
+  if(pool.length<4){ showToast("目前条件至少需要 4 个可用单词"); return; }
   state.vocabQuiz={questions:buildVocabReviewQuestions(), index:0, answers:[]};
   renderVocabReview();
 }
@@ -1448,7 +1448,7 @@ function resetVocabReview(){
   $("#vocabQuizBadges").innerHTML="";
   $("#vocabQuizScore").textContent="0/0";
   $("#vocabQuizProgress").style.width="0";
-  $("#vocabQuizArea").innerHTML='<div class="empty">設定題型後按「開始單字複習」。</div>';
+  $("#vocabQuizArea").innerHTML='<div class="empty">设置题型后按「开始单词复习」。</div>';
   $("#nextVocabQuestion").disabled=true;
 }
 function renderVocabReview(){
@@ -1460,7 +1460,7 @@ function renderVocabReview(){
   const existing=quiz.answers[quiz.index];
   const done=quiz.answers.filter(Boolean);
   const correct=done.filter(x=>x.correct).length;
-  $("#vocabQuizBadges").innerHTML=`<span class="badge">Q${quiz.index+1}/${total}</span><span class="badge gray">${q.mode==="meaning"?"英翻中":q.mode==="cloze"?"例句填空":"聽音辨字"}</span><span class="badge gray">${safe(q.entry.pos||"")}</span>`;
+  $("#vocabQuizBadges").innerHTML=`<span class="badge">Q${quiz.index+1}/${total}</span><span class="badge gray">${q.mode==="meaning"?"英翻中":q.mode==="cloze"?"例句填空":"听音辨字"}</span><span class="badge gray">${safe(q.entry.pos||"")}</span>`;
   $("#vocabQuizScore").textContent=`${correct}/${done.length}`;
   $("#vocabQuizProgress").style.width=`${Math.round((quiz.index+(existing?1:0))/total*100)}%`;
   const choices=q.choices.map((choice,i)=>{
@@ -1473,16 +1473,16 @@ function renderVocabReview(){
     return `<button class="choice ${cls}" data-vocab-choice="${i}" ${existing?"disabled":""}><span class="choice-letter">${letter(i)}</span><span>${safe(choice.label)}</span></button>`;
   }).join("");
   const prompt=q.mode==="audio"
-    ? `<div class="vocab-audio-prompt"><button class="btn primary" id="playVocabPrompt">▶ 播放單字</button><span>聽發音後選出正確單字</span></div>`
+    ? `<div class="vocab-audio-prompt"><button class="btn primary" id="playVocabPrompt">▶ 播放单词</button><span>听发音后选出正确单词</span></div>`
     : `<div class="question">${safe(q.prompt)}</div>`;
   const feedback=existing?`
     <div class="feedback">
-      <strong>${existing.correct?"答對了":"再看一次"}</strong>
+      <strong>${existing.correct?"答对了":"再看一次"}</strong>
       <div style="margin-top:8px"><b>${safe(q.entry.word)}</b> ${q.entry.kk?`<span style="color:var(--primary)">${safe(q.entry.kk)}</span>`:""}　${safe(q.entry.zh)}</div>
-      ${q.entry.example?`<div class="translation-block"><b>題庫例句：</b>${safe(q.entry.example)}</div>`:""}
+      ${q.entry.example?`<div class="translation-block"><b>题库例句：</b>${safe(q.entry.example)}</div>`:""}
     </div>`:"";
   $("#vocabQuizArea").innerHTML=`
-    <div class="vocab-word-head"><h3>${safe(q.entry.word)}</h3><button class="icon-btn speak-word" id="speakCurrentVocab" aria-label="播放 ${safe(q.entry.word)} 發音">▶</button></div>
+    <div class="vocab-word-head"><h3>${safe(q.entry.word)}</h3><button class="icon-btn speak-word" id="speakCurrentVocab" aria-label="播放 ${safe(q.entry.word)} 发音">▶</button></div>
     ${prompt}
     <div class="choices">${choices}</div>
     ${feedback}`;
@@ -1491,7 +1491,7 @@ function renderVocabReview(){
   $("#playVocabPrompt")?.addEventListener("click",()=>speakWord(q.entry.word));
   if(q.mode==="audio"&&!existing) setTimeout(()=>speakWord(q.entry.word),250);
   $("#nextVocabQuestion").disabled=!existing;
-  $("#nextVocabQuestion").textContent=quiz.index>=total-1?"完成複習":"下一題";
+  $("#nextVocabQuestion").textContent=quiz.index>=total-1?"完成复习":"下一题";
 }
 function answerVocabQuestion(selected){
   const quiz=state.vocabQuiz;
@@ -1509,9 +1509,9 @@ function nextVocabQuestion(){
     const correct=quiz.answers.filter(x=>x.correct).length;
     $("#vocabQuizArea").innerHTML=`
       <div class="result-banner" style="padding:20px">
-        <h2>單字複習完成</h2>
-        <p style="color:var(--muted)">答對 ${correct}/${quiz.questions.length} 題，正確率 ${Math.round(correct/quiz.questions.length*100)}%。</p>
-        <button class="btn primary" id="restartVocabReview">再練一次</button>
+        <h2>单词复习完成</h2>
+        <p style="color:var(--muted)">答对 ${correct}/${quiz.questions.length} 题，正确率 ${Math.round(correct/quiz.questions.length*100)}%。</p>
+        <button class="btn primary" id="restartVocabReview">再练一次</button>
       </div>`;
     $("#nextVocabQuestion").disabled=true;
     $("#restartVocabReview").onclick=startVocabReview;
@@ -1574,7 +1574,7 @@ function renderSprintSources(){
       <div class="sprint-source-top"><div><span>${safe(source.ratio)}%</span><small>${safe(source.role)}</small></div><h3>${safe(source.name)}</h3></div>
       <ul>${source.uses.map(use=>`<li>${safe(use)}</li>`).join("")}</ul>
       <p>${safe(source.note)}</p>
-      <a class="btn" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">開啟官方網站 ↗</a>
+      <a class="btn" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">开启官方网站 ↗</a>
     </article>`).join("");
 }
 function sprintCardEntries(){
@@ -1593,13 +1593,13 @@ function renderSprintCards(){
   const categorySelect=$("#sprintCardCategory");
   const current=categorySelect.value||"all";
   const categories=[...new Set(state.sprintCards.map(card=>card.category))];
-  categorySelect.innerHTML='<option value="all">全部分類</option>'+categories.map(category=>`<option value="${safe(category)}">${safe(category)}</option>`).join("");
+  categorySelect.innerHTML='<option value="all">全部分类</option>'+categories.map(category=>`<option value="${safe(category)}">${safe(category)}</option>`).join("");
   categorySelect.value=categories.includes(current)?current:"all";
   const entries=sprintCardEntries();
   $("#sprintCardCount").textContent=state.sprintCards.length;
   $("#sprintCardStatus").textContent=state.sprintCardsLoaded
-    ? state.sprintCards.length?`目前顯示 ${entries.length} / ${state.sprintCards.length} 張。`:`卡片檔無法載入，請改用 GitHub Pages 或本機伺服器開啟。`
-    : "載入五天手冊卡片中。";
+    ? state.sprintCards.length?`目前显示 ${entries.length} / ${state.sprintCards.length} 张。`:`卡片档无法载入，请改用 GitHub Pages 或本机服务器开启。`
+    : "载入五天手册卡片中。";
   $("#sprintCardList").innerHTML=entries.length?entries.map(card=>`
     <article class="sprint-handbook-card">
       <div class="badges"><span class="badge gray">${safe(card.category)}</span><span class="badge gray">${safe(card.id)}</span></div>
@@ -1607,7 +1607,7 @@ function renderSprintCards(){
       <p class="sprint-card-rule">${safe(card.rule)}</p>
       ${(card.examples||[]).length?`<div class="sprint-card-examples">${card.examples.map(example=>`<span>${safe(example)}</span>`).join("")}</div>`:""}
       ${(card.traps||[]).length?`<p class="sprint-card-trap"><strong>陷阱：</strong>${safe(card.traps.join("；"))}</p>`:""}
-    </article>`).join(""):'<div class="empty">目前條件沒有符合的手冊卡。</div>';
+    </article>`).join(""):'<div class="empty">目前条件没有符合的手册卡。</div>';
 }
 function renderSprintStats(saved){
   const total=saved.logs.reduce((sum,log)=>sum+(Number(log.total)||0),0);
@@ -1635,7 +1635,7 @@ function renderFiveDaySprint(){
   $("#sprintDayGoal").textContent=day.tasks.join(" · ");
   $("#sprintProgressBar").style.width=`${progress.percent}%`;
   $("#sprintProgressTrack").setAttribute("aria-valuenow",String(progress.percent));
-  $("#sprintProgressText").textContent=`${progress.done} / ${progress.total} 項任務`;
+  $("#sprintProgressText").textContent=`${progress.done} / ${progress.total} 项任务`;
   $("#sprintDayTabs").innerHTML=FIVE_DAY_SPRINT.days.map(item=>`
     <button class="sprint-day-tab ${item.day===day.day?"active":""}" type="button" role="tab" aria-selected="${item.day===day.day}" data-sprint-day="${item.day}">
       <span>Day ${item.day}</span><small>${safe(item.title)}</small>
@@ -1658,7 +1658,7 @@ function saveSprintLog(event){
   const total=Number($("#sprintLogTotal").value);
   const correct=Number($("#sprintLogCorrect").value);
   if(!Number.isInteger(total)||total<1||total>200||!Number.isInteger(correct)||correct<0||correct>total){
-    showToast("請確認答對題數不超過總題數");
+    showToast("请确认答对题数不超过总题数");
     return;
   }
   const saved=getSprintState();
@@ -1677,10 +1677,10 @@ function saveSprintLog(event){
   $("#sprintLogCorrect").value="0";
   $("#sprintLogNote").value="";
   renderFiveDaySprint();
-  showToast("練習紀錄已儲存");
+  showToast("练习记录已存储");
 }
 function findSprintReviewCards(){
-  const map={V:"固定搭配",G:"Part 5",L:"Part 2",P:"Part 7",T:"同義改寫",C:"總策略"};
+  const map={V:"固定搭配",G:"Part 5",L:"Part 2",P:"Part 7",T:"同义改写",C:"总策略"};
   $("#sprintCardScope").value="all";
   $("#sprintCardCategory").value="all";
   $("#sprintCardSearch").value=map[$("#sprintLogError").value]||"";
@@ -1688,20 +1688,20 @@ function findSprintReviewCards(){
   $("#sprintCardList").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function resetSprintProgress(){
-  if(!confirm("確定清除五天任務與外部練習紀錄？")) return;
+  if(!confirm("确定清除五天任务与外部练习记录？")) return;
   saveSprintState({currentDay:1,tasks:{},logs:[]});
   state.sprintDay=1;
   renderFiveDaySprint();
-  showToast("五天衝刺進度已重設");
+  showToast("五天冲刺进度已重设");
 }
 function strategyTypeLabel(type){
-  return {grammar:"文法快判",reading:"閱讀定位",listening:"聽力戰術",vocabulary:"字彙搭配"}[type]||"綜合技巧";
+  return {grammar:"语法快判",reading:"阅读定位",listening:"听力战术",vocabulary:"词汇搭配"}[type]||"综合技巧";
 }
 function strategyPartLabel(parts){
   return parts.length===1?`Part ${parts[0]}`:parts.map(p=>`Part ${p}`).join(" / ");
 }
 function strategyLevelLabel(level){
-  return level===1?"入門高頻":level===2?"中階提速":"高分推論";
+  return level===1?"入门高频":level===2?"中阶提速":"高分推论";
 }
 function strategyDeckViews(){
   const bank=getActiveBank();
@@ -1721,7 +1721,7 @@ function strategyDeckViews(){
     });
   }
   const sort=$("#strategySort")?.value||"yield";
-  if(sort==="part") views.sort((a,b)=>Number(a.parts[0])-Number(b.parts[0])||a.title.localeCompare(b.title,"zh-Hant"));
+  if(sort==="part") views.sort((a,b)=>Number(a.parts[0])-Number(b.parts[0])||a.title.localeCompare(b.title,"zh-Hans"));
   else if(sort==="level") views.sort((a,b)=>a.level-b.level||b.count-a.count);
   else views.sort((a,b)=>b.count-a.count||a.level-b.level);
   return views;
@@ -1751,23 +1751,23 @@ function renderStrategyLastReview(){
   const box=$("#strategyLastReview");
   if(!box) return;
   const r=state.lastResult;
-  if(!r||r.mode!=="技巧專練"){
+  if(!r||r.mode!=="技巧专练"){
     box.hidden=true;
     box.innerHTML="";
     return;
   }
   box.hidden=false;
-  const title=r.strategyTitle||"混合技巧專練";
+  const title=r.strategyTitle||"混合技巧专练";
   box.innerHTML=`
     <div class="strategy-review-head">
       <div>
-        <div class="badges"><span class="badge">最近技巧專練</span><span class="badge gray">${safe(title)}</span><span class="badge gray">${r.total} 題</span></div>
-        <h3>答對 ${r.correct}/${r.total} 題，正確率 ${r.accuracy}%</h3>
-        <p>可以回到成績頁看逐題答案、詳解、文章線索與聽力逐字稿。</p>
+        <div class="badges"><span class="badge">最近技巧专练</span><span class="badge gray">${safe(title)}</span><span class="badge gray">${r.total} 题</span></div>
+        <h3>答对 ${r.correct}/${r.total} 题，正确率 ${r.accuracy}%</h3>
+        <p>可以回到成绩页看逐题答案、详解、文章线索与听力逐字稿。</p>
       </div>
       <div class="group">
-        <button class="btn primary" id="openStrategyReview">看答案與詳解</button>
-        ${r.strategyId&&strategyById(r.strategyId)?`<button class="btn" id="repeatStrategyReview">再練同技巧</button>`:""}
+        <button class="btn primary" id="openStrategyReview">看答案与详解</button>
+        ${r.strategyId&&strategyById(r.strategyId)?`<button class="btn" id="repeatStrategyReview">再练同技巧</button>`:""}
       </div>
     </div>`;
   $("#openStrategyReview").onclick=()=>{ renderResult(); showView("resultView"); setTimeout(()=>$("#answerReviewList")?.scrollIntoView({behavior:"smooth",block:"start"}),80); };
@@ -1785,29 +1785,29 @@ function renderStrategies(){
     <article class="strategy-card">
       <div class="strategy-card-top">
         <div class="badges">
-          <span class="badge">命中 ${deck.count} 題</span>
+          <span class="badge">命中 ${deck.count} 题</span>
           <span class="badge gray">${strategyPartLabel(deck.parts)}</span>
           <span class="badge gray">${strategyTypeLabel(deck.type)}</span>
           <span class="badge gray">${strategyLevelLabel(deck.level)}</span>
         </div>
-        <button class="btn primary" data-strategy-practice="${safe(deck.id)}">練這類題</button>
+        <button class="btn primary" data-strategy-practice="${safe(deck.id)}">练这类题</button>
       </div>
       <h3>${safe(deck.title)}</h3>
       <p>${safe(deck.summary)}</p>
-      <div class="strategy-signal"><strong>判斷訊號</strong><span>${safe(deck.signal)}</span></div>
+      <div class="strategy-signal"><strong>判断讯号</strong><span>${safe(deck.signal)}</span></div>
       <ol class="strategy-steps">${deck.steps.map(step=>`<li>${safe(step)}</li>`).join("")}</ol>
-      <div class="strategy-trap"><strong>常見陷阱：</strong>${safe(deck.trap)}</div>
+      <div class="strategy-trap"><strong>常见陷阱：</strong>${safe(deck.trap)}</div>
       <details class="strategy-details">
-        <summary>看命中範例</summary>
+        <summary>看命中范例</summary>
         <div class="strategy-samples">${deck.questions.slice(0,3).map(strategySample).join("")}</div>
       </details>
     </article>
-  `).join(""):'<div class="empty">目前篩選條件下沒有命中的技巧分類。</div>';
+  `).join(""):'<div class="empty">目前筛选条件下没有命中的技巧分类。</div>';
   $$("[data-strategy-practice]").forEach(btn=>btn.onclick=()=>startStrategyPractice(btn.dataset.strategyPractice));
 }
 function startStrategyPractice(id){
   const deck=strategyById(id);
-  if(!deck){ showToast("找不到這個技巧分類"); return; }
+  if(!deck){ showToast("找不到这个技巧分类"); return; }
   const part=$("#strategyPart")?.value||"all";
   const list=getActiveBank().filter(q=>deck.match(q) && (part==="all"||q.part===part));
   startSession(list,{count:Math.min(20,list.length),seconds:0,shuffle:true,instant:true,mode:"strategy",strategyId:deck.id,strategyTitle:deck.title});
@@ -1816,7 +1816,7 @@ function startStrategyMix(){
   const map=new Map();
   strategyDeckViews().forEach(deck=>deck.questions.forEach(q=>map.set(q.id,q)));
   const list=[...map.values()];
-  startSession(list,{count:Math.min(20,list.length),seconds:0,shuffle:true,instant:true,mode:"strategy",strategyTitle:"混合技巧專練"});
+  startSession(list,{count:Math.min(20,list.length),seconds:0,shuffle:true,instant:true,mode:"strategy",strategyTitle:"混合技巧专练"});
 }
 function readingLiteracyQuestions(skill="all"){
   return getActiveBank().filter(q=>(q.tags||[]).includes("literacy-core")&&(skill==="all"||q.literacySkill===skill));
@@ -1836,10 +1836,10 @@ function renderReadingLiteracy(){
     const groups=new Set(questions.map(q=>q.groupId||q.id)).size;
     const active=selected===skill.id;
     return `<article class="literacy-skill-card ${active?"active":""}"${active?' aria-current="true"':""}>
-      <div class="literacy-skill-top"><span>${safe(skill.label)}</span><strong>${questions.length} 題</strong></div>
+      <div class="literacy-skill-top"><span>${safe(skill.label)}</span><strong>${questions.length} 题</strong></div>
       <p>${safe(skill.description)}</p>
-      <div class="literacy-skill-meta">${groups} 組文件 · 全數人工線索標註</div>
-      <button class="btn ${active?"primary":""}" data-literacy-skill="${safe(skill.id)}">${active?"開始目前能力":"練這項能力"}</button>
+      <div class="literacy-skill-meta">${groups} 组文件 · 全数人工线索标注</div>
+      <button class="btn ${active?"primary":""}" data-literacy-skill="${safe(skill.id)}">${active?"开始目前能力":"练这项能力"}</button>
     </article>`;
   }).join("");
   $$("[data-literacy-skill]").forEach(button=>button.onclick=()=>startReadingLiteracy(button.dataset.literacySkill));
@@ -1927,10 +1927,10 @@ function showView(id){
     else b.removeAttribute("aria-current");
   });
   const titles=APP_SHELL.viewTitles || {
-    homeView:"多益題海學習儀表板",setupView:"建立練習",practiceView:"進行練習",
-    part5GuideView:"Part 5 範本詳解",resultView:"本次成績",wrongView:"錯題本",vocabView:"個人單字本",autoVocabView:"多益學習區",vocabReviewView:"單字複習",sprintView:"五天衝刺工作台",strategyView:"答題技巧專區",readingView:"閱讀素養專區",historyView:"歷史成績",analyticsView:"弱點分析",storageView:"儲存中心",bankView:"題庫管理"
+    homeView:"托业题海学习仪表板",setupView:"建立练习",practiceView:"进行练习",
+    part5GuideView:"Part 5 范本详解",resultView:"本次成绩",wrongView:"错题本",vocabView:"个人单词本",autoVocabView:"托业学习区",vocabReviewView:"单词复习",sprintView:"五天冲刺工作台",strategyView:"答题技巧专区",readingView:"阅读素养专区",historyView:"历史成绩",analyticsView:"弱点分析",storageView:"存储中心",bankView:"题库管理"
   };
-  $("#viewTitle").textContent=titles[id]||"多益題海";
+  $("#viewTitle").textContent=titles[id]||"托业题海";
   if(id==="homeView") renderDashboard();
   if(id==="setupView") updateAvailable();
   if(id==="part5GuideView") renderPart5Guide();
@@ -2026,15 +2026,15 @@ function renderResumeBanner(){
     return;
   }
   const answered=(snapshot.answers||[]).filter(Boolean).length;
-  const mode=snapshot.sessionMode==="mock"?"Part 1–7 模考":snapshot.sessionMode==="strategy"?"技巧專練":snapshot.sessionMode==="literacy"?"閱讀素養":"自由練習";
-  const saved=new Date(snapshot.savedAt).toLocaleString("zh-TW");
-  $("#resumeDescription").textContent=`${mode}｜已完成 ${answered}/${total} 題｜最後儲存：${saved}`;
+  const mode=snapshot.sessionMode==="mock"?"Part 1–7 模考":snapshot.sessionMode==="strategy"?"技巧专练":snapshot.sessionMode==="literacy"?"阅读素养":"自由练习";
+  const saved=new Date(snapshot.savedAt).toLocaleString("zh-CN");
+  $("#resumeDescription").textContent=`${mode}｜已完成 ${answered}/${total} 题｜最后存储：${saved}`;
   banner.classList.add("show");
 }
 function restoreActive(){
   const snapshot=load(KEYS.active,null);
   const session=decodeSnapshotSession(snapshot);
-  if(!session.length){ showToast("沒有可恢復的進度"); return; }
+  if(!session.length){ showToast("没有可恢复的进度"); return; }
   clearInterval(state.timerId);
   clearInterval(state.sectionTimerId);
   const currentIndex=Math.min(snapshot.currentIndex||0,session.length-1);
@@ -2069,7 +2069,7 @@ function restoreActive(){
   if(state.sessionMode==="mock"&&state.mockSection==="break"){
     requestAnimationFrame(()=>showMockSectionResult("listening",mockSectionResults("listening")));
   }
-  showToast("已恢復上次進度");
+  showToast("已恢复上次进度");
 }
 function filteredBank(){
   const part=$("#partSelect").value, diff=$("#difficultySelect").value;
@@ -2080,7 +2080,7 @@ function updateAvailable(){
   $("#availableCount").textContent=list.length;
   const counts={};
   list.forEach(q=>counts[`Part ${q.part}`]=(counts[`Part ${q.part}`]||0)+1);
-  $("#filterBreakdown").innerHTML=Object.entries(counts).map(([k,v])=>`<div class="mini-item"><strong>${k}</strong><span style="float:right">${v} 題</span></div>`).join("")||'<div class="empty">沒有符合條件的題目</div>';
+  $("#filterBreakdown").innerHTML=Object.entries(counts).map(([k,v])=>`<div class="mini-item"><strong>${k}</strong><span style="float:right">${v} 题</span></div>`).join("")||'<div class="empty">没有符合条件的题目</div>';
 }
 const DIRECTION_TABS = ["listening", "1", "2", "3", "4", "reading", "5", "6", "7"];
 function directionData(key){
@@ -2089,7 +2089,7 @@ function directionData(key){
       title: LISTENING_INTRODUCTION.title || "LISTENING TEST",
       english: LISTENING_INTRODUCTION.english || "",
       chinese: LISTENING_INTRODUCTION.chinese || "",
-      metrics: ["約 45 分鐘", "Part 1–4", "答案劃記於答案卡"]
+      metrics: ["约 45 分钟", "Part 1–4", "答案划记于答案卡"]
     };
   }
   if(key==="reading"){
@@ -2097,7 +2097,7 @@ function directionData(key){
       title: READING_INTRODUCTION.title || "READING TEST",
       english: READING_INTRODUCTION.english || "",
       chinese: READING_INTRODUCTION.chinese || "",
-      metrics: ["75 分鐘", "Part 5–7", "答案劃記於答案卡"]
+      metrics: ["75 分钟", "Part 5–7", "答案划记于答案卡"]
     };
   }
   return PART_DIRECTIONS[key] || null;
@@ -2109,9 +2109,9 @@ function directionTabLabel(key){
 function directionBody(data,{compact=false,key=""}={}){
   if(!data) return "";
   const guideAction=!compact&&key==="5"
-    ?`<button class="btn primary direction-guide-button" type="button" data-open-part5-guide>查看 10 回範本詳解</button>`
+    ?`<button class="btn primary direction-guide-button" type="button" data-open-part5-guide>查看 10 回范本详解</button>`
     :!compact&&["6","7"].includes(key)
-    ?`<button class="btn primary direction-guide-button" type="button" data-open-reading-guide="${key}">查看 ${key==="6"?"10":"8"} 回全題詳解</button>`
+    ?`<button class="btn primary direction-guide-button" type="button" data-open-reading-guide="${key}">查看 ${key==="6"?"10":"8"} 回全题详解</button>`
     :"";
   return `<div class="direction-title-row"><div><span class="eyebrow">DIRECTIONS</span><h${compact?"3":"2"}>${safe(data.title)}</h${compact?"3":"2"}></div>${guideAction}</div>
     <div class="direction-metrics">${(data.metrics||[]).map(metric=>`<span>${safe(metric)}</span>`).join("")}</div>
@@ -2209,7 +2209,7 @@ function startCuratedDirectionSet(part){
     shuffle:false,
     instant:true,
     mode:"practice",
-    strategyTitle:`Part ${part} 自製範本`
+    strategyTitle:`Part ${part} 自制范本`
   });
 }
 function renderPart5Guide(){
@@ -2233,11 +2233,11 @@ function renderPart5Guide(){
   $("#part5GuideTitle").textContent=`Exercise ${exercise.exercise}`;
   $("#part5GuideTitle").setAttribute("tabindex","-1");
   $("#part5GuideFocus").textContent=`Focus: ${exercise.focus}`;
-  $("#practicePart5GuideExercise").textContent=`▶ 練習本回 ${exercise.questions.length} 題`;
+  $("#practicePart5GuideExercise").textContent=`▶ 练习本回 ${exercise.questions.length} 题`;
   $("#practicePart5GuideExercise").onclick=startCurrentPart5GuideExercise;
   const sourceLink=$("#part5GuideSourceLink");
   sourceLink.href=exercise.sourceUrl;
-  sourceLink.textContent=`開啟 Exercise ${exercise.exercise} 原題 ↗`;
+  sourceLink.textContent=`开启 Exercise ${exercise.exercise} 原题 ↗`;
   $("#part5GuideTabs").innerHTML=(PART5_EXERCISE_GUIDES.exercises||[]).map(item=>`
     <button class="part5-guide-tab ${item.exercise===exercise.exercise?"active":""}" id="part5-guide-tab-${item.exercise}"
       type="button" role="tab" aria-controls="part5GuideList" tabindex="${item.exercise===exercise.exercise?"0":"-1"}"
@@ -2246,7 +2246,7 @@ function renderPart5Guide(){
     </button>`).join("");
   $("#part5GuideList").setAttribute("aria-labelledby",`part5-guide-tab-${exercise.exercise}`);
   $("#part5GuideAnswerKey").innerHTML=(exercise.questions||[]).map(question=>`
-    <button type="button" data-part5-answer="${question.number}" title="前往第 ${question.number} 題詳解">
+    <button type="button" data-part5-answer="${question.number}" title="前往第 ${question.number} 题详解">
       <span>${question.number}</span><strong>${safe(question.correctOption)}</strong>
     </button>`).join("");
   $("#part5GuideList").innerHTML=questions.length?questions.map(question=>`
@@ -2264,14 +2264,14 @@ function renderPart5Guide(){
           }).join("")}
         </ol>
       </div>
-      <p class="part5-guide-translation"><span>中文題意</span>${safe(question.translation)}</p>
+      <p class="part5-guide-translation"><span>中文题意</span>${safe(question.translation)}</p>
       <dl>
-        <div><dt>考點</dt><dd>${safe(question.testPoint)}</dd></div>
-        <div><dt>為何選它</dt><dd>${safe(question.explanation)}</dd></div>
+        <div><dt>考点</dt><dd>${safe(question.testPoint)}</dd></div>
+        <div><dt>为何选它</dt><dd>${safe(question.explanation)}</dd></div>
         <div><dt>陷阱辨析</dt><dd>${safe(question.distractorAnalysis)}</dd></div>
       </dl>
     </article>`).join("")
-    :`<div class="empty">本回找不到符合「${safe(search)}」的詳解。</div>`;
+    :`<div class="empty">本回找不到符合「${safe(search)}」的详解。</div>`;
   const exerciseTabs=$$("[data-part5-exercise]");
   exerciseTabs.forEach((button,index)=>{
     button.onclick=()=>setPart5GuideExercise(button.dataset.part5Exercise);
@@ -2344,11 +2344,11 @@ function startCurrentReadingGuideExercise(){
 }
 function readingGuideQuestionCard(question,part,exerciseNumber){
   const detailRows=[
-    question.testPoint?["考點",question.testPoint]:null,
-    question.evidenceNote?["答案證據",question.evidenceNote]:null,
+    question.testPoint?["考点",question.testPoint]:null,
+    question.evidenceNote?["答案证据",question.evidenceNote]:null,
     question.completedSentence?["完整句",question.completedSentence]:null,
-    question.translation?["中文題意",question.translation]:null,
-    question.explanation?["為何選它",question.explanation]:null,
+    question.translation?["中文题意",question.translation]:null,
+    question.explanation?["为何选它",question.explanation]:null,
     question.distractorAnalysis?["陷阱解析",question.distractorAnalysis]:null
   ].filter(Boolean);
   return `<article class="reading-guide-question" id="reading-guide-q-${part}-${exerciseNumber}-${question.number}" tabindex="-1">
@@ -2395,11 +2395,11 @@ function renderReadingExerciseGuide(){
     ].some(value=>String(value||"").toLowerCase().includes(search));
   });
   $("#readingGuideEyebrow").textContent=`PART ${part} STUDY GUIDE`;
-  $("#readingGuideHeading").textContent=`Part ${part} Exercise 1-${guide.totalExercises} 全題詳解`;
+  $("#readingGuideHeading").textContent=`Part ${part} Exercise 1-${guide.totalExercises} 全题详解`;
   $("#readingGuideHeading").setAttribute("tabindex","-1");
   $("#readingGuideDescription").textContent=part==="6"
-    ?"依原文脈絡完成空格，對照完整文章、文法考點與選項陷阱。"
-    :"依單篇與多篇文件定位證據，練習細節、推論、字義與跨文件整合。";
+    ?"依原文脉络完成空格，对照完整文章、语法考点与选项陷阱。"
+    :"依单篇与多篇文件定位证据，练习细节、推论、字义与跨文件整合。";
   $("#backToReadingDirections").textContent=`返回 Part ${part} 作答指示`;
   $("#readingGuideExerciseCount").textContent=guide.totalExercises;
   $("#readingGuideDocumentCount").textContent=guide.totalDocuments;
@@ -2408,12 +2408,12 @@ function renderReadingExerciseGuide(){
   $("#readingGuideNotice").textContent=guide.notice;
   const sourceLink=$("#readingGuideSourceLink");
   sourceLink.href=exercise.sourceUrl||guide.sourceIndex;
-  sourceLink.textContent=`開啟 Exercise ${exercise.exercise} 原始練習`;
+  sourceLink.textContent=`开启 Exercise ${exercise.exercise} 原始练习`;
   $("#readingGuideCode").textContent=exercise.code;
   $("#readingGuideTitle").textContent=`Exercise ${exercise.exercise}`;
   const questionCount=exercise.documents.reduce((sum,document)=>sum+(document.questions||[]).length,0);
-  $("#readingGuideFocus").textContent=`${exercise.documents.length} 組文件 · ${questionCount} 題`;
-  $("#practiceReadingGuideExercise").textContent=`練習本回 ${questionCount} 題`;
+  $("#readingGuideFocus").textContent=`${exercise.documents.length} 组文件 · ${questionCount} 题`;
+  $("#practiceReadingGuideExercise").textContent=`练习本回 ${questionCount} 题`;
   $("#practiceReadingGuideExercise").onclick=startCurrentReadingGuideExercise;
   $("#readingGuideTabs").innerHTML=(guide.exercises||[]).map(item=>`
     <button class="reading-guide-tab ${Number(item.exercise)===Number(exercise.exercise)?"active":""}"
@@ -2425,7 +2425,7 @@ function renderReadingExerciseGuide(){
   $("#readingGuideDocuments").setAttribute("aria-labelledby",`reading-guide-tab-${part}-${exercise.exercise}`);
   const allQuestions=(exercise.documents||[]).flatMap(document=>document.questions||[]);
   $("#readingGuideAnswerKey").innerHTML=allQuestions.map(question=>`
-    <button type="button" data-reading-answer="${question.number}" title="前往第 ${question.number} 題詳解">
+    <button type="button" data-reading-answer="${question.number}" title="前往第 ${question.number} 题详解">
       <span>${question.number}</span><strong>${safe(question.correctOption)}</strong>
     </button>`).join("");
   $("#readingGuideDocuments").innerHTML=documents.length?documents.map(document=>`
@@ -2435,13 +2435,13 @@ function renderReadingExerciseGuide(){
         <div><h3>${safe(document.title)}</h3>${document.sourceType?`<p>${safe(document.sourceType)}</p>`:""}</div>
       </header>
       <div class="reading-guide-passage" lang="en">${safe(document.text)}</div>
-      ${document.completedText?`<details class="reading-guide-completed"><summary>查看完成後全文</summary><div lang="en">${safe(document.completedText)}</div></details>`:""}
+      ${document.completedText?`<details class="reading-guide-completed"><summary>查看完成后全文</summary><div lang="en">${safe(document.completedText)}</div></details>`:""}
       ${document.summary?`<p class="reading-guide-summary"><strong>文件摘要</strong>${safe(document.summary)}</p>`:""}
       <div class="reading-guide-question-list">
         ${(document.questions||[]).map(question=>readingGuideQuestionCard(question,part,exercise.exercise)).join("")}
       </div>
     </section>`).join("")
-    :`<div class="empty">找不到符合「${safe(search)}」的文件或詳解。</div>`;
+    :`<div class="empty">找不到符合「${safe(search)}」的文件或详解。</div>`;
   const exerciseTabs=$$("[data-reading-exercise]");
   exerciseTabs.forEach((button,index)=>{
     button.onclick=()=>setReadingGuideExercise(button.dataset.readingExercise);
@@ -2472,22 +2472,22 @@ function renderReadingExerciseGuide(){
 function renderReadingFormatCue(q){
   if(!["6","7"].includes(q.part)) return "";
   if(q.part==="6"){
-    return `<section class="reading-format-cue part6" aria-label="Part 6 題型">
+    return `<section class="reading-format-cue part6" aria-label="Part 6 题型">
       <div><span>PART 6</span><strong>段落填空</strong></div>
-      <p>同一篇短文固定 4 題；依上下文選入字詞、片語或完整句子。</p>
+      <p>同一篇短文固定 4 题；依上下文选入字词、片语或完整句子。</p>
       <b>4 blanks · 1 text</b>
     </section>`;
   }
   const tags=new Set(q.tags||[]);
   const documentCount=tags.has("triple-passage")||q.category?.includes("三篇")
     ?3
-    :tags.has("double-passage")||q.category?.includes("雙篇")
+    :tags.has("double-passage")||q.category?.includes("双篇")
     ?2
     :1;
-  const documentLabel=documentCount===3?"三文件":documentCount===2?"雙文件":"單篇文件";
-  return `<section class="reading-format-cue part7" aria-label="Part 7 題型">
-    <div><span>PART 7</span><strong>文件閱讀理解</strong></div>
-    <p>先讀完整文件，再判斷細節、目的、語意、推論${documentCount>1?"與跨文件關係":""}。</p>
+  const documentLabel=documentCount===3?"三文件":documentCount===2?"双文件":"单篇文件";
+  return `<section class="reading-format-cue part7" aria-label="Part 7 题型">
+    <div><span>PART 7</span><strong>文件阅读理解</strong></div>
+    <p>先读完整文件，再判断细节、目的、语意、推论${documentCount>1?"与跨文件关系":""}。</p>
     <b>${documentLabel}${q.literacySkill?` · ${safe(q.literacySkill)}`:""}</b>
   </section>`;
 }
@@ -2556,7 +2556,7 @@ function sessionFrom(list,count){
   return output;
 }
 function startSession(list, options={}){
-  if(!list.length){ showToast("沒有可用題目"); return; }
+  if(!list.length){ showToast("没有可用题目"); return; }
   cancelQuestionAudio();
   clearActive();
   state.options={
@@ -2568,7 +2568,7 @@ function startSession(list, options={}){
   state.sessionMode=options.mode || "practice";
   state.sessionStrategy=options.strategyId||options.strategyTitle?{
     id:options.strategyId||null,
-    title:options.strategyTitle||"混合技巧專練"
+    title:options.strategyTitle||"混合技巧专练"
   }:null;
   const count=Number(options.count ?? $("#countSelect").value);
   state.session=sessionFrom(list,count);
@@ -2588,7 +2588,7 @@ function startSession(list, options={}){
   state.questionEndsAt=null;
   state.lastResult=null;
   if(state.session.length!==count){
-    showToast(`完整題組模式：本回合調整為 ${state.session.length} 題`);
+    showToast(`完整题组模式：本回合调整为 ${state.session.length} 题`);
   }
   showView("practiceView"); startQuestionClock(); renderQuestion(); persistActive();
 }
@@ -2631,7 +2631,7 @@ function prepareUnits(units,shuffleChoices=true){
   return output;
 }
 function buildMockSession(){
-  if(!MOCK_EXAM_BUILDER) throw new Error("模考出卷模組尚未載入");
+  if(!MOCK_EXAM_BUILDER) throw new Error("模考出卷模组尚未载入");
   const recentIds=load(KEYS.mockRecent,[]);
   const plan=MOCK_EXAM_BUILDER.build(getActiveBank(),{recentIds});
   const output=[];
@@ -2693,13 +2693,13 @@ function updateMockClock(){
       .reduce((sum,counts)=>sum+Number(counts?.["800"]||0),0);
     const overlap=Number(state.mockBlueprint?.recentOverlap||0);
     blueprintStatus.textContent=state.mockBlueprint
-      ?`本卷 800+ ${high} 題 · 近期題目重疊 ${overlap} 題`
+      ?`本卷 800+ ${high} 题 · 近期题目重叠 ${overlap} 题`
       :"";
   }
   if(state.mockSection==="break"){
     $("#mockSectionLabel").textContent="Section Break";
-    $("#mockSectionTime").textContent="Reading 未計時";
-    $("#mockSectionHint").textContent="準備好後再開始 75 分鐘 Reading。";
+    $("#mockSectionTime").textContent="Reading 未计时";
+    $("#mockSectionHint").textContent="准备好后再开始 75 分钟 Reading。";
     $("#timerText").textContent="Listening 已出分";
     return;
   }
@@ -2707,8 +2707,8 @@ function updateMockClock(){
   $("#mockSectionLabel").textContent=listening?"Listening Section":"Reading Section";
   $("#mockSectionTime").textContent=formatClock(state.sectionRemaining);
   $("#mockSectionHint").textContent=listening
-    ?"時間到將鎖定 Listening 並立即出分。"
-    :"時間到將鎖定 Reading 並立即出分。";
+    ?"时间到将锁定 Listening 并立即出分。"
+    :"时间到将锁定 Reading 并立即出分。";
   $("#timerText").textContent=`${listening?"Listening":"Reading"} ${formatClock(state.sectionRemaining)}`;
 }
 function fillUnanswered(start,end){
@@ -2736,13 +2736,13 @@ function showMockSectionResult(section,results){
   $("#mockSectionResultBadge").textContent=`${listening?"Listening":"Reading"} 完成`;
   $("#mockSectionResultTitle").textContent=`${listening?"Listening":"Reading"} 已完成`;
   $("#mockSectionResultDescription").textContent=listening
-    ?"本段成績已保存。Reading 計時尚未開始，可以先休息再繼續。"
-    :"本段成績已保存。先確認 Reading 表現，再查看完整總成績與逐題詳解。";
+    ?"本段成绩已保存。Reading 计时尚未开始，可以先休息再继续。"
+    :"本段成绩已保存。先确认 Reading 表现，再查看完整总成绩与逐题详解。";
   $("#mockSectionRawScore").textContent=`${correct} / ${results.length}`;
   $("#mockSectionScaledScore").textContent=`${score} / 495`;
   $("#mockSectionBreakNote").hidden=!listening;
   const action=$("#mockSectionResultAction");
-  action.textContent=listening?"開始 Reading 75 分鐘":"查看完整成績與詳解";
+  action.textContent=listening?"开始 Reading 75 分钟":"查看完整成绩与详解";
   action.onclick=()=>{
     if(listening) beginReadingSection();
     else{
@@ -2768,7 +2768,7 @@ function completeListeningSection(reason="manual"){
   updateMockClock();
   persistActive();
   showMockSectionResult("listening",mockSectionResults("listening"));
-  if(reason==="expired") showToast("Listening 時間結束，已鎖定答案並出分");
+  if(reason==="expired") showToast("Listening 时间结束，已锁定答案并出分");
 }
 function beginReadingSection(){
   if(state.sessionMode!=="mock"||state.mockSection!=="break") return;
@@ -2787,7 +2787,7 @@ function handleMockSectionExpired(){
     completeListeningSection("expired");
   }else if(state.mockSection==="reading"){
     fillUnanswered(state.mockBoundary,state.session.length);
-    showToast("Reading 時間結束，已鎖定答案並出分");
+    showToast("Reading 时间结束，已锁定答案并出分");
     finishSession({showSectionSummary:"reading"});
   }
 }
@@ -2830,7 +2830,7 @@ function resumeMockClock(){
 }
 function enterReadingSection(){
   if(state.sessionMode!=="mock"||state.mockSection!=="listening") return;
-  if(!confirm("完成 Listening 後將鎖定答案並立即出分，且無法返回修改。確定繼續嗎？")) return;
+  if(!confirm("完成 Listening 后将锁定答案并立即出分，且无法返回修改。确定继续吗？")) return;
   completeListeningSection("manual");
 }
 function currentQ(){ return state.session[state.currentIndex]; }
@@ -2856,8 +2856,8 @@ function renderGroupQuestionOverview(q){
   const indexes=groupIndexes(q._groupKey);
   return `<section class="group-overview">
     <div class="group-overview-head">
-      <strong>題組總覽</strong>
-      <span>${indexes.filter(i=>state.answers[i]).length}/${indexes.length} 題已選，可先把整組題目讀完再聽音檔或讀文章。</span>
+      <strong>题组总览</strong>
+      <span>${indexes.filter(i=>state.answers[i]).length}/${indexes.length} 题已选，可先把整组题目读完再听音频或读文章。</span>
     </div>
     ${indexes.map(index=>{
       const item=state.session[index];
@@ -2868,7 +2868,7 @@ function renderGroupQuestionOverview(q){
         <div class="group-question-top">
           <button class="btn" data-group-jump="${index}">Q${index+1}</button>
           <span>Part ${safe(item.part)}｜${safe(item.category)}</span>
-          ${state.reviewFlags[index]?'<span class="badge amber">待檢查</span>':""}
+          ${state.reviewFlags[index]?'<span class="badge amber">待检查</span>':""}
         </div>
         <h3>${safe(item.prompt)}</h3>
         <div class="group-choice-grid">
@@ -2892,7 +2892,7 @@ function toggleReview(index=state.currentIndex){
   state.reviewFlags[index]=!state.reviewFlags[index];
   persistActive();
   renderQuestion();
-  showToast(state.reviewFlags[index]?"已標記待檢查":"已取消待檢查");
+  showToast(state.reviewFlags[index]?"已标记待检查":"已取消待检查");
 }
 function goToQuestion(index){
   if(index<0||index>=state.session.length) return;
@@ -2900,7 +2900,7 @@ function goToQuestion(index){
     const targetListening=index<state.mockBoundary;
     const currentListening=state.mockSection==="listening";
     if(targetListening!==currentListening){
-      showToast(currentListening?"完成 Listening 後才能進入 Reading":"模考已進入 Reading，無法返回 Listening");
+      showToast(currentListening?"完成 Listening 后才能进入 Reading":"模考已进入 Reading，无法返回 Listening");
       return;
     }
   }
@@ -2928,21 +2928,21 @@ function renderQuestion(){
   const revealAnswer=answered && state.options.instant;
   const groupStart=grouped?state.currentIndex-q._groupIndex:state.currentIndex;
   const groupEnd=grouped?groupStart+q._groupSize-1:state.currentIndex;
-  $("#quizBadges").innerHTML=`<span class="badge">Q${state.currentIndex+1}/${state.session.length}</span><span class="badge gray">Part ${q.part}</span><span class="badge gray">${safe(q.difficulty)}+</span><span class="badge gray">${safe(q.category)}</span>${renderQuestionSourceBadge(q)}${grouped?`<span class="badge gray">題組 ${q._groupIndex+1}/${q._groupSize}</span>`:""}`;
+  $("#quizBadges").innerHTML=`<span class="badge">Q${state.currentIndex+1}/${state.session.length}</span><span class="badge gray">Part ${q.part}</span><span class="badge gray">${safe(q.difficulty)}+</span><span class="badge gray">${safe(q.category)}</span>${renderQuestionSourceBadge(q)}${grouped?`<span class="badge gray">题组 ${q._groupIndex+1}/${q._groupSize}</span>`:""}`;
   const progress=Math.round(((state.currentIndex+1)/state.session.length)*100);
   $("#quizProgress").style.width=`${progress}%`;
   $("#quizProgressTrack")?.setAttribute("aria-valuenow",String(progress));
-  $("#quizProgressTrack")?.setAttribute("aria-valuetext",`第 ${state.currentIndex+1} 題，共 ${state.session.length} 題`);
+  $("#quizProgressTrack")?.setAttribute("aria-valuetext",`第 ${state.currentIndex+1} 题，共 ${state.session.length} 题`);
   let stimulus="";
   stimulus+=renderPartDirectionCue(q);
   stimulus+=renderReadingFormatCue(q);
   if(grouped){
     const groupType=q.part==="3"?"conversation":q.part==="4"?"talk":q.part==="6"?"text":"set of documents";
     const groupInstruction=q.part==="6"
-      ?"四個空格都屬於同一篇短文；完成整組後再看解析。"
+      ?"四个空格都属于同一篇短文；完成整组后再看解析。"
       :q.part==="7"
-      ?"所有題目共用上方文件；完成整組後再核對線索與詳解。"
-      :"完成整個題組前不揭曉正解或內容解析。";
+      ?"所有题目共用上方文件；完成整组后再核对线索与详解。"
+      :"完成整个题组前不揭晓正解或内容解析。";
     stimulus+=`<div class="group-banner">Questions ${groupStart+1}–${groupEnd+1} refer to the same ${groupType}。${groupInstruction}</div>`;
   }
   stimulus+=renderQuestionImage(q);
@@ -2955,15 +2955,15 @@ function renderQuestion(){
     const mockAudio=state.sessionMode==="mock";
     const speedControl=state.sessionMode==="mock"
       ? `<span class="badge gray">正式速度 1.0x</span>`
-      : `<select id="listenSpeed" aria-label="聽力播放速度"><option value="0.8">0.8x</option><option value="0.92" selected>0.9x</option><option value="1">1.0x</option><option value="1.1">1.1x</option></select>`;
-    const accentControl=`<select id="audioAccent" aria-label="語音口音">${renderAudioAccentOptions()}</select>`;
+      : `<select id="listenSpeed" aria-label="听力播放速度"><option value="0.8">0.8x</option><option value="0.92" selected>0.9x</option><option value="1">1.0x</option><option value="1.1">1.1x</option></select>`;
+    const accentControl=`<select id="audioAccent" aria-label="语音口音">${renderAudioAccentOptions()}</select>`;
     const countLabel=limit>0?`${used}/${limit}`:`${used}/∞`;
     const prepActive=state.listeningPrep?.key===audioKey;
-    const prepLabel=mockAudio?(prepActive?`讀題倒數 ${state.listeningPrep.remaining}s`:"模考 10 秒讀題"):"專項即時播放";
+    const prepLabel=mockAudio?(prepActive?`读题倒数 ${state.listeningPrep.remaining}s`:"模考 10 秒读题"):"专项即时播放";
     const includesDirections=mockAudio&&isFirstQuestionOfPart()&&["1","2","3","4"].includes(q.part);
     const audioHint=mockAudio
-      ? includesDirections?"本 Part 首次播放會先念 Directions；10 秒讀題後接續播放題組一次。":"模考會先給 10 秒讀題時間，再自動播放一次。"
-      :"專項練習可點擊立即播放，並自由調整速度與常考口音。";
+      ? includesDirections?"本 Part 首次播放会先念 Directions；10 秒读题后接续播放题组一次。":"模考会先给 10 秒读题时间，再自动播放一次。"
+      :"专项练习可点击立即播放，并自由调整速度与常考口音。";
     stimulus+=`<div class="listen-box"><div><strong>Listening Audio</strong><div style="color:var(--muted);font-size:13px;margin-top:4px">${audioHint}</div></div><div class="listen-controls">${speedControl}${accentControl}<span class="badge ${prepActive?"amber":"gray"}">${prepLabel}</span><button class="btn primary" id="listenBtn" ${exhausted||prepActive?"disabled":""}>▶ 播放 ${countLabel}</button></div></div>`;
   }
   stimulus+=renderGroupQuestionOverview(q);
@@ -2979,23 +2979,23 @@ function renderQuestion(){
       cls="pending";
     }
     const mockAudioOnly=state.sessionMode==="mock"&&["1","2"].includes(q.part);
-    const audioOnlyLabel=q.part==="1"?"聆聽敘述後選擇":"聆聽回應後選擇";
-    return `<button class="choice ${cls} ${mockAudioOnly?"audio-only-choice":""}" data-choice="${i}" aria-pressed="${selected===i}" ${mockAudioOnly?`aria-label="選項 ${letter(i)}"`:""}><span class="choice-letter">${letter(i)}</span><span>${mockAudioOnly?audioOnlyLabel:safe(c)}</span></button>`;
+    const audioOnlyLabel=q.part==="1"?"聆听叙述后选择":"聆听回应后选择";
+    return `<button class="choice ${cls} ${mockAudioOnly?"audio-only-choice":""}" data-choice="${i}" aria-pressed="${selected===i}" ${mockAudioOnly?`aria-label="选项 ${letter(i)}"`:""}><span class="choice-letter">${letter(i)}</span><span>${mockAudioOnly?audioOnlyLabel:safe(c)}</span></button>`;
   }).join("");
   let feedback="";
   if(revealAnswer){
-    feedback=`<div class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>${existing.correct?"答對了":"答錯了，正解是 "+letter(q.answer)}</strong>
-      ${q.translation?`<div class="translation-block"><b>題目中文翻譯：</b>${safe(q.translation)}</div>`:""}
-      ${q.answerTranslation?`<div class="translation-block"><b>正確回應中文：</b>${safe(q.answerTranslation)}</div>`:""}
-      <div style="margin-top:10px"><b>考點解析：</b>${safe(q.explanation)}</div>
+    feedback=`<div class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>${existing.correct?"答对了":"答错了，正解是 "+letter(q.answer)}</strong>
+      ${q.translation?`<div class="translation-block"><b>题目中文翻译：</b>${safe(q.translation)}</div>`:""}
+      ${q.answerTranslation?`<div class="translation-block"><b>正确回应中文：</b>${safe(q.answerTranslation)}</div>`:""}
+      <div style="margin-top:10px"><b>考点解析：</b>${safe(q.explanation)}</div>
       ${renderLiteracyFeedback(q,existing.selected)}
-      ${q.audioText?`<details class="listening-review"><summary>聽力複習：逐字稿與翻譯</summary><div class="review-grid"><div class="review-section"><b>ENGLISH TRANSCRIPT｜英文逐字稿</b><p>${safe(q.audioText)}</p></div>${(q.audioTranslation||q.translation)?`<div class="review-section"><b>TRADITIONAL CHINESE｜中文翻譯</b><p>${safe(q.audioTranslation||q.translation)}</p></div>`:""}${["1","2"].includes(q.part)?`<div><button class="btn" id="listenAnswerBtn">▶ 播放正確${q.part==="1"?"敘述":"回應"}</button></div>`:""}</div></details>`:""}
+      ${q.audioText?`<details class="listening-review"><summary>听力复习：逐字稿与翻译</summary><div class="review-grid"><div class="review-section"><b>ENGLISH TRANSCRIPT｜英文逐字稿</b><p>${safe(q.audioText)}</p></div>${(q.audioTranslation||q.translation)?`<div class="review-section"><b>TRADITIONAL CHINESE｜中文翻译</b><p>${safe(q.audioTranslation||q.translation)}</p></div>`:""}${["1","2"].includes(q.part)?`<div><button class="btn" id="listenAnswerBtn">▶ 播放正确${q.part==="1"?"叙述":"回应"}</button></div>`:""}</div></details>`:""}
     </div>`;
   }else if(answered && grouped && !groupComplete){
     const remaining=groupIndexes(q._groupKey).filter(i=>!state.answers[i]).length;
-    feedback=`<div class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>答案已記錄</strong><div style="margin-top:8px">完成本題組剩餘 ${remaining} 題後，才會顯示正解、逐字稿與中文翻譯。</div></div>`;
+    feedback=`<div class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>答案已记录</strong><div style="margin-top:8px">完成本题组剩余 ${remaining} 题后，才会显示正解、逐字稿与中文翻译。</div></div>`;
   }else if(answered && !state.options.instant){
-    feedback=`<div class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>答案已記錄</strong><div style="margin-top:8px">本回合完成後再統一批改。</div></div>`;
+    feedback=`<div class="feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>答案已记录</strong><div style="margin-top:8px">本回合完成后再统一批改。</div></div>`;
   }
   $("#questionArea").innerHTML=`${stimulus}<div class="question" id="currentQuestionPrompt" tabindex="-1">${safe(q.prompt)}</div><div class="choices" role="group" aria-labelledby="currentQuestionPrompt">${choices}</div>${feedback}`;
   $("#nextQuestion").disabled=!answered && !hasSelection;
@@ -3003,11 +3003,11 @@ function renderQuestion(){
       ?"完成 Listening"
       :state.sessionMode==="mock"&&state.currentIndex===state.session.length-1
       ?"完成 Reading"
-      :state.currentIndex===state.session.length-1?"完成練習":"下一題";
+      :state.currentIndex===state.session.length-1?"完成练习":"下一题";
   $("#prevQuestion").disabled=state.currentIndex<=0 || (state.sessionMode==="mock"&&state.mockSection==="reading"&&state.currentIndex<=state.mockBoundary);
-  $("#markReview").textContent=state.reviewFlags[state.currentIndex]?"★ 已標記待檢查":"☆ 標記待檢查";
+  $("#markReview").textContent=state.reviewFlags[state.currentIndex]?"★ 已标记待检查":"☆ 标记待检查";
   $("#markReview").className=state.reviewFlags[state.currentIndex]?"btn primary":"btn";
-  $("#favoriteQuestion").textContent=isFavoriteQuestion(q.id)?"★ 已收藏題目":"☆ 收藏題目";
+  $("#favoriteQuestion").textContent=isFavoriteQuestion(q.id)?"★ 已收藏题目":"☆ 收藏题目";
   $("#favoriteQuestion").className=isFavoriteQuestion(q.id)?"btn primary":"btn";
   $$("[data-choice]").forEach(b=>b.addEventListener("click",()=>selectChoice(Number(b.dataset.choice))));
   $$("[data-group-choice]").forEach(b=>b.addEventListener("click",()=>{
@@ -3034,7 +3034,7 @@ function beginTimer(answered){
   if(state.sessionMode==="mock"){ updateMockClock(); return; }
   $("#mockSectionCard").hidden=true;
   if(answered){ $("#timerText").textContent="已作答"; return; }
-  if(!state.options.seconds){ $("#timerText").textContent="不限時"; return; }
+  if(!state.options.seconds){ $("#timerText").textContent="不限时"; return; }
   if(!state.questionEndsAt||state.questionStartedIndex!==state.currentIndex) startQuestionClock();
   const tick=()=>{
     state.remaining=Math.max(0,Math.ceil((state.questionEndsAt-Date.now())/1000));
@@ -3055,7 +3055,7 @@ function setAudioAccent(value){
   const profile=accentProfile(value);
   state.audioAccent=profile.id;
   storageSet(KEYS.audioAccent,profile.id);
-  showToast(`語音口音：${profile.label}`);
+  showToast(`语音口音：${profile.label}`);
 }
 function clearListeningPrep(){
   if(state.listeningPrepTimerId) clearInterval(state.listeningPrepTimerId);
@@ -3076,7 +3076,7 @@ function playQuestionAudio(q,options={}){
   const used=state.audioPlays[key]||0;
   const limit=state.options.playLimit;
   if(limit>0&&used>=limit){
-    showToast("本題聽力播放次數已用完");
+    showToast("本题听力播放次数已用完");
     return;
   }
   if(options.withPrep){
@@ -3090,9 +3090,9 @@ function playQuestionAudio(q,options={}){
         clearListeningPrep();
         playQuestionAudio(q,{skipPrep:true});
       }else{
-        $("#timerText").textContent=`讀題 ${state.listeningPrep.remaining}s`;
+        $("#timerText").textContent=`读题 ${state.listeningPrep.remaining}s`;
         const badge=$(".listen-box .badge.amber");
-        if(badge) badge.textContent=`讀題倒數 ${state.listeningPrep.remaining}s`;
+        if(badge) badge.textContent=`读题倒数 ${state.listeningPrep.remaining}s`;
       }
     },1000);
     return;
@@ -3190,7 +3190,7 @@ function directionSpeechSteps(part){
   return steps;
 }
 function speakSequence(steps=[],options={}){
-  if(!("speechSynthesis" in window)){ showToast("此瀏覽器不支援語音播放"); return; }
+  if(!("speechSynthesis" in window)){ showToast("此浏览器不支援语音播放"); return; }
   cancelQuestionAudio();
   const playbackToken=state.questionAudioToken;
   const rate=options.rate??speechRate();
@@ -3285,7 +3285,7 @@ function speakDialogue(text,options={}){
   speakSequence(steps,{initialDelay:options.initialDelay??AUDIO_PRIMER_PAUSE_MS});
 }
 function speak(text){
-  if(!("speechSynthesis" in window)){ showToast("此瀏覽器不支援語音播放"); return; }
+  if(!("speechSynthesis" in window)){ showToast("此浏览器不支援语音播放"); return; }
   cancelQuestionAudio();
   const u=new SpeechSynthesisUtterance(text);
   const voice=pickVoice("female");
@@ -3296,7 +3296,7 @@ function speak(text){
 }
 function speakWord(word){
   if(!word) return;
-  if(!("speechSynthesis" in window)){ showToast("此瀏覽器不支援語音播放"); return; }
+  if(!("speechSynthesis" in window)){ showToast("此浏览器不支援语音播放"); return; }
   cancelQuestionAudio();
   const u=new SpeechSynthesisUtterance(word);
   const voice=pickVoice("female");
@@ -3360,16 +3360,16 @@ function nextQuestion(){
 }
 function requestQuitPractice(){
   if(state.sessionMode!=="mock"){
-    if(confirm("確定要結束本回合嗎？")) finishSession();
+    if(confirm("确定要结束本回合吗？")) finishSession();
     return;
   }
   if(state.mockSection==="listening"){
-    if(confirm("要提前完成 Listening 嗎？未作答題目會計為錯誤，完成後將立即顯示本段分數。")){
+    if(confirm("要提前完成 Listening 吗？未作答题目会计为错误，完成后将立即显示本段分数。")){
       completeListeningSection("manual");
     }
     return;
   }
-  if(state.mockSection==="reading"&&confirm("要提前完成 Reading 嗎？未作答題目會計為錯誤，完成後將立即顯示本段分數。")){
+  if(state.mockSection==="reading"&&confirm("要提前完成 Reading 吗？未作答题目会计为错误，完成后将立即显示本段分数。")){
     fillUnanswered(state.mockBoundary,state.session.length);
     finishSession({showSectionSummary:"reading"});
   }
@@ -3394,7 +3394,7 @@ function renderQuestionNavigator(){
       (state.mockSection==="listening"&&i>=state.mockBoundary)||
       (state.mockSection==="reading"&&i<state.mockBoundary)
     );
-    return `<button class="nav-q ${cls}" data-jump="${i}" title="第 ${i+1} 題" ${locked?"disabled":""}>${i+1}</button>`;
+    return `<button class="nav-q ${cls}" data-jump="${i}" title="第 ${i+1} 题" ${locked?"disabled":""}>${i+1}</button>`;
   }).join("");
   $$("[data-jump]").forEach(b=>b.onclick=()=>goToQuestion(Number(b.dataset.jump)));
 }
@@ -3403,16 +3403,16 @@ function renderSessionStats(){
   const scoreRows=state.sessionMode==="mock"
     ?`<div class="mini-item">模式 <strong style="float:right;color:var(--primary)">模考</strong></div>`
     :state.sessionMode==="review"
-    ?`<div class="mini-item">模式 <strong style="float:right;color:var(--primary)">間隔複習</strong></div>
-       <div class="mini-item">答對 <strong style="float:right;color:var(--green)">${correct}</strong></div>
-       <div class="mini-item">答錯 <strong style="float:right;color:var(--red)">${done.length-correct}</strong></div>`
-    :`<div class="mini-item">答對 <strong style="float:right;color:var(--green)">${correct}</strong></div>
-       <div class="mini-item">答錯 <strong style="float:right;color:var(--red)">${done.length-correct}</strong></div>
-       <div class="mini-item">目前正確率 <strong style="float:right">${done.length?Math.round(correct/done.length*100):0}%</strong></div>`;
+    ?`<div class="mini-item">模式 <strong style="float:right;color:var(--primary)">间隔复习</strong></div>
+       <div class="mini-item">答对 <strong style="float:right;color:var(--green)">${correct}</strong></div>
+       <div class="mini-item">答错 <strong style="float:right;color:var(--red)">${done.length-correct}</strong></div>`
+    :`<div class="mini-item">答对 <strong style="float:right;color:var(--green)">${correct}</strong></div>
+       <div class="mini-item">答错 <strong style="float:right;color:var(--red)">${done.length-correct}</strong></div>
+       <div class="mini-item">目前正确率 <strong style="float:right">${done.length?Math.round(correct/done.length*100):0}%</strong></div>`;
   $("#sessionStats").innerHTML=`
     <div class="mini-item">已作答 <strong style="float:right">${done.length}/${state.session.length}</strong></div>
     ${scoreRows}
-    <div class="mini-item">待檢查 <strong style="float:right;color:var(--amber)">${state.reviewFlags.filter(Boolean).length}</strong></div>`;
+    <div class="mini-item">待检查 <strong style="float:right;color:var(--amber)">${state.reviewFlags.filter(Boolean).length}</strong></div>`;
 }
 function normalizePerformanceData(data){
   return {
@@ -3442,12 +3442,12 @@ function updatePerformance(results){
   results.forEach(result=>{
     const q=result.question;
     const partKey=`Part ${q.part}`;
-    const categoryKey=q.category||"未分類";
+    const categoryKey=q.category||"未分类";
     data.total++;
     if(result.correct) data.correct++;
     bumpStat(data.parts,partKey,result.correct);
     bumpStat(data.categories,categoryKey,result.correct);
-    bumpStat(data.questions,q.id,result.correct,{id:q.id,part:q.part,category:q.category||"未分類",difficulty:q.difficulty||"",prompt:q.prompt||""});
+    bumpStat(data.questions,q.id,result.correct,{id:q.id,part:q.part,category:q.category||"未分类",difficulty:q.difficulty||"",prompt:q.prompt||""});
     strategiesForQuestion(q).forEach(deck=>{
       bumpStat(data.strategies,deck.id,result.correct,{id:deck.id,title:deck.title,type:deck.type,level:deck.level,parts:deck.parts});
     });
@@ -3487,7 +3487,7 @@ function finishSession(options={}){
   results.filter(r=>!r.correct).forEach(r=>wrongIds.push(r.question.id));
   setWrongIds(wrongIds);
   const partLabel=[...new Set(results.map(r=>`Part ${r.question.part}`))].join(", ");
-  const mode=state.sessionMode==="mock"?"Part 1–7 模考":state.sessionMode==="review"?"間隔複習":state.sessionMode==="strategy"?"技巧專練":state.sessionMode==="literacy"?"閱讀素養":"自由練習";
+  const mode=state.sessionMode==="mock"?"Part 1–7 模考":state.sessionMode==="review"?"间隔复习":state.sessionMode==="strategy"?"技巧专练":state.sessionMode==="literacy"?"阅读素养":"自由练习";
   archiveResults(results,mode);
   const record={
     id:Date.now(),
@@ -3517,13 +3517,13 @@ function renderResult(){
   const r=state.lastResult; if(!r) return;
   $("#resultScore").textContent=`${r.accuracy}%`;
   $("#scoreRing").style.setProperty("--score-angle",`${r.accuracy*3.6}deg`);
-  $("#resultTitle").textContent=r.accuracy>=90?"非常穩定！":r.accuracy>=70?"表現不錯":"完成比完美重要";
-  $("#resultSummary").textContent=`${r.mode||"自由練習"}｜共 ${r.total} 題，答對 ${r.correct} 題，答錯或未答 ${r.total-r.correct} 題。`;
+  $("#resultTitle").textContent=r.accuracy>=90?"非常稳定！":r.accuracy>=70?"表现不错":"完成比完美重要";
+  $("#resultSummary").textContent=`${r.mode||"自由练习"}｜共 ${r.total} 题，答对 ${r.correct} 题，答错或未答 ${r.total-r.correct} 题。`;
   const estimates=resultEstimates(r.results);
   const estimateItems=[
-    ["Listening",estimates.listening.score,`${estimates.listening.correct}/${estimates.listening.total} 題`],
-    ["Reading",estimates.reading.score,`${estimates.reading.correct}/${estimates.reading.total} 題`],
-    ["Estimated Total",estimates.total,estimates.total===null?"需同時作答聽力與閱讀":"滿分 990"]
+    ["Listening",estimates.listening.score,`${estimates.listening.correct}/${estimates.listening.total} 题`],
+    ["Reading",estimates.reading.score,`${estimates.reading.correct}/${estimates.reading.total} 题`],
+    ["Estimated Total",estimates.total,estimates.total===null?"需同时作答听力与阅读":"满分 990"]
   ];
   $("#estimateGrid").innerHTML=estimateItems.map(([label,score,foot])=>`
     <div class="estimate-card"><span>${label}</span><strong>${score===null?"—":score}</strong><small>${foot}</small></div>
@@ -3533,8 +3533,8 @@ function renderResult(){
     const k=`Part ${x.question.part}`;
     groups[k]=groups[k]||{total:0,correct:0}; groups[k].total++; if(x.correct)groups[k].correct++;
   });
-  $("#categoryReport").innerHTML=Object.entries(groups).map(([k,v])=>`<article class="card"><div class="stat-label">${k}</div><div class="stat-value">${Math.round(v.correct/v.total*100)}%</div><div class="stat-foot">${v.correct}/${v.total} 題</div></article>`).join("");
-  $("#resultRows").innerHTML=r.results.map((x,i)=>`<tr><td>${i+1}</td><td>Part ${x.question.part}</td><td>${safe(x.question.prompt)}</td><td>${x.selected===null?"逾時":`${letter(x.selected)} ${safe(x.question.choices[x.selected])}`}</td><td>${letter(x.question.answer)} ${safe(x.question.choices[x.question.answer])}</td><td style="color:${x.correct?"var(--green)":"var(--red)"}">${x.correct?"正確":"錯誤"}${x.review?"・待檢查":""}</td></tr>`).join("");
+  $("#categoryReport").innerHTML=Object.entries(groups).map(([k,v])=>`<article class="card"><div class="stat-label">${k}</div><div class="stat-value">${Math.round(v.correct/v.total*100)}%</div><div class="stat-foot">${v.correct}/${v.total} 题</div></article>`).join("");
+  $("#resultRows").innerHTML=r.results.map((x,i)=>`<tr><td>${i+1}</td><td>Part ${x.question.part}</td><td>${safe(x.question.prompt)}</td><td>${x.selected===null?"逾时":`${letter(x.selected)} ${safe(x.question.choices[x.selected])}`}</td><td>${letter(x.question.answer)} ${safe(x.question.choices[x.question.answer])}</td><td style="color:${x.correct?"var(--green)":"var(--red)"}">${x.correct?"正确":"错误"}${x.review?"・待检查":""}</td></tr>`).join("");
   renderResultStrategyCard(r);
   renderAnswerReview(r.results);
   $("#retryWrong").disabled=!r.results.some(x=>!x.correct);
@@ -3542,23 +3542,23 @@ function renderResult(){
 function renderResultStrategyCard(r){
   const card=$("#strategyResultCard");
   if(!card) return;
-  if(r.mode!=="技巧專練"){
+  if(r.mode!=="技巧专练"){
     card.hidden=true;
     card.innerHTML="";
     return;
   }
   card.hidden=false;
-  const title=r.strategyTitle||"混合技巧專練";
+  const title=r.strategyTitle||"混合技巧专练";
   card.innerHTML=`
     <div class="strategy-review-head">
       <div>
-        <div class="badges"><span class="badge">技巧專練</span><span class="badge gray">${safe(title)}</span></div>
-        <h3 style="margin:10px 0 6px">本回合已產生逐題詳解</h3>
-        <p>往下看每題正解、你的答案、中文解析、文章線索與聽力逐字稿；也可以回技巧專區重練同類題。</p>
+        <div class="badges"><span class="badge">技巧专练</span><span class="badge gray">${safe(title)}</span></div>
+        <h3 style="margin:10px 0 6px">本回合已产生逐题详解</h3>
+        <p>往下看每题正解、你的答案、中文解析、文章线索与听力逐字稿；也可以回技巧专区重练同类题。</p>
       </div>
       <div class="group">
-        <button class="btn" id="backToStrategyCenter">回技巧專區</button>
-        ${r.strategyId&&strategyById(r.strategyId)?`<button class="btn primary" id="repeatResultStrategy">再練同技巧</button>`:""}
+        <button class="btn" id="backToStrategyCenter">回技巧专区</button>
+        ${r.strategyId&&strategyById(r.strategyId)?`<button class="btn primary" id="repeatResultStrategy">再练同技巧</button>`:""}
       </div>
     </div>`;
   $("#backToStrategyCenter").onclick=()=>showView("strategyView");
@@ -3579,11 +3579,11 @@ function renderAnswerReview(results){
   if(!box) return;
   box.innerHTML=results.map((result,index)=>{
     const q=result.question;
-    const selected=Number.isInteger(result.selected)?`${letter(result.selected)} ${safe(q.choices[result.selected])}`:"逾時 / 未作答";
+    const selected=Number.isInteger(result.selected)?`${letter(result.selected)} ${safe(q.choices[result.selected])}`:"逾时 / 未作答";
     const correct=`${letter(q.answer)} ${safe(q.choices[q.answer])}`;
     return `<article class="answer-review-card ${result.correct?"correct":"wrong"}">
       <div class="badges">
-        <span class="badge">${result.correct?"答對":"需複習"}</span>
+        <span class="badge">${result.correct?"答对":"需复习"}</span>
         <span class="badge gray">Q${index+1}</span>
         <span class="badge gray">Part ${safe(q.part)}</span>
         <span class="badge gray">${safe(q.category)}</span>
@@ -3591,14 +3591,14 @@ function renderAnswerReview(results){
       </div>
       <h3>${safe(q.prompt)}</h3>
       ${renderQuestionImage(q,"compact")}
-      ${q.passage?`<details class="answer-source" ${q.evidence?"open":""}><summary>查看文章 / 題組原文${q.evidence?"（已標示線索）":""}</summary><div class="passage ${q.evidence?"has-evidence":""}">${renderPassageText(q,!!q.evidence)}</div></details>`:""}
-      ${q.audioText?`<details class="answer-source"><summary>查看聽力逐字稿</summary><div class="passage">${safe(q.audioText)}</div>${q.audioTranslation?`<p>${safe(q.audioTranslation)}</p>`:""}</details>`:""}
+      ${q.passage?`<details class="answer-source" ${q.evidence?"open":""}><summary>查看文章 / 题组原文${q.evidence?"（已标示线索）":""}</summary><div class="passage ${q.evidence?"has-evidence":""}">${renderPassageText(q,!!q.evidence)}</div></details>`:""}
+      ${q.audioText?`<details class="answer-source"><summary>查看听力逐字稿</summary><div class="passage">${safe(q.audioText)}</div>${q.audioTranslation?`<p>${safe(q.audioTranslation)}</p>`:""}</details>`:""}
       <div class="answer-choice-list">${answerChoiceReview(result)}</div>
       <div class="answer-review-meta">
         <div><strong>你的答案</strong><span>${selected}</span></div>
         <div><strong>正解</strong><span>${correct}</span></div>
       </div>
-      <p class="answer-explanation"><strong>詳解：</strong>${safe(q.explanation)}</p>
+      <p class="answer-explanation"><strong>详解：</strong>${safe(q.explanation)}</p>
       ${q.translation?`<p class="answer-translation"><strong>中文：</strong>${safe(q.translation)}</p>`:""}
       ${renderLiteracyFeedback(q,result.selected)}
     </article>`;
@@ -3626,10 +3626,10 @@ function renderStudyCommandCenter(bank,history,wrong){
     qualityCount:Object.keys(getQuestionQuality()).length,
     performance:getPerformance()
   });
-  const toneLabel={urgent:"今日優先",primary:"弱點補強",warning:"整理任務",calm:"單字養成",admin:"後台任務",roadmap:"本週節奏"};
+  const toneLabel={urgent:"今日优先",primary:"弱点补强",warning:"整理任务",calm:"单词养成",admin:"后台任务",roadmap:"本周节奏"};
   box.innerHTML=missions.map((mission,index)=>`
     <article class="mission-card ${safe(mission.tone||"primary")}">
-      <div class="mission-top"><span class="badge">${safe(toneLabel[mission.tone]||"任務")}</span><span class="badge gray">#${index+1}</span></div>
+      <div class="mission-top"><span class="badge">${safe(toneLabel[mission.tone]||"任务")}</span><span class="badge gray">#${index+1}</span></div>
       <h3>${safe(mission.title)}</h3>
       <p>${safe(mission.detail)}</p>
       <button class="btn ${index===0?"primary":""}" data-mission-action="${safe(mission.action)}">${safe(mission.cta)}</button>
@@ -3659,20 +3659,20 @@ function renderDashboard(){
   $("#dueReviewCount").textContent=dueReviewIds().length;
   renderStudyCommandCenter(bank,history,wrong);
   const modules=APP_SHELL.partModules || [
-    {part:"2",label:"應答",description:"疑問詞、提議、否定問句與自然回應。"},
-    {part:"3",label:"對話",description:"職場與生活情境對話，搭配語音朗讀。"},
-    {part:"4",label:"獨白",description:"公告、語音留言與公共廣播。"},
-    {part:"5",label:"單句填空",description:"文法、詞性、介系詞與商務字彙。"},
-    {part:"6",label:"短文填空",description:"電子郵件、公告與備忘錄克漏字。"},
-    {part:"7",label:"閱讀理解",description:"Email、廣告、通知、職缺與雙篇閱讀。"}
+    {part:"2",label:"应答",description:"疑问词、提议、否定问句与自然回应。"},
+    {part:"3",label:"对话",description:"职场与生活情境对话，搭配语音朗读。"},
+    {part:"4",label:"独白",description:"公告、语音留言与公共广播。"},
+    {part:"5",label:"单句填空",description:"语法、词性、介词与商务词汇。"},
+    {part:"6",label:"短文填空",description:"电子邮件、公告与备忘录克漏字。"},
+    {part:"7",label:"阅读理解",description:"Email、广告、通知、职缺与双篇阅读。"}
   ];
   $("#moduleGrid").innerHTML=modules.map(module=>{
     const n=bank.filter(q=>q.part===module.part).length;
-    return `<button type="button" class="module-card" data-part-card="${safe(module.part)}"><span class="pill">Part ${safe(module.part)}</span><span class="module-card-title">${safe(module.label)}</span><span class="module-card-copy">${safe(module.description)}</span>${module.focus?`<span class="module-focus">${safe(module.focus)}</span>`:""}<strong>${n} 題 →</strong></button>`;
+    return `<button type="button" class="module-card" data-part-card="${safe(module.part)}"><span class="pill">Part ${safe(module.part)}</span><span class="module-card-title">${safe(module.label)}</span><span class="module-card-copy">${safe(module.description)}</span>${module.focus?`<span class="module-focus">${safe(module.focus)}</span>`:""}<strong>${n} 题 →</strong></button>`;
   }).join("");
   $$("[data-part-card]").forEach(c=>c.onclick=()=>{ showViewAndFocus("setupView"); $("#partSelect").value=c.dataset.partCard; updateAvailable(); });
   const recent=history.slice(0,3);
-  $("#recentHistory").innerHTML=recent.length?`<table><thead><tr><th>日期</th><th>模式</th><th>題數</th><th>正確率</th><th>題型</th></tr></thead><tbody>${recent.map(h=>`<tr><td>${new Date(h.date).toLocaleString("zh-TW")}</td><td>${safe(h.mode||"自由練習")}</td><td>${h.total}</td><td>${h.accuracy}%</td><td>${safe(h.parts)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">尚無練習紀錄，先完成第一回合吧。</div>';
+  $("#recentHistory").innerHTML=recent.length?`<table><thead><tr><th>日期</th><th>模式</th><th>题数</th><th>正确率</th><th>题型</th></tr></thead><tbody>${recent.map(h=>`<tr><td>${new Date(h.date).toLocaleString("zh-CN")}</td><td>${safe(h.mode||"自由练习")}</td><td>${h.total}</td><td>${h.accuracy}%</td><td>${safe(h.parts)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">尚无练习记录，先完成第一回合吧。</div>';
 }
 function renderSavedQuestionItems(items,type,schedule={},now=Date.now()){
   return items.map(q=>{
@@ -3680,11 +3680,11 @@ function renderSavedQuestionItems(items,type,schedule={},now=Date.now()){
     const due=review?.nextReviewAt&&review.nextReviewAt<=now;
     const reviewBadges=type==="wrong"
       ? review
-        ? `<span class="badge ${due?"":"gray"}">${due?"今日到期":"下次 "+formatReviewDate(review.nextReviewAt)}</span><span class="badge gray">連對 ${review.streak||0}</span>`
+        ? `<span class="badge ${due?"":"gray"}">${due?"今日到期":"下次 "+formatReviewDate(review.nextReviewAt)}</span><span class="badge gray">连对 ${review.streak||0}</span>`
         : "<span class=\"badge gray\">未排程</span>"
       : `<span class="badge">★ 收藏</span>`;
     const removeAttr=type==="wrong"?`data-remove-wrong="${safe(q.id)}"`:`data-remove-favorite="${safe(q.id)}"`;
-    return `<article class="wrong-item"><div class="badges"><span class="badge">Part ${q.part}</span><span class="badge gray">${safe(q.category)}</span>${renderQuestionSourceBadge(q)}${reviewBadges}</div><h3>${safe(q.prompt)}</h3>${renderQuestionImage(q,"compact")}${q.passage?`<details><summary>查看文章</summary><div class="passage">${safe(q.passage)}</div></details>`:""}${q.audioText?`<details><summary>查看聽力逐字稿</summary><div class="passage">${safe(q.audioText)}</div></details>`:""}<p><b>正解：</b>${letter(q.answer)} ${safe(q.choices[q.answer])}</p><p style="color:var(--muted)">${safe(q.explanation)}</p><button class="btn danger" ${removeAttr}>移除</button></article>`;
+    return `<article class="wrong-item"><div class="badges"><span class="badge">Part ${q.part}</span><span class="badge gray">${safe(q.category)}</span>${renderQuestionSourceBadge(q)}${reviewBadges}</div><h3>${safe(q.prompt)}</h3>${renderQuestionImage(q,"compact")}${q.passage?`<details><summary>查看文章</summary><div class="passage">${safe(q.passage)}</div></details>`:""}${q.audioText?`<details><summary>查看听力逐字稿</summary><div class="passage">${safe(q.audioText)}</div></details>`:""}<p><b>正解：</b>${letter(q.answer)} ${safe(q.choices[q.answer])}</p><p style="color:var(--muted)">${safe(q.explanation)}</p><button class="btn danger" ${removeAttr}>移除</button></article>`;
   }).join("");
 }
 function renderWrongBook(){
@@ -3694,8 +3694,8 @@ function renderWrongBook(){
   $("#practiceDue").disabled=!dueReviewIds().length;
   $("#practiceFavorites").disabled=!favorites.length;
   $("#clearFavorites").disabled=!favorites.length;
-  $("#favoriteList").innerHTML=favorites.length?renderSavedQuestionItems(favorites,"favorite",schedule,now):'<div class="card empty">目前沒有收藏題目。</div>';
-  $("#wrongList").innerHTML=items.length?renderSavedQuestionItems(items,"wrong",schedule,now):'<div class="card empty">目前沒有錯題。</div>';
+  $("#favoriteList").innerHTML=favorites.length?renderSavedQuestionItems(favorites,"favorite",schedule,now):'<div class="card empty">目前没有收藏题目。</div>';
+  $("#wrongList").innerHTML=items.length?renderSavedQuestionItems(items,"wrong",schedule,now):'<div class="card empty">目前没有错题。</div>';
   $$("[data-remove-wrong]").forEach(b=>b.onclick=()=>{ const id=b.dataset.removeWrong; setWrongIds(getWrongIds().filter(x=>x!==id)); removeReviewSchedule([id]); renderWrongBook(); renderDashboard(); });
   $$("[data-remove-favorite]").forEach(b=>b.onclick=()=>{ const id=b.dataset.removeFavorite; setFavoriteIds(getFavoriteIds().filter(x=>x!==id)); renderWrongBook(); renderDashboard(); });
 }
@@ -3704,7 +3704,7 @@ function percent(stat){
 }
 function renderSkillRows(container,entries,limit=12){
   if(!entries.length){
-    container.innerHTML='<div class="empty">完成練習後才會產生分析。</div>';
+    container.innerHTML='<div class="empty">完成练习后才会产生分析。</div>';
     return;
   }
   container.innerHTML=entries.slice(0,limit).map(([name,stat])=>{
@@ -3726,9 +3726,9 @@ function renderStrategyMasteryGrid(data){
       <div class="mastery-ring" style="--mastery:${trained?accuracy:0}%"><strong>${trained?`${accuracy}%`:"—"}</strong></div>
       <div>
         <h3>${safe(deck.title)}</h3>
-        <p>${trained?`${stat.correct}/${stat.total} 題｜${strategyTypeLabel(deck.type)}`:"尚未累積作答紀錄"}</p>
+        <p>${trained?`${stat.correct}/${stat.total} 题｜${strategyTypeLabel(deck.type)}`:"尚未累积作答记录"}</p>
       </div>
-      <button class="btn" data-mastery-practice="${safe(deck.id)}">練這類題</button>
+      <button class="btn" data-mastery-practice="${safe(deck.id)}">练这类题</button>
     </article>`;
   }).join("");
   $$("[data-mastery-practice]").forEach(btn=>btn.onclick=()=>startStrategyPractice(btn.dataset.masteryPractice));
@@ -3760,12 +3760,12 @@ function renderAnalytics(){
   renderSkillRows($("#categoryAnalytics"),categories,15);
   const recommendations=[];
   categories.slice(0,3).forEach(([name,stat])=>{
-    recommendations.push(`${name}：目前 ${percent(stat)}%（${stat.correct}/${stat.total}），建議先做 10～20 題同類型練習並重新整理固定搭配。`);
+    recommendations.push(`${name}：目前 ${percent(stat)}%（${stat.correct}/${stat.total}），建议先做 10～20 题同类型练习并重新整理固定搭配。`);
   });
   strategies.slice(0,3).forEach(([id,stat])=>{
-    recommendations.push(`${stat.title}：技巧掌握度 ${percent(stat)}%（${stat.correct}/${stat.total}），建議進入「答題技巧」重練這類題。`);
+    recommendations.push(`${stat.title}：技巧掌握度 ${percent(stat)}%（${stat.correct}/${stat.total}），建议进入「答题技巧」重练这类题。`);
   });
-  if(!recommendations.length) recommendations.push("累積至少三題同分類或同技巧作答後，系統才會提供可靠的弱點建議。");
+  if(!recommendations.length) recommendations.push("累积至少三题同分类或同技巧作答后，系统才会提供可靠的弱点建议。");
   $("#analyticsRecommendations").innerHTML=recommendations.map(text=>`<div class="mini-item">${safe(text)}</div>`).join("");
 }
 function updateVisitCookie(){
@@ -3778,47 +3778,47 @@ function saveCookieGoal(){
   setCookie(COOKIE_KEYS.dailyGoal,String(value),days);
   updateVisitCookie();
   renderCookieSummary();
-  showToast(`每日目標已用 Cookie 保留 ${days} 天`);
+  showToast(`每日目标已用 Cookie 保留 ${days} 天`);
 }
 function clearCookieGoal(){
   deleteCookie(COOKIE_KEYS.dailyGoal);
   renderCookieSummary();
-  showToast("每日目標 Cookie 已清除");
+  showToast("每日目标 Cookie 已清除");
 }
 function renderCookieSummary(){
   const goal=decodeURIComponent(getCookie(COOKIE_KEYS.dailyGoal)||"");
   const lastVisit=decodeURIComponent(getCookie(COOKIE_KEYS.lastVisit)||"");
   if(goal) $("#cookieDailyGoal").value=goal;
   const support=location.protocol==="file:"
-    ?"目前以 file:// 開啟，部分瀏覽器不允許 Cookie；部署網址可正常使用。"
-    :navigator.cookieEnabled?"Cookie 可用，資料會限制在本站路徑。":"瀏覽器目前停用 Cookie。";
+    ?"目前以 file:// 开启，部分浏览器不允许 Cookie；部署网址可正常使用。"
+    :navigator.cookieEnabled?"Cookie 可用，资料会限制在本站路径。":"浏览器目前停用 Cookie。";
   $("#cookieSummary").innerHTML=`
-    <div class="mini-item">目前目標 <strong style="float:right">${goal?`${safe(goal)} 題/日`:"未設定"}</strong></div>
-    <div class="mini-item">最後造訪 <strong style="float:right">${lastVisit?new Date(lastVisit).toLocaleDateString("zh-TW"):"未記錄"}</strong></div>
+    <div class="mini-item">目前目标 <strong style="float:right">${goal?`${safe(goal)} 题/日`:"未设置"}</strong></div>
+    <div class="mini-item">最后访问 <strong style="float:right">${lastVisit?new Date(lastVisit).toLocaleDateString("zh-CN"):"未记录"}</strong></div>
     <div class="mini-item">${safe(support)}</div>`;
 }
 function localStorageRows(){
   const performance=getPerformance(), active=load(KEYS.active,null);
   return [
-    ["錯題本", `${getWrongIds().length} 題`, KEYS.wrong],
-    ["題目收藏", `${getFavoriteIds().length} 題`, KEYS.favorite],
-    ["歷史成績", `${getHistory().length} 筆`, KEYS.history],
-    ["逐題解析", `${getAnswerArchive().length} 題`, KEYS.answerArchive],
-    ["自訂題庫", `${load(KEYS.custom,[]).length} 題`, KEYS.custom],
-    ["個人單字本", `${getVocab().length} 筆`, KEYS.vocab],
-    ["語音口音偏好", accentProfile().label, KEYS.audioAccent],
-    ["間隔複習", `${Object.keys(getReviewSchedule()).length} 題`, KEYS.reviewSchedule],
-    ["弱點分析", `${performance.total} 題`, KEYS.performance],
-    ["五天衝刺", `${getSprintState().logs.length} 筆練習`, KEYS.sprint],
-    ["題目品質標記", `${Object.keys(getQuestionQuality()).length} 筆`, KEYS.quality],
-    ["未完成練習", `${snapshotQuestionCount(active)} 題`, KEYS.active]
+    ["错题本", `${getWrongIds().length} 题`, KEYS.wrong],
+    ["题目收藏", `${getFavoriteIds().length} 题`, KEYS.favorite],
+    ["历史成绩", `${getHistory().length} 笔`, KEYS.history],
+    ["逐题解析", `${getAnswerArchive().length} 题`, KEYS.answerArchive],
+    ["自订题库", `${load(KEYS.custom,[]).length} 题`, KEYS.custom],
+    ["个人单词本", `${getVocab().length} 笔`, KEYS.vocab],
+    ["语音口音偏好", accentProfile().label, KEYS.audioAccent],
+    ["间隔复习", `${Object.keys(getReviewSchedule()).length} 题`, KEYS.reviewSchedule],
+    ["弱点分析", `${performance.total} 题`, KEYS.performance],
+    ["五天冲刺", `${getSprintState().logs.length} 笔练习`, KEYS.sprint],
+    ["题目质量标记", `${Object.keys(getQuestionQuality()).length} 笔`, KEYS.quality],
+    ["未完成练习", `${snapshotQuestionCount(active)} 题`, KEYS.active]
   ];
 }
 function renderLocalStorageSummary(){
   const rows=localStorageRows();
   const totalBytes=rows.reduce((sum,row)=>sum+byteSize(storageGet(row[2])||""),0);
   $("#localStorageSummary").innerHTML=[
-    `<div class="mini-item">估計用量 <strong style="float:right">${(totalBytes/1024).toFixed(1)} KB</strong></div>`,
+    `<div class="mini-item">估计用量 <strong style="float:right">${(totalBytes/1024).toFixed(1)} KB</strong></div>`,
     ...rows.map(([label,value,key])=>`<div class="mini-item">${label}<strong style="float:right">${safe(value)}</strong><div style="clear:both;color:var(--muted);font-size:11px;margin-top:4px">${safe(key)}</div></div>`)
   ].join("");
 }
@@ -3982,12 +3982,12 @@ function setCloudSyncBusy(busy){
 function cloudPreviewCounts(payload){
   const data=payload.data;
   return [
-    ["題目收藏",data.favorites.length],
-    ["錯題紀錄",data.wrong.length],
-    ["個人單字",data.vocab.length],
-    ["歷史成績",data.history.length],
-    ["逐題詳解",data.answerArchive.length],
-    ["複習排程",Object.keys(data.reviewSchedule).length]
+    ["题目收藏",data.favorites.length],
+    ["错题记录",data.wrong.length],
+    ["个人单词",data.vocab.length],
+    ["历史成绩",data.history.length],
+    ["逐题详解",data.answerArchive.length],
+    ["复习排程",Object.keys(data.reviewSchedule).length]
   ];
 }
 function renderCloudPreview(payload){
@@ -3996,8 +3996,8 @@ function renderCloudPreview(payload){
   const exportedAt=new Date(payload.exportedAt);
   preview.innerHTML=[
     ...cloudPreviewCounts(payload).map(([label,count])=>`<div><span>${safe(label)}</span><strong>${count}</strong></div>`),
-    `<div><span>建立時間</span><strong>${Number.isNaN(exportedAt.getTime())?"未知":exportedAt.toLocaleString("zh-TW")}</strong></div>`,
-    `<div><span>來源版本</span><strong>v${safe(payload.appVersion)}</strong></div>`
+    `<div><span>建立时间</span><strong>${Number.isNaN(exportedAt.getTime())?"未知":exportedAt.toLocaleString("zh-CN")}</strong></div>`,
+    `<div><span>来源版本</span><strong>v${safe(payload.appVersion)}</strong></div>`
   ].join("");
   preview.hidden=false;
   $("#cloudImportActions").hidden=false;
@@ -4017,38 +4017,38 @@ async function copyCloudCode(){
     document.execCommand("copy");
     input.remove();
   }
-  showToast("同步代碼已複製");
+  showToast("同步代码已复制");
 }
 async function createCloudBackup(){
-  if(!CLOUD_SYNC){ setCloudSyncStatus("雲端同步模組未載入，請重新整理頁面。","error"); return; }
+  if(!CLOUD_SYNC){ setCloudSyncStatus("云端同步模组未载入，请重新整理页面。","error"); return; }
   setCloudSyncBusy(true);
-  setCloudSyncStatus("正在本機加密並上傳密文…");
+  setCloudSyncStatus("正在本机加密并上传密文…");
   try {
     const result=await CLOUD_SYNC.createBackup(buildCloudLearningPayload());
     $("#cloudGeneratedCode").textContent=result.code;
     $("#cloudCodeResult").hidden=false;
     $("#cloudSyncCode").value=result.code;
-    setCloudSyncStatus("加密備份已建立；請保存完整同步代碼。","success");
+    setCloudSyncStatus("加密备份已建立；请保存完整同步代码。","success");
   } catch(error) {
-    setCloudSyncStatus(error?.message||"建立雲端備份失敗，請稍後再試。","error");
+    setCloudSyncStatus(error?.message||"建立云端备份失败，请稍后再试。","error");
   } finally {
     setCloudSyncBusy(false);
   }
 }
 async function previewCloudBackup(){
-  if(!CLOUD_SYNC){ setCloudSyncStatus("雲端同步模組未載入，請重新整理頁面。","error"); return; }
+  if(!CLOUD_SYNC){ setCloudSyncStatus("云端同步模组未载入，请重新整理页面。","error"); return; }
   state.cloudPreview=null;
   $("#cloudBackupPreview").hidden=true;
   $("#cloudImportActions").hidden=true;
   setCloudSyncBusy(true);
-  setCloudSyncStatus("正在下載密文並於本機解密…");
+  setCloudSyncStatus("正在下载密文并于本机解密…");
   try {
     const result=await CLOUD_SYNC.readBackup($("#cloudSyncCode").value);
     state.cloudPreview=sanitizeCloudLearningPayload(result.payload);
     renderCloudPreview(state.cloudPreview);
-    setCloudSyncStatus("預覽完成；尚未更動本機資料。","success");
+    setCloudSyncStatus("预览完成；尚未更动本机资料。","success");
   } catch(error) {
-    setCloudSyncStatus(error?.message||"讀取雲端備份失敗，請稍後再試。","error");
+    setCloudSyncStatus(error?.message||"读取云端备份失败，请稍后再试。","error");
   } finally {
     setCloudSyncBusy(false);
   }
@@ -4099,8 +4099,8 @@ function refreshAfterCloudImport(){
   renderStorageCenter();
 }
 function importCloudBackup(mode){
-  if(!state.cloudPreview){ setCloudSyncStatus("請先讀取並預覽雲端紀錄。","error"); return; }
-  if(mode==="overwrite"&&!confirm("確定以雲端紀錄完整覆蓋本機收藏、錯題、單字、歷史、詳解與複習排程？")) return;
+  if(!state.cloudPreview){ setCloudSyncStatus("请先读取并预览云端记录。","error"); return; }
+  if(mode==="overwrite"&&!confirm("确定以云端记录完整覆盖本机收藏、错题、单词、历史、详解与复习排程？")) return;
   const remote=state.cloudPreview.data;
   if(mode==="overwrite"){
     setFavoriteIds(remote.favorites);
@@ -4118,9 +4118,9 @@ function importCloudBackup(mode){
     saveReviewSchedule({...remote.reviewSchedule,...getReviewSchedule()});
   }
   refreshAfterCloudImport();
-  const action=mode==="overwrite"?"覆蓋":"補入";
-  setCloudSyncStatus(`已${action}雲端學習紀錄。`,"success");
-  showToast(`雲端紀錄已${action}`);
+  const action=mode==="overwrite"?"覆盖":"补入";
+  setCloudSyncStatus(`已${action}云端学习记录。`,"success");
+  showToast(`云端记录已${action}`);
 }
 function saveSessionScratchpad(){
   const value=$("#sessionScratchpad").value;
@@ -4133,15 +4133,15 @@ function clearSessionScratchpad(){
   sessionRemove(SESSION_KEYS.scratchUpdatedAt);
   $("#sessionScratchpad").value="";
   renderSessionStorageSummary();
-  showToast("本分頁筆記已清除");
+  showToast("本分页笔记已清除");
 }
 function renderSessionStorageSummary(){
   const scratch=sessionGet(SESSION_KEYS.scratchpad,"");
   const updated=sessionGet(SESSION_KEYS.scratchUpdatedAt,"");
   $("#sessionStorageSummary").innerHTML=`
-    <div class="mini-item">目前字數 <strong style="float:right">${scratch.length}</strong></div>
-    <div class="mini-item">暫存大小 <strong style="float:right">${(byteSize(scratch)/1024).toFixed(1)} KB</strong></div>
-    <div class="mini-item">更新時間 <strong style="float:right">${updated?new Date(updated).toLocaleTimeString("zh-TW"):"未暫存"}</strong></div>`;
+    <div class="mini-item">目前字数 <strong style="float:right">${scratch.length}</strong></div>
+    <div class="mini-item">暂存大小 <strong style="float:right">${(byteSize(scratch)/1024).toFixed(1)} KB</strong></div>
+    <div class="mini-item">更新时间 <strong style="float:right">${updated?new Date(updated).toLocaleTimeString("zh-CN"):"未暂存"}</strong></div>`;
 }
 function renderStorageCenter(){
   renderCookieSummary();
@@ -4150,12 +4150,12 @@ function renderStorageCenter(){
   if($("#sessionScratchpad").value!==scratch) $("#sessionScratchpad").value=scratch;
   renderSessionStorageSummary();
   if(!$("#cloudSyncStatus").textContent){
-    setCloudSyncStatus(CLOUD_SYNC?"尚未建立或讀取雲端備份。":"此瀏覽器未載入雲端同步模組。",CLOUD_SYNC?"":"error");
+    setCloudSyncStatus(CLOUD_SYNC?"尚未建立或读取云端备份。":"此浏览器未载入云端同步模组。",CLOUD_SYNC?"":"error");
   }
 }
 function renderHistory(){
   const h=getHistory();
-  $("#historyRows").innerHTML=h.length?h.map(x=>`<tr><td>${new Date(x.date).toLocaleString("zh-TW")}</td><td>${safe(x.mode||"自由練習")}</td><td>${x.total}</td><td>${x.correct}</td><td>${x.accuracy}%</td><td>${safe(x.parts)}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">尚無紀錄</td></tr>';
+  $("#historyRows").innerHTML=h.length?h.map(x=>`<tr><td>${new Date(x.date).toLocaleString("zh-CN")}</td><td>${safe(x.mode||"自由练习")}</td><td>${x.total}</td><td>${x.correct}</td><td>${x.accuracy}%</td><td>${safe(x.parts)}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">尚无记录</td></tr>';
   renderAnswerArchive();
 }
 function answerArchiveRows(){
@@ -4184,29 +4184,29 @@ function renderAnswerArchive(){
   const rows=answerArchiveRows();
   const totalAttempts=all.reduce((sum,entry)=>sum+(entry.attemptCount||0),0);
   const mastered=all.filter(entry=>(entry.attemptCount||0)>=2&&(entry.correctCount||0)/(entry.attemptCount||1)>=.8).length;
-  summary.innerHTML=`<span><strong>${all.length}</strong> 題已保存</span><span><strong>${totalAttempts}</strong> 次作答</span><span><strong>${mastered}</strong> 題達 80%</span><span>目前顯示 <strong>${rows.length}</strong> 題</span>`;
+  summary.innerHTML=`<span><strong>${all.length}</strong> 题已保存</span><span><strong>${totalAttempts}</strong> 次作答</span><span><strong>${mastered}</strong> 题达 80%</span><span>目前显示 <strong>${rows.length}</strong> 题</span>`;
   list.innerHTML=rows.length?rows.map(entry=>{
     const accuracy=entry.attemptCount?Math.round((entry.correctCount||0)/entry.attemptCount*100):0;
     const attempts=[...(entry.attempts||[])].reverse();
     return `<article class="answer-archive-card">
       <div class="answer-archive-head">
-        <div class="badges"><span class="badge">Part ${safe(entry.part)}</span><span class="badge gray">${safe(entry.category)}</span>${renderQuestionSourceBadge(entry)}<span class="badge ${entry.lastCorrect?"":"amber"}">${entry.lastCorrect?"最近答對":"最近答錯／未答"}</span></div>
-        <span>${new Date(entry.lastAnsweredAt).toLocaleString("zh-TW")}</span>
+        <div class="badges"><span class="badge">Part ${safe(entry.part)}</span><span class="badge gray">${safe(entry.category)}</span>${renderQuestionSourceBadge(entry)}<span class="badge ${entry.lastCorrect?"":"amber"}">${entry.lastCorrect?"最近答对":"最近答错／未答"}</span></div>
+        <span>${new Date(entry.lastAnsweredAt).toLocaleString("zh-CN")}</span>
       </div>
       <h3>${safe(entry.prompt)}</h3>
       <div class="answer-archive-answer-grid">
         <div><span>你的最近答案</span><strong class="${entry.lastCorrect?"correct":"wrong"}">${safe(entry.lastSelectedText||"未作答")}</strong></div>
-        <div><span>正確答案</span><strong>${letter(entry.answer)} ${safe(entry.correctText)}</strong></div>
-        <div><span>累積表現</span><strong>${entry.correctCount||0}/${entry.attemptCount||0}・${accuracy}%</strong></div>
+        <div><span>正确答案</span><strong>${letter(entry.answer)} ${safe(entry.correctText)}</strong></div>
+        <div><span>累积表现</span><strong>${entry.correctCount||0}/${entry.attemptCount||0}・${accuracy}%</strong></div>
       </div>
-      <p class="answer-explanation"><strong>詳解：</strong>${safe(entry.explanation)}</p>
+      <p class="answer-explanation"><strong>详解：</strong>${safe(entry.explanation)}</p>
       ${entry.translation?`<p class="answer-translation"><strong>中文：</strong>${safe(entry.translation)}</p>`:""}
-      ${entry.answerTranslation?`<p class="answer-translation"><strong>正確回應：</strong>${safe(entry.answerTranslation)}</p>`:""}
-      ${entry.evidence?`<p class="answer-translation"><strong>原文線索：</strong>${safe(entry.evidence)}</p>`:""}
-      <details class="answer-archive-attempts"><summary>最近作答紀錄（最多 20 次）</summary>${attempts.map(attempt=>`<div><time>${new Date(attempt.answeredAt).toLocaleString("zh-TW")}</time><span>${safe(attempt.mode)}</span><strong class="${attempt.correct?"correct":"wrong"}">${attempt.correct?"答對":"答錯"}・${safe(attempt.selectedText)}</strong></div>`).join("")}</details>
-      <div class="group"><button class="btn primary" data-practice-archive="${safe(entry.id)}">再練此題${entry.groupId?"組":""}</button><button class="btn danger" data-remove-archive="${safe(entry.id)}">刪除紀錄</button></div>
+      ${entry.answerTranslation?`<p class="answer-translation"><strong>正确回应：</strong>${safe(entry.answerTranslation)}</p>`:""}
+      ${entry.evidence?`<p class="answer-translation"><strong>原文线索：</strong>${safe(entry.evidence)}</p>`:""}
+      <details class="answer-archive-attempts"><summary>最近作答记录（最多 20 次）</summary>${attempts.map(attempt=>`<div><time>${new Date(attempt.answeredAt).toLocaleString("zh-CN")}</time><span>${safe(attempt.mode)}</span><strong class="${attempt.correct?"correct":"wrong"}">${attempt.correct?"答对":"答错"}・${safe(attempt.selectedText)}</strong></div>`).join("")}</details>
+      <div class="group"><button class="btn primary" data-practice-archive="${safe(entry.id)}">再练此题${entry.groupId?"组":""}</button><button class="btn danger" data-remove-archive="${safe(entry.id)}">删除记录</button></div>
     </article>`;
-  }).join(""):'<div class="card empty">目前篩選下沒有解析紀錄；完成一回練習後會自動保存。</div>';
+  }).join(""):'<div class="card empty">目前筛选下没有解析记录；完成一回练习后会自动保存。</div>';
   $$("[data-remove-archive]").forEach(button=>button.onclick=()=>{
     saveAnswerArchive(getAnswerArchive().filter(entry=>entry.id!==button.dataset.removeArchive));
     renderAnswerArchive();
@@ -4234,11 +4234,11 @@ function exportResultCsv(){
 }
 function sourceCategoryLabel(category){
   return {
-    official:"官方來源",
-    license:"授權政策",
-    platform:"外部練習平台",
-    "free-practice":"免費練習"
-  }[category]||"外部來源";
+    official:"官方来源",
+    license:"授权政策",
+    platform:"外部练习平台",
+    "free-practice":"免费练习"
+  }[category]||"外部来源";
 }
 function renderLegalSourceHub(){
   if(!$("#legalSourceList")) return;
@@ -4256,9 +4256,9 @@ function renderLegalSourceHub(){
       <p><strong>可用方式：</strong>${safe(source.use)}</p>
       <p><strong>限制：</strong>${safe(source.limit)}</p>
       <div class="source-note">${safe(source.note)}</div>
-      <a class="btn" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">開啟來源</a>
+      <a class="btn" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">开启来源</a>
     </article>
-  `).join(""):'<div class="card empty">尚未收集合法來源。</div>';
+  `).join(""):'<div class="card empty">尚未收集合法来源。</div>';
 }
 function qualityQuestionRows(auditResult=QUESTION_AUDIT.auditBank(getBank())){
   const quality=getQuestionQuality();
@@ -4299,10 +4299,10 @@ function renderQualityDashboard(){
   $("#qualityReview").textContent=values.filter(x=>x.review).length;
   $("#qualityAutoIssues").textContent=auditResult.issues.length;
   $("#qualityAuditHint").textContent=auditResult.issues.length
-    ? `${auditResult.errors.length} 個錯誤、${auditResult.warnings.length} 個提醒；請人工確認後再修題。`
-    : `已檢查 ${auditResult.checked} 題，未發現可機械判定的結構問題。`;
+    ? `${auditResult.errors.length} 个错误、${auditResult.warnings.length} 个提醒；请人工确认后再修题。`
+    : `已检查 ${auditResult.checked} 题，未发现可机械判定的结构问题。`;
   $("#qualityList").innerHTML=rows.length?rows.slice(0,80).map(({q,qState,stat,accuracy,audit})=>{
-    const accLabel=accuracy===null?"尚無紀錄":`${accuracy}%`;
+    const accLabel=accuracy===null?"尚无记录":`${accuracy}%`;
     return `<article class="quality-item ${qState.disabled?"disabled":""}">
       <div class="quality-main">
         <div class="badges">
@@ -4311,27 +4311,27 @@ function renderQualityDashboard(){
           <span class="badge gray">${safe(q.category)}</span>
           ${renderQuestionSourceBadge(q)}
           ${qState.disabled?'<span class="badge gray">已停用</span>':""}
-          ${qState.disputed?'<span class="badge">爭議答案</span>':""}
-          ${qState.review?'<span class="badge">待複查</span>':""}
-          ${audit.length?`<span class="badge amber">自動稽核 ${audit.length}</span>`:""}
+          ${qState.disputed?'<span class="badge">争议答案</span>':""}
+          ${qState.review?'<span class="badge">待复查</span>':""}
+          ${audit.length?`<span class="badge amber">自动稽核 ${audit.length}</span>`:""}
         </div>
         <h3>${safe(q.prompt)}</h3>
         <p>${safe(q.explanation)}</p>
-        ${audit.length?`<div class="audit-issues">${audit.map(entry=>`<div class="${entry.severity}"><strong>${entry.severity==="error"?"錯誤":"提醒"}</strong><span>${safe(entry.message)}</span></div>`).join("")}</div>`:""}
+        ${audit.length?`<div class="audit-issues">${audit.map(entry=>`<div class="${entry.severity}"><strong>${entry.severity==="error"?"错误":"提醒"}</strong><span>${safe(entry.message)}</span></div>`).join("")}</div>`:""}
         <div class="quality-metrics">
-          <span>答對率 <strong>${accLabel}</strong></span>
+          <span>答对率 <strong>${accLabel}</strong></span>
           <span>作答 <strong>${stat.total||0}</strong> 次</span>
           <span>正解 <strong>${letter(q.answer)} ${safe(q.choices[q.answer])}</strong></span>
         </div>
       </div>
       <div class="quality-actions">
         <label><input type="checkbox" data-quality-toggle="${safe(q.id)}" data-quality-field="disabled" ${qState.disabled?"checked":""}>停用</label>
-        <label><input type="checkbox" data-quality-toggle="${safe(q.id)}" data-quality-field="disputed" ${qState.disputed?"checked":""}>爭議</label>
-        <label><input type="checkbox" data-quality-toggle="${safe(q.id)}" data-quality-field="review" ${qState.review?"checked":""}>待複查</label>
-        <textarea data-quality-note="${safe(q.id)}" rows="3" placeholder="品質筆記、爭議原因或修題方向">${safe(qState.note||"")}</textarea>
+        <label><input type="checkbox" data-quality-toggle="${safe(q.id)}" data-quality-field="disputed" ${qState.disputed?"checked":""}>争议</label>
+        <label><input type="checkbox" data-quality-toggle="${safe(q.id)}" data-quality-field="review" ${qState.review?"checked":""}>待复查</label>
+        <textarea data-quality-note="${safe(q.id)}" rows="3" placeholder="质量笔记、争议原因或修题方向">${safe(qState.note||"")}</textarea>
       </div>
     </article>`;
-  }).join(""):'<div class="card empty">目前篩選條件下沒有題目。</div>';
+  }).join(""):'<div class="card empty">目前筛选条件下没有题目。</div>';
   $$("[data-quality-toggle]").forEach(input=>input.onchange=()=>{
     updateQuestionQuality(input.dataset.qualityToggle,{[input.dataset.qualityField]:input.checked});
     renderQualityDashboard();
@@ -4362,7 +4362,7 @@ function normalizeImportedQuestion(q){
     id,
     part,
     difficulty,
-    category:String(q.category??"未分類").trim().slice(0,80)||"未分類",
+    category:String(q.category??"未分类").trim().slice(0,80)||"未分类",
     prompt,
     choices,
     answer:q.answer,
@@ -4375,9 +4375,9 @@ function normalizeImportedQuestion(q){
     tags:Array.isArray(q.tags)?q.tags.map(tag=>String(tag??"").trim()).filter(Boolean).slice(0,12):[],
     sourceType:"user",
     sourceLabel:String(q.sourceLabel??q.sourceProvider??"").trim().slice(0,80),
-    sourceProvider:"使用者",
+    sourceProvider:"用户",
     sourceUrl:"",
-    sourceDetail:String(q.sourceDetail??"此題由使用者匯入，來源未經本站授權驗證。").trim().slice(0,500)
+    sourceDetail:String(q.sourceDetail??"此题由用户导入，来源未经本站授权验证。").trim().slice(0,500)
   };
   if(image){
     item.image=image;
@@ -4409,8 +4409,8 @@ function validQuestion(q){ return !!normalizeImportedQuestion(q); }
 
 $("#todayLabel").textContent=nowLabel();
 $("#resumeSession").onclick=restoreActive;
-$("#discardSession").onclick=()=>{ if(confirm("確定放棄未完成進度？")){ clearActive(); showToast("未完成進度已移除"); } };
-$("#clearAnalytics").onclick=()=>{ if(confirm("確定清空所有長期弱點分析資料？")){ save(KEYS.performance,{total:0,correct:0,parts:{},categories:{},strategies:{},questions:{}}); renderAnalytics(); } };
+$("#discardSession").onclick=()=>{ if(confirm("确定放弃未完成进度？")){ clearActive(); showToast("未完成进度已移除"); } };
+$("#clearAnalytics").onclick=()=>{ if(confirm("确定清空所有长期弱点分析资料？")){ save(KEYS.performance,{total:0,correct:0,parts:{},categories:{},strategies:{},questions:{}}); renderAnalytics(); } };
 $("#themeToggle").onclick=()=>{
   const dark=document.documentElement.dataset.theme==="dark";
   document.documentElement.dataset.theme=dark?"":"dark"; storageSet(KEYS.theme,dark?"light":"dark");
@@ -4493,25 +4493,25 @@ $("#retryWrong").onclick=()=>{ const list=state.lastResult.results.filter(x=>!x.
 $("#practiceDue").onclick=startDueReview;
 $("#practiceWrong").onclick=()=>{ const ids=getWrongIds(),map=new Map(getActiveBank().map(q=>[q.id,q])); const list=ids.map(id=>map.get(id)).filter(Boolean); startSession(list,{count:list.length,seconds:0}); };
 $("#practiceFavorites").onclick=()=>{ const list=questionsFromIds(getFavoriteIds()).filter(q=>!isQuestionDisabled(q.id)); startSession(list,{count:list.length,seconds:0}); };
-$("#clearWrong").onclick=()=>{ if(confirm("確定清空錯題本？")){removeReviewSchedule(getWrongIds());setWrongIds([]);renderWrongBook();renderDashboard();} };
-$("#clearFavorites").onclick=()=>{ if(confirm("確定清空所有題目收藏？")){setFavoriteIds([]);renderWrongBook();renderDashboard();} };
-$("#clearHistory").onclick=()=>{ if(confirm("確定清空歷史紀錄？")){save(KEYS.history,[]);renderHistory();renderDashboard();} };
+$("#clearWrong").onclick=()=>{ if(confirm("确定清空错题本？")){removeReviewSchedule(getWrongIds());setWrongIds([]);renderWrongBook();renderDashboard();} };
+$("#clearFavorites").onclick=()=>{ if(confirm("确定清空所有题目收藏？")){setFavoriteIds([]);renderWrongBook();renderDashboard();} };
+$("#clearHistory").onclick=()=>{ if(confirm("确定清空历史记录？")){save(KEYS.history,[]);renderHistory();renderDashboard();} };
 $("#answerArchiveSearch").addEventListener("input",renderAnswerArchive);
 $("#answerArchivePart").onchange=renderAnswerArchive;
 $("#answerArchiveResult").onchange=renderAnswerArchive;
 $("#answerArchiveSort").onchange=renderAnswerArchive;
 $("#exportAnswerArchive").onclick=exportAnswerArchive;
 $("#clearAnswerArchive").onclick=()=>{
-  if(confirm("確定清空所有逐題答案與詳解紀錄？歷史成績不會受影響。")){
+  if(confirm("确定清空所有逐题答案与详解记录？历史成绩不会受影响。")){
     saveAnswerArchive([]);
     renderAnswerArchive();
     renderLocalStorageSummary();
-    showToast("逐題解析紀錄已清空");
+    showToast("逐题解析记录已清空");
   }
 };
 $("#exportJson").onclick=exportResultJson; $("#exportCsv").onclick=exportResultCsv; $("#printReport").onclick=()=>window.print();
 $("#exportBank").onclick=()=>download(new Blob([JSON.stringify(getBank(),null,2)],{type:"application/json"}),"toeic-question-bank.json");
-$("#resetBank").onclick=()=>{ if(confirm("移除所有自訂題庫？")){save(KEYS.custom,[]);renderDashboard();showToast("自訂題庫已移除");} };
+$("#resetBank").onclick=()=>{ if(confirm("移除所有自订题库？")){save(KEYS.custom,[]);renderDashboard();showToast("自订题库已移除");} };
 $("#saveCookieGoal").onclick=saveCookieGoal;
 $("#clearCookieGoal").onclick=clearCookieGoal;
 $("#exportLearningState").onclick=exportLearningState;
@@ -4526,9 +4526,9 @@ $("#clearSessionScratchpad").onclick=clearSessionScratchpad;
 $("#saveVocab").onclick=saveVocabFromForm;
 $("#resetVocabForm").onclick=resetVocabForm;
 $("#exportVocab").onclick=exportVocab;
-$("#clearVocab").onclick=()=>{ if(confirm("確定清空個人單字本？")){ saveVocab([]); renderVocab(); } };
+$("#clearVocab").onclick=()=>{ if(confirm("确定清空个人单词本？")){ saveVocab([]); renderVocab(); } };
 $("#practiceCoreVocab").onclick=startCoreVocabPractice;
-$("#refreshAutoVocab").onclick=()=>{ state.autoVocabLetter="all"; state.autoVocabVisible=100; renderAutoVocab(); showToast("已重新整理分級詞庫"); };
+$("#refreshAutoVocab").onclick=()=>{ state.autoVocabLetter="all"; state.autoVocabVisible=100; renderAutoVocab(); showToast("已重新整理分级词库"); };
 $("#autoVocabSearch").addEventListener("input",()=>{ state.autoVocabLetter="all"; state.autoVocabVisible=100; renderAutoVocab(); });
 $("#autoVocabStatus").onchange=()=>{ state.autoVocabLetter="all"; state.autoVocabVisible=100; renderAutoVocab(); };
 $("#autoVocabSort").onchange=()=>{ state.autoVocabVisible=100; renderAutoVocab(); };
@@ -4581,14 +4581,14 @@ $("#qualityStatus").onchange=renderQualityDashboard;
 $("#qualityPart").onchange=renderQualityDashboard;
 $("#qualitySort").onchange=renderQualityDashboard;
 $("#importBank").onclick=async()=>{
-  const file=$("#importFile").files[0]; if(!file){showToast("請先選擇 JSON 檔");return;}
+  const file=$("#importFile").files[0]; if(!file){showToast("请先选择 JSON 档");return;}
   try{
     const parsed=JSON.parse(await file.text()), list=Array.isArray(parsed)?parsed:[parsed];
     const valid=list.map(normalizeImportedQuestion).filter(Boolean);
-    if(!valid.length)throw new Error("沒有有效題目，請確認 id、part、difficulty、choices、answer、prompt、explanation");
+    if(!valid.length)throw new Error("没有有效题目，请确认 id、part、difficulty、choices、answer、prompt、explanation");
     const map=new Map(load(KEYS.custom,[]).map(q=>[q.id,q])); valid.forEach(q=>map.set(q.id,q));
-    save(KEYS.custom,[...map.values()]); showToast(`已匯入 ${valid.length} 題`); renderDashboard();
-  }catch(e){showToast("匯入失敗："+e.message);}
+    save(KEYS.custom,[...map.values()]); showToast(`已导入 ${valid.length} 题`); renderDashboard();
+  }catch(e){showToast("导入失败："+e.message);}
 };
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){

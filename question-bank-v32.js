@@ -11,8 +11,8 @@
         "A computer is being packed into a box."
       ],
       answer: 1,
-      explanation: "女子坐在接待櫃台後方，手持電話聽筒交談；畫面中沒有訪客填表、搬運椅子或裝箱電腦。",
-      answerTranslation: "一名女子正在接待櫃台講電話。",
+      explanation: "女子坐在接待柜台后方，手持电话听筒交谈；画面中没有访客填表、搬运椅子或装箱电脑。",
+      answerTranslation: "一名女子正在接待柜台讲电话。",
       difficulty: "400"
     },
     {
@@ -25,8 +25,8 @@
         "Some equipment is being loaded into a truck."
       ],
       answer: 0,
-      explanation: "技術人員跪在太陽能板旁，正使用儀表檢查設備；屋頂上沒有積雪、油漆作業或卡車。",
-      answerTranslation: "一名技術人員正在檢查一排太陽能板。",
+      explanation: "技术人员跪在太阳能板旁，正使用仪表检查设备；屋顶上没有积雪、油漆作业或卡车。",
+      answerTranslation: "一名技术人员正在检查一排太阳能板。",
       difficulty: "600"
     },
     {
@@ -39,8 +39,8 @@
         "Some boxes are displayed in a refrigerator."
       ],
       answer: 2,
-      explanation: "物流人員手持掃描器，對準工作桌上紙箱的標籤；畫面中沒有棧板、緞帶或冷藏展示櫃。",
-      answerTranslation: "一名工作人員正在掃描包裹上的標籤。",
+      explanation: "物流人员手持扫描器，对准工作桌上纸箱的标签；画面中没有栈板、缎带或冷藏展示柜。",
+      answerTranslation: "一名工作人员正在扫描包裹上的标签。",
       difficulty: "400"
     },
     {
@@ -53,8 +53,8 @@
         "A woman is watering potted plants in a lobby."
       ],
       answer: 3,
-      explanation: "女子在室內大廳使用澆水壺照顧一排盆栽；她沒有擦拭家具、在戶外種樹或等候電梯。",
-      answerTranslation: "一名女子正在大廳裡為盆栽澆水。",
+      explanation: "女子在室内大厅使用浇水壶照顾一排盆栽；她没有擦拭家具、在户外种树或等候电梯。",
+      answerTranslation: "一名女子正在大厅里为盆栽浇水。",
       difficulty: "400"
     }
   ];
@@ -62,16 +62,16 @@
   window.BUILTIN_BANK.push(...items.map((item) => ({
     ...item,
     part: "1",
-    category: "圖片描述",
+    category: "图片描述",
     prompt: "Look at the picture and select the sentence that best describes it.",
-    translation: "請看圖片，選出最符合畫面的敘述。",
+    translation: "请看图片，选出最符合画面的叙述。",
     passage: "",
     audioText: item.choices.map((choice, index) => `${String.fromCharCode(65 + index)}. ${choice}`).join(" "),
     audioTranslation: item.answerTranslation,
     imageAlt: "Part 1 question photograph.",
     imageOrigin: "ai-generated",
     imageGenerator: "OpenAI",
-    imageLicense: "本專案原創模擬素材",
+    imageLicense: "本专案原创模拟素材",
     imageLicenseUrl: "",
     tags: ["part1", "photo-description", "listening", "ai-generated"],
     sourceNote

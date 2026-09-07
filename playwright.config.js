@@ -9,7 +9,7 @@ module.exports = defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4176",
     colorScheme: "light",
-    locale: "zh-TW",
+    locale: "zh-CN",
     screenshot: "only-on-failure",
     trace: "retain-on-failure"
   },

@@ -14,8 +14,8 @@
   function explicitAnswerClaims(explanation) {
     const text = String(explanation || "");
     const patterns = [
-      /(?:正解|答案)\s*(?:是|為|：|:)\s*([A-D])(?=$|[\s。．、，；：])/gi,
-      /(?:因此|所以|故)\s*選\s*([A-D])(?=$|[\s。．、，；：])/gi
+      /(?:正解|答案)\s*(?:是|为|：|:)\s*([A-D])(?=$|[\s。．、，；：])/gi,
+      /(?:因此|所以|故)\s*选\s*([A-D])(?=$|[\s。．、，；：])/gi
     ];
     return patterns.flatMap((pattern) => [...text.matchAll(pattern)].map((match) => match[1].toUpperCase()));
   }
@@ -33,40 +33,40 @@
 
   function auditQuestion(question) {
     const issues = [];
-    if (!question || typeof question !== "object") return [issue("error", "invalid-question", "題目不是有效物件。")];
+    if (!question || typeof question !== "object") return [issue("error", "invalid-question", "题目不是有效物件。")];
 
     const choices = Array.isArray(question.choices) ? question.choices : [];
     const normalizedChoices = choices.map(normalized);
     const duplicateChoices = normalizedChoices.filter((choice, index) => choice && normalizedChoices.indexOf(choice) !== index);
     if (duplicateChoices.length) {
-      issues.push(issue("error", "duplicate-choices", "選項文字重複，無法形成有效鑑別度。"));
+      issues.push(issue("error", "duplicate-choices", "选项文字重复，无法形成有效鉴别度。"));
     }
 
     const correctChoice = choices[question.answer];
     if (typeof correctChoice !== "string" || !correctChoice.trim()) {
-      issues.push(issue("error", "missing-correct-choice", "答案索引沒有對應到有效選項。"));
+      issues.push(issue("error", "missing-correct-choice", "答案索引没有对应到有效选项。"));
     }
 
     const expectedLetter = Number.isInteger(question.answer) ? String.fromCharCode(65 + question.answer) : "";
     const conflictingClaims = explicitAnswerClaims(question.explanation).filter((letter) => letter !== expectedLetter);
     if (conflictingClaims.length) {
-      issues.push(issue("error", "answer-explanation-conflict", `詳解聲稱答案為 ${[...new Set(conflictingClaims)].join("、")}，但答案索引是 ${expectedLetter}。`));
+      issues.push(issue("error", "answer-explanation-conflict", `详解声称答案为 ${[...new Set(conflictingClaims)].join("、")}，但答案索引是 ${expectedLetter}。`));
     }
 
     if (question.answerAudit && normalized(question.answerAudit) !== normalized(correctChoice)) {
-      issues.push(issue("error", "answer-audit-conflict", "人工答案核對值與實際正解選項不一致。"));
+      issues.push(issue("error", "answer-audit-conflict", "人工答案核对值与实际正解选项不一致。"));
     }
 
     if (hasProbableDoubleSubject(question)) {
-      issues.push(issue("error", "probable-double-subject", "正解選項自帶代名詞，但空格後已有名詞主詞，疑似形成雙主詞。"));
+      issues.push(issue("error", "probable-double-subject", "正解选项自带代名词，但空格后已有名词主词，疑似形成双主词。"));
     }
 
     if (String(question.part) === "5") {
       if (!String(question.prompt || "").includes("_____")) {
-        issues.push(issue("warning", "part5-missing-blank", "Part 5 題幹沒有標準五底線空格。"));
+        issues.push(issue("warning", "part5-missing-blank", "Part 5 题干没有标准五底线空格。"));
       }
       if (!String(question.translation || "").trim()) {
-        issues.push(issue("warning", "missing-translation", "Part 5 題目缺少中文翻譯。"));
+        issues.push(issue("warning", "missing-translation", "Part 5 题目缺少中文翻译。"));
       }
     }
 
@@ -74,20 +74,20 @@
       const prompt = String(question.prompt || "");
       const passage = String(question.passage || "");
       if (!question.groupId) {
-        issues.push(issue("error", "part6-missing-group", "Part 6 題目必須屬於同篇四題的段落填空題組。"));
+        issues.push(issue("error", "part6-missing-group", "Part 6 题目必须属于同篇四题的段落填空题组。"));
       }
       if (!/_{3,}/.test(prompt) && !/(?:blank|空格)/i.test(prompt)) {
-        issues.push(issue("error", "part6-comprehension-question", "Part 6 只能測驗段落中的字詞、片語或整句空格，不應使用一般閱讀理解問句。"));
+        issues.push(issue("error", "part6-comprehension-question", "Part 6 只能测验段落中的字词、片语或整句空格，不应使用一般阅读理解问句。"));
       }
       if (!/_{3,}/.test(passage)) {
-        issues.push(issue("error", "part6-passage-missing-blank", "Part 6 文章必須保留可辨識的填答空格。"));
+        issues.push(issue("error", "part6-passage-missing-blank", "Part 6 文章必须保留可辨识的填答空格。"));
       }
     }
 
     if (String(question.part) === "7") {
       const prompt = String(question.prompt || "");
       if (/(?:best (?:answer|word|phrase|sentence).*(?:blank)|complete the text|填入空格)/i.test(prompt)) {
-        issues.push(issue("error", "part7-cloze-question", "Part 7 應為文件閱讀理解，不應混入 Part 6 的段落填空指令。"));
+        issues.push(issue("error", "part7-cloze-question", "Part 7 应为文件阅读理解，不应混入 Part 6 的段落填空指令。"));
       }
     }
 
@@ -95,15 +95,15 @@
       const evidence = String(question.evidence || "").trim();
       const passage = String(question.passage || "");
       if (!evidence) {
-        issues.push(issue("error", "missing-evidence", "閱讀素養題缺少人工線索句。"));
+        issues.push(issue("error", "missing-evidence", "阅读素养题缺少人工线索句。"));
       } else if (!passage.includes(evidence)) {
-        issues.push(issue("error", "evidence-not-in-passage", "人工線索句未逐字出現在文章中，無法可靠標示。"));
+        issues.push(issue("error", "evidence-not-in-passage", "人工线索句未逐字出现在文章中，无法可靠标示。"));
       }
       if (!String(question.evidenceLocation || "").trim()) {
-        issues.push(issue("error", "missing-evidence-location", "閱讀素養題缺少線索位置標籤。"));
+        issues.push(issue("error", "missing-evidence-location", "阅读素养题缺少线索位置标签。"));
       }
       if (!Array.isArray(question.choiceNotes) || question.choiceNotes.length !== choices.length || question.choiceNotes.some((note) => !String(note || "").trim())) {
-        issues.push(issue("error", "invalid-choice-notes", "閱讀素養題必須為每個選項提供完整診斷。"));
+        issues.push(issue("error", "invalid-choice-notes", "阅读素养题必须为每个选项提供完整诊断。"));
       }
     }
 
@@ -127,9 +127,9 @@
         const key = normalized(question.prompt);
         if (key && part5Prompts.has(key)) {
           const firstId = part5Prompts.get(key);
-          const duplicate = issue("error", "duplicate-part5-prompt", `Part 5 題幹與 ${firstId} 完全重複。`);
+          const duplicate = issue("error", "duplicate-part5-prompt", `Part 5 题干与 ${firstId} 完全重复。`);
           byId[id] = [...(byId[id] || []), duplicate];
-          byId[firstId] = [...(byId[firstId] || []), issue("error", "duplicate-part5-prompt", `Part 5 題幹與 ${id} 完全重複。`)];
+          byId[firstId] = [...(byId[firstId] || []), issue("error", "duplicate-part5-prompt", `Part 5 题干与 ${id} 完全重复。`)];
         } else if (key) {
           part5Prompts.set(key, id);
         }
@@ -151,7 +151,7 @@
       ids.forEach((id) => {
         byId[id] = [
           ...(byId[id] || []),
-          issue("error", "part6-invalid-group-size", `Part 6 題組 ${groupId} 應恰好包含 4 題，目前為 ${ids.length} 題。`)
+          issue("error", "part6-invalid-group-size", `Part 6 题组 ${groupId} 应恰好包含 4 题，目前为 ${ids.length} 题。`)
         ];
       });
     });
@@ -161,7 +161,7 @@
       ids.forEach((id) => {
         byId[id] = [
           ...(byId[id] || []),
-          issue("error", "part7-invalid-group-size", `Part 7 題組 ${groupId} 應包含 2 至 5 題，目前為 ${ids.length} 題。`)
+          issue("error", "part7-invalid-group-size", `Part 7 题组 ${groupId} 应包含 2 至 5 题，目前为 ${ids.length} 题。`)
         ];
       });
     });

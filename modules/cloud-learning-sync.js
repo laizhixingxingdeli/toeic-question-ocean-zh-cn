@@ -39,14 +39,14 @@
   async function decompress(bytes, format) {
     if (format === "none") return bytes;
     if (format !== "gzip" || !("DecompressionStream" in window)) {
-      throw new Error("此瀏覽器無法解開這份壓縮備份，請更新瀏覽器後再試。");
+      throw new Error("此浏览器无法解开这份压缩备份，请更新浏览器后再试。");
     }
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
     return new Uint8Array(await new Response(stream).arrayBuffer());
   }
 
   async function encryptPayload(payload, recordId) {
-    if (!crypto?.subtle) throw new Error("目前瀏覽器不支援安全加密，請改用最新版瀏覽器。");
+    if (!crypto?.subtle) throw new Error("目前浏览器不支援安全加密，请改用最新版浏览器。");
     const keyBytes = crypto.getRandomValues(new Uint8Array(32));
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const encoded = new TextEncoder().encode(JSON.stringify(payload));
@@ -77,8 +77,8 @@
       const bytes = await decompress(new Uint8Array(plaintext), record.compression);
       return JSON.parse(new TextDecoder().decode(bytes));
     } catch (error) {
-      if (/瀏覽器無法解開/.test(String(error?.message))) throw error;
-      throw new Error("同步代碼不正確，或雲端資料已損毀。");
+      if (/浏览器无法解开/.test(String(error?.message))) throw error;
+      throw new Error("同步代码不正确，或云端资料已损毁。");
     }
   }
 
@@ -122,16 +122,16 @@
       });
       if (!response.ok) {
         const details = await response.json().catch(() => ({}));
-        throw new Error(details?.error?.message || `雲端暫時無法保存（${response.status}）。`);
+        throw new Error(details?.error?.message || `云端暂时无法保存（${response.status}）。`);
       }
       return fromFirestoreDocument(await response.json());
     },
     async read(recordId) {
       const response = await fetch(`${firestoreBaseUrl()}/${CONFIG.collection}/${recordId}`);
-      if (response.status === 404) throw new Error("找不到這組同步代碼，請確認是否完整貼上。");
+      if (response.status === 404) throw new Error("找不到这组同步代码，请确认是否完整贴上。");
       if (!response.ok) {
         const details = await response.json().catch(() => ({}));
-        throw new Error(details?.error?.message || `雲端暫時無法讀取（${response.status}）。`);
+        throw new Error(details?.error?.message || `云端暂时无法读取（${response.status}）。`);
       }
       return fromFirestoreDocument(await response.json());
     }
@@ -141,7 +141,7 @@
   function parseCode(code) {
     const normalized = String(code || "").trim().replace(/\s+/g, "");
     const match = normalized.match(CODE_PATTERN);
-    if (!match) throw new Error("代碼格式不正確；請貼上完整的 TQ1 同步代碼。");
+    if (!match) throw new Error("代码格式不正确；请贴上完整的 TQ1 同步代码。");
     return { code: normalized, recordId: match[1], key: match[2] };
   }
 
@@ -149,7 +149,7 @@
     const recordId = randomRecordId();
     const encrypted = await encryptPayload(payload, recordId);
     if (encrypted.payload.length > CONFIG.maxEncryptedCharacters) {
-      throw new Error("學習紀錄已超過單份雲端備份上限，請先匯出本機 JSON 保存。");
+      throw new Error("学习记录已超过单份云端备份上限，请先导出本机 JSON 保存。");
     }
     const createdAt = new Date().toISOString();
     const record = {
@@ -173,7 +173,7 @@
     const parsed = parseCode(code);
     const record = await transport.read(parsed.recordId);
     if (record.schema !== CONFIG.schema || record.cipher !== "AES-256-GCM") {
-      throw new Error("這份雲端紀錄版本目前無法讀取。");
+      throw new Error("这份云端记录版本目前无法读取。");
     }
     return {
       payload: await decryptPayload(record, parsed.recordId, parsed.key),
