@@ -32,6 +32,7 @@ const KEYS = {
   vocabFitProgress: "toeicOcean.vocabFitProgress.v1",
   quality: "toeicOcean.questionQuality.v1",
   audioAccent: "toeicOcean.audioAccent.v1",
+  onlyUnseen: "toeicOcean.onlyUnseen.v1",
   sprint: "toeicOcean.fiveDaySprint.v1",
   mockRecent: "toeicOcean.mockRecent.v1",
   translationCache: "toeicOcean.translationCache.v1"
@@ -2071,9 +2072,40 @@ function restoreActive(){
   }
   showToast("已恢复上次进度");
 }
-function filteredBank(){
+function answeredQuestionIds(){
+  const ids=new Set();
+  getAnswerArchive().forEach(entry=>{
+    if(!entry||entry.id==null) return;
+    const count=Number(entry.attemptCount);
+    const answered=Number.isFinite(count)
+      ? count>0
+      : ((Array.isArray(entry.attempts)?entry.attempts.length:0)>0||!!entry.lastAnsweredAt);
+    if(answered) ids.add(String(entry.id));
+  });
+  return ids;
+}
+function filterUnseenQuestions(list,{warn=false}={}){
+  if(!list.length) return list;
+  const seen=answeredQuestionIds();
+  if(!seen.size) return list;
+  const groupTotal=new Map(), groupAnswered=new Map();
+  list.forEach(q=>{
+    if(!q.groupId) return;
+    groupTotal.set(q.groupId,(groupTotal.get(q.groupId)||0)+1);
+    if(seen.has(String(q.id))) groupAnswered.set(q.groupId,(groupAnswered.get(q.groupId)||0)+1);
+  });
+  const doneGroups=new Set();
+  groupTotal.forEach((total,id)=>{ if((groupAnswered.get(id)||0)>=total) doneGroups.add(id); });
+  const kept=list.filter(q=>q.groupId?!doneGroups.has(q.groupId):!seen.has(String(q.id)));
+  if(kept.length) return kept;
+  if(warn) showToast("没做过的题已用完，本次改用全部题目");
+  return list;
+}
+function filteredBank({warnUnseen=false}={}){
   const part=$("#partSelect").value, diff=$("#difficultySelect").value;
-  return getActiveBank().filter(q => (part==="all"||q.part===part) && (diff==="all"||q.difficulty===diff));
+  const base=getActiveBank().filter(q => (part==="all"||q.part===part) && (diff==="all"||q.difficulty===diff));
+  if(!$("#onlyUnseen")?.checked) return base;
+  return filterUnseenQuestions(base,{warn:warnUnseen});
 }
 function updateAvailable(){
   const list=filteredBank();
@@ -2593,7 +2625,7 @@ function startSession(list, options={}){
   showView("practiceView"); startQuestionClock(); renderQuestion(); persistActive();
 }
 function startConfigured(){
-  const list=filteredBank();
+  const list=filteredBank({warnUnseen:true});
   startSession(list,{count:Number($("#countSelect").value),mode:"practice"});
 }
 function buildUnits(list){
@@ -4449,6 +4481,7 @@ $("#partSelect").onchange=()=>{
   if(PART_DIRECTIONS[selected]) renderDirectionReference(selected);
 };
 $("#difficultySelect").onchange=updateAvailable;
+$("#onlyUnseen").onchange=()=>{ save(KEYS.onlyUnseen,$("#onlyUnseen").checked); updateAvailable(); };
 $("#speakDirection").onclick=()=>{
   const data=directionData(state.directionPart);
   if(data?.english) speak(data.english);
@@ -4610,4 +4643,5 @@ document.addEventListener("keydown",e=>{
 });
 
 updateVisitCookie();
+$("#onlyUnseen").checked=!!load(KEYS.onlyUnseen,false);
 renderDashboard(); updateAvailable(); renderDirectionReference(); renderResumeBanner(); resetVocabReview();
