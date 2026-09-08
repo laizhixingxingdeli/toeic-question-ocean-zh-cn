@@ -99,7 +99,7 @@ if (!Array.isArray(bank)) {
   });
 }
 
-if (Array.isArray(bank) && bank.length !== 1443) errors.push(`Expected 1443 questions, received ${bank.length}`);
+if (Array.isArray(bank) && bank.length !== 1543) errors.push(`Expected 1543 questions, received ${bank.length}`);
 const part1 = Array.isArray(bank) ? bank.filter((question) => String(question.part) === "1") : [];
 if (part1.length !== 25) errors.push(`Expected 25 Part 1 questions, received ${part1.length}`);
 if (Array.isArray(bank)) {
@@ -172,6 +172,19 @@ if (v47Items.length !== 24) errors.push(`Expected 24 v4.7 questions, received ${
 v47Items.forEach((question) => {
   if (question.difficulty !== "800") errors.push(`${question.id}: v4.7 expansion item must be difficulty 800`);
   if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
+});
+
+const v51Items = Array.isArray(bank) ? bank.filter((question) => {
+  const match = /^P5-(\d+)$/.exec(String(question.id));
+  const number = match ? Number(match[1]) : NaN;
+  return number >= 329 && number <= 428;
+}) : [];
+if (v51Items.length !== 100) errors.push(`Expected 100 v5.1 Part 5 questions, received ${v51Items.length}`);
+v51Items.forEach((question) => {
+  if (question.part !== "5") errors.push(`${question.id}: v5.1 expansion item must be Part 5`);
+  if (!["400", "600", "800"].includes(question.difficulty)) errors.push(`${question.id}: v5.1 expansion item has invalid difficulty`);
+  if (question.sourceType !== "original" || question.sourceLabel !== "本站原创模拟") errors.push(`${question.id}: explicit original provenance is missing`);
+  if (!question.grammarTopic || !question.grammarSubtopic) errors.push(`${question.id}: grammarTopic/grammarSubtopic metadata is missing`);
 });
 
 if (Array.isArray(bank)) {
